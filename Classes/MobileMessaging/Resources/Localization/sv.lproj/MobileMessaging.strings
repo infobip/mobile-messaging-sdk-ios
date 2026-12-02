@@ -25,7 +25,7 @@
 "mm_finish_current_call" = "Avsluta befintligt samtal för att kunna påbörja ett nytt.";
 "mm_user_busy" = "Användaren var upptagen";
 "mm_user_not_found_destination" = "Slutanvändaren hittades inte på destinationen";
-"mm_user_not_found_destination" = "Slutanvändaren hittades inte på destinationen";
+"mm_screen_share" = "Skärmdelning";
 "mm_user_declined_call" = "Samtalet avvisat av slutanvändaren";
 "mm_user_sharing_screen" = "Du delar en skärm.";
 "mm_stop_sharing" = "Sluta dela skärm";

@@ -17,7 +17,7 @@
 "mm_notification_ringing" = "Squillo in corso ...";
 "mm_audio_permission_not_granted" = "Autorizzazione audio non concessa";
 "mm_calls_usage_error" = "Si è verificato un errore che impedisce l’uso corretto delle chiamate, contatta l’assistenza";
-"mm_dialpad" = "dialpad";
+"mm_dialpad" = "tastierino";
 "mm_permission_needed" = "È necessaria l’autorizzazione";
 "mm_camera_permission_permanently_denied" = "Fotocamera è definitivamente negato.";
 "mm_microphone_permission_permanently_denied" = "Microfono è definitivamente negato.";

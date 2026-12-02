@@ -66,7 +66,7 @@ open class MMMessageComposingViewController: MMKeyboardAwareScrollViewController
                                height: advSettings.initialHeight)
             let composeBar = ComposeBar(frame: frame, settings: advSettings)
             composeBar.maxLinesCount = 5
-            composeBar.placeholder = ChatLocalization.localizedString(forKey: "mm_send_message_placeholder", defaultString: "Send a message")
+            composeBar.placeholder = ChatLocalization.localizedString(forKey: "mm_send_message_placeholder", defaultString: "Send a message...")
             composeBar.alpha = 1
             composeBarView = composeBar
             brandComposer()
@@ -104,7 +104,7 @@ open class MMMessageComposingViewController: MMKeyboardAwareScrollViewController
         composeBarView.sendButton.imageView?.contentMode = .scaleAspectFit
         composeBarView.utilityButtonImage = MMChatSettings.getAttachmentButtonIcon()?.withRenderingMode(.alwaysTemplate)
         composeBarView.textView.layer.cornerRadius = advSettings.textContainerCornerRadius
-        composeBarView.placeholder = ChatLocalization.localizedString(forKey: "mm_send_message_placeholder", defaultString: "Send a message") // for dynamic localisation
+        composeBarView.placeholder = ChatLocalization.localizedString(forKey: "mm_send_message_placeholder", defaultString: "Send a message...") // for dynamic localisation
         
         composeBarView.applyLayoutDirection()
     }

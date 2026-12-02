@@ -17,13 +17,13 @@
 "mm_notification_ringing" = "Zvoní ...";
 "mm_audio_permission_not_granted" = "Audio oprávnění nebylo uděleno";
 "mm_calls_usage_error" = "Došlo k chybě bránící správnému využití hovorů, kontaktujte prosím podporu";
-"mm_dialpad" = "dialpad";
+"mm_dialpad" = "číselník";
 "mm_permission_needed" = "Potřebné oprávnění";
 "mm_camera_permission_permanently_denied" = "Kamera je trvale odepřena.";
 "mm_microphone_permission_permanently_denied" = "Mikrofon je trvale odepřen.";
 "mm_microphone" = "Mikrofon";
 "mm_finish_current_call" = "Dokončete aktuální hovor pro zahájení nového.";
-"mm_user_busy" = "User was busy";
+"mm_user_busy" = "Uživatel byl zaneprázdněn";
 "mm_user_not_found_destination" = "Koncový uživatel nebyl nalezen v cíli";
 "mm_user_declined_call" = "Hovor odmítnut koncovým uživatelem";
 "mm_screen_share" = "Sdílení obrazovky";

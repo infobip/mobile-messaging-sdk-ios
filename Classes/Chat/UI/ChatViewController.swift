@@ -612,7 +612,7 @@ extension MMChatViewController: ChatAttachmentPickerDelegate {
         }
         let alert = UIAlertController.mmInit(
             title: accessDescription ?? "Required permissions not granted",
-            message: ChatLocalization.localizedString(forKey: "mm_permissions_alert_message", defaultString: "To give permissions go to Settings"),
+            message: ChatLocalization.localizedString(forKey: "mm_permissions_alert_message", defaultString: "To grant permissions, go to Settings."),
             preferredStyle: .alert,
             sourceView: self.view)
         alert.view.tintColor = MMChatSettings.getMainTextColor()

@@ -17,10 +17,10 @@
 "mm_notification_ringing" = "Es klingelt...";
 "mm_audio_permission_not_granted" = "Audioberechtigung nicht gewährt";
 "mm_calls_usage_error" = "Fehler, der ordnungsgemäße Anrufe verhindert, bitte Support kontaktieren";
-"mm_dialpad" = "Dialpad";
+"mm_dialpad" = "Wähltastatur";
 "mm_permission_needed" = "Berechtigung erforderlich";
-"mm_camera_permission_permanently_denied" = "Kamera wird dauerhaft abgelehnt.";
-"mm_microphone_permission_permanently_denied" = "Mikrofon wird dauerhaft abgelehnt.";
+"mm_camera_permission_permanently_denied" = "Die Kameraberechtigung wurde dauerhaft verweigert.";
+"mm_microphone_permission_permanently_denied" = "Die Mikrofonberechtigung wurde dauerhaft verweigert.";
 "mm_microphone" = "Mikrofon";
 "mm_finish_current_call" = "Aktuellen Anruf beenden, um neuen zu beginnen.";
 "mm_user_busy" = "Benutzer war beschäftigt";

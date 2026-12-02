@@ -10,7 +10,7 @@
 "mm_something_went_wrong" = "Valami elromlott.";
 "mm_something_went_wrong_please_contact_support" = "Valami elromlott. Kérjük, forduljon az ügyfélszolgálathoz.";
 "mm_video_call" = "videohívás";
-"mm_flip_camera" = "flip kamera";
+"mm_flip_camera" = "Kamera váltása";
 "mm_speaker" = "hangszóró";
 "mm_calling" = "hívás (%1$@)";
 "mm_microphone_muted" = "A mikrofon el van némítva.";

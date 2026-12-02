@@ -5,12 +5,12 @@
 "mm_bad_request" = "Yêu cầu không hợp lệ";
 "mm_cancel" = "Hủy bỏ";
 "mm_no_internet_connection" = "Không có kết nối Internet";
-"mm_ok" = "TỐT";
+"mm_ok" = "OK";
 "mm_settings" = "Cài đặt";
 "mm_something_went_wrong" = "Đã xảy ra lỗi.";
 "mm_something_went_wrong_please_contact_support" = "Đã xảy ra lỗi. Vui lòng liên hệ với bộ phận hỗ trợ.";
 "mm_video_call" = "cuộc gọi video";
-"mm_flip_camera" = "máy ảnh lật";
+"mm_flip_camera" = "Đổi camera";
 "mm_speaker" = "loa";
 "mm_calling" = "đang gọi (%1$@)";
 "mm_microphone_muted" = "Micrô của bạn bị tắt tiếng.";

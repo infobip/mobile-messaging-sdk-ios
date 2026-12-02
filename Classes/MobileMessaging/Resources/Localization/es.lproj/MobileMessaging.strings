@@ -19,8 +19,8 @@
 "mm_calls_usage_error" = "Hubo un error y no es posible utilizar las llamadas correctamente. Contáctese con Soporte.";
 "mm_dialpad" = "teclado";
 "mm_permission_needed" = "Se necesita un permiso";
-"mm_camera_permission_permanently_denied" = "Cámara está permanentemente denegado.";
-"mm_microphone_permission_permanently_denied" = "Micrófono está permanentemente denegado.";
+"mm_camera_permission_permanently_denied" = "Se ha denegado permanentemente el permiso de la cámara.";
+"mm_microphone_permission_permanently_denied" = "Se ha denegado permanentemente el permiso del micrófono.";
 "mm_microphone" = "Micrófono";
 "mm_finish_current_call" = "Termine la llamada actual para comenzar una nueva.";
 "mm_user_busy" = "El usuario estaba ocupado";

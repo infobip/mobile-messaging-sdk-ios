@@ -1,0 +1,10 @@
+"mm_no_connection_label" = "Nav savienojuma";
+"mm_send_message_placeholder" = "Sūtiet ziņu...";
+"mm_action_sheet_take_photo_or_video" = "Uzņemt fotoattēlu vai video";
+"mm_action_sheet_photo_library" = "Fotoattēlu bibliotēka";
+"mm_action_sheet_browse" = "Pārlūkot";
+"mm_button_settings" = "Iestatījumi";
+"mm_attachment_upload_failed_alert_title" = "Neizdevās augšupielādēt pielikumu";
+"mm_attachment_upload_failed_alert_message" = "Pārsniegts maksimāli atļautais lielums";
+"mm_permissions_alert_message" = "Lai piešķirtu atļaujas, atveriet iestatījumus.";
+"mm_error_try_again_or_contact_support" = "Mēģiniet vēlreiz vēlāk vai sazinieties ar klientu atbalsta dienestu. Kļūdas kods: %1$@.";

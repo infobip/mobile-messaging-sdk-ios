@@ -6,3 +6,4 @@
 */
 
 "LOCALIZABLE_MESSAGE_KEY" = "A localizable message with a placeholder %@";
+"Invalid MSISDN format" = "Invalid MSISDN format";

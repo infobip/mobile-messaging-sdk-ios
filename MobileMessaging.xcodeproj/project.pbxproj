@@ -401,6 +401,10 @@
 		C39000012E3C100000000001 /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		C39000012E3C100000000002 /* rw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = rw; path = rw.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		C39000012E3C100000000003 /* lg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lg; path = lg.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		A6D532BE8CCA5F3F88D35C43 /* bs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bs; path = bs.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		13FF59D4CD34538C9BAD9C9C /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		59B06426555A5CD4B8D36938 /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		9E41AA6624FB5A5E8C3A875E /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		7645560B1F78FF4F00B8F14B /* MMKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMKeychain.swift; sourceTree = "<group>"; };
 		7645560C1F78FF4F00B8F14B /* MMLoggingUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMLoggingUtil.swift; sourceTree = "<group>"; };
 		7645560F1F78FF4F00B8F14B /* MMVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMVersion.swift; sourceTree = "<group>"; };
@@ -597,6 +601,12 @@
 		A84781C02AC18440009FA3F7 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		A84781C12AC18440009FA3F7 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		A86ABE51285C646F00D5E00C /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		7495A837D905552A8D777132 /* bs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bs; path = bs.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		FD1C64D0DC0458C39B258725 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		5F5F8831D6BF59B79897960C /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		0E60910E59495B68990DD0A3 /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		03D2E5F259CFF913BEC07617 /* sq */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sq; path = sq.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		BD563B795D087B26568194CA /* sq */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sq; path = sq.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		A87017A729028E6F00B696CE /* MMWebRTCService+Push.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MMWebRTCService+Push.swift"; sourceTree = "<group>"; };
 		A88E21552BADA839000C10A8 /* MMDispatchQueue.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMDispatchQueue.swift; sourceTree = "<group>"; };
 		A8947B272DC9E97800A3ACBF /* LiveChatAPI+Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveChatAPI+Models.swift"; sourceTree = "<group>"; };
@@ -1434,6 +1444,10 @@
 				uk,
 				sq,
 				sr,
+				bs,
+				el,
+				lt,
+				lv,
 			);
 			mainGroup = 7DB346D0F39D3F0E887471402A8071AB;
 			productRefGroup = 1EC852B12152CDB7042DD88F7126A70F /* Products */;
@@ -1758,6 +1772,11 @@
 				C39000012E3C100000000001 /* sw */,
 				C39000012E3C100000000002 /* rw */,
 				C39000012E3C100000000003 /* lg */,
+				A6D532BE8CCA5F3F88D35C43 /* bs */,
+				13FF59D4CD34538C9BAD9C9C /* el */,
+				59B06426555A5CD4B8D36938 /* lt */,
+				9E41AA6624FB5A5E8C3A875E /* lv */,
+				03D2E5F259CFF913BEC07617 /* sq */,
 			);
 			name = MobileMessaging.strings;
 			path = ../../Resources/Localization;
@@ -1803,6 +1822,11 @@
 				C39000012E3C100000000004 /* sw */,
 				C39000012E3C100000000005 /* rw */,
 				C39000012E3C100000000006 /* lg */,
+				7495A837D905552A8D777132 /* bs */,
+				FD1C64D0DC0458C39B258725 /* el */,
+				5F5F8831D6BF59B79897960C /* lt */,
+				0E60910E59495B68990DD0A3 /* lv */,
+				BD563B795D087B26568194CA /* sq */,
 			);
 			name = InAppChat.strings;
 			sourceTree = "<group>";

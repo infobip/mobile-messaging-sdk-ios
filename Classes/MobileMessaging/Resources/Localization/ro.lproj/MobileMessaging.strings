@@ -1,5 +1,5 @@
 "mm_button_accept" = "Acceptă";
-"mm_button_decline" = "Refiză";
+"mm_button_decline" = "Refuză";
 "mm_button_cancel" = "Anulează";
 "mm_button_open" = "Deschide";
 "mm_bad_request" = "Cerere greşită";
@@ -10,7 +10,7 @@
 "mm_something_went_wrong" = "Ceva n-a mers bine.";
 "mm_something_went_wrong_please_contact_support" = "Ceva n-a mers bine. Vă rugăm să contactați asistența.";
 "mm_video_call" = "apel video";
-"mm_flip_camera" = "flip camera";
+"mm_flip_camera" = "Comută camera";
 "mm_speaker" = "difuzor";
 "mm_calling" = "apel (%1$@)";
 "mm_microphone_muted" = "Microfonul dvs. este dezactivat.";

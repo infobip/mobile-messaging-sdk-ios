@@ -13,10 +13,10 @@
 "mm_flip_camera" = "מצלמה להעיף";
 "mm_speaker" = "רַמקוֹל";
 "mm_calling" = "מתקשר (%1$@)";
-"mm_microphone_muted" = "שפה אלבנית";
+"mm_microphone_muted" = "המיקרופון שלך מושתק.";
 "mm_notification_ringing" = "מצלצל...";
 "mm_audio_permission_not_granted" = "הרשאת שמע לא ניתנה";
-"mm_calls_usage_error" = "אירעה שגיאה במניעת שימוש נכון בשיחות, אנא צור קשר עם התמיכה";
+"mm_calls_usage_error" = "אירעה שגיאה שמונעת שימוש תקין בשיחות. אנא פנה לתמיכה.";
 "mm_dialpad" = "משטח חיוג";
 "mm_permission_needed" = "צריך רשות";
 "mm_camera_permission_permanently_denied" = "המצלמה נדחתה לצמיתות.";
@@ -27,6 +27,6 @@
 "mm_user_not_found_destination" = "משתמש קצה לא נמצא ביעד";
 "mm_user_declined_call" = "השיחה נדחתה על ידי משתמש הקצה";
 "mm_screen_share" = "שיתוף מסך";
-"mm_user_sharing_screen" = "אתה משתף מסךאתה משתף את המסך";
+"mm_user_sharing_screen" = "אתה משתף את המסך.";
 "mm_stop_sharing" = "הפסק לשתף מסך";
 "mm_connection_problems" = "השיחה נותקה. מנסה להתחבר מחדש";

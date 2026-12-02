@@ -1,5 +1,5 @@
 "mm_button_accept" = "Pranoje";
-"mm_button_decline" = "Rënia";
+"mm_button_decline" = "Refuzoje";
 "mm_button_cancel" = "Anulo";
 "mm_button_open" = "Hapur";
 "mm_bad_request" = "Kerkese e keqe";
@@ -12,7 +12,7 @@
 "mm_video_call" = "video thirrje";
 "mm_flip_camera" = "kthejeni kamerën";
 "mm_speaker" = "folesin";
-"mm_calling" = "po thërret";
+"mm_calling" = "po thërret (%1$@)";
 "mm_microphone_muted" = "Mikrofoni juaj është i çaktivizuar.";
 "mm_notification_ringing" = "Po kumbon...";
 "mm_audio_permission_not_granted" = "Leja audio nuk është dhënë";
@@ -26,7 +26,7 @@
 "mm_user_busy" = "Përdoruesi ishte i zënë";
 "mm_user_not_found_destination" = "Përdoruesi përfundimtar nuk u gjet në destinacion";
 "mm_user_declined_call" = "Telefonata u refuzua nga përdoruesi fundor";
-"mm_screen_share" = "Ndarjen e ekranit";
+"mm_screen_share" = "Ndarja e ekranit";
 "mm_user_sharing_screen" = "Po ndani një ekran.";
 "mm_stop_sharing" = "Ndalo ndarjen e ekranit";
 "mm_connection_problems" = "Telefonata u shkëput. Duke u përpjekur për t'u rilidhur…";

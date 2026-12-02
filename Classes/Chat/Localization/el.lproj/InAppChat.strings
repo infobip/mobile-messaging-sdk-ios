@@ -1,0 +1,10 @@
+"mm_no_connection_label" = "Δεν υπάρχει σύνδεση";
+"mm_send_message_placeholder" = "Στείλτε ένα μήνυμα...";
+"mm_action_sheet_take_photo_or_video" = "Λήψη φωτογραφίας ή βίντεο";
+"mm_action_sheet_photo_library" = "Βιβλιοθήκη φωτογραφιών";
+"mm_action_sheet_browse" = "Αναζήτηση";
+"mm_button_settings" = "Ρυθμίσεις";
+"mm_attachment_upload_failed_alert_title" = "Αποτυχία μεταφόρτωσης συνημμένου";
+"mm_attachment_upload_failed_alert_message" = "Υπέρβαση του μέγιστου επιτρεπόμενου μεγέθους";
+"mm_permissions_alert_message" = "Για να παραχωρήσετε δικαιώματα, μεταβείτε στις Ρυθμίσεις.";
+"mm_error_try_again_or_contact_support" = "Δοκιμάστε ξανά αργότερα ή επικοινωνήστε με την υποστήριξη πελατών. Κωδικός σφάλματος: %1$@.";

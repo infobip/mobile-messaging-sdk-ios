@@ -6,8 +6,8 @@
 "mm_cancel" = "Annuleren";
 "mm_no_internet_connection" = "Geen internet verbinding";
 "mm_ok" = "Oké";
-"mm_settings" = "Oké";
-"mm_something_went_wrong" = "Er is iets fout gegaan.";
+"mm_settings" = "Instellingen";
+"mm_something_went_wrong" = "Er is iets misgegaan.";
 "mm_something_went_wrong_please_contact_support" = "Er is iets fout gegaan. Neem contact op met ondersteuning.";
 "mm_video_call" = "video-oproep";
 "mm_flip_camera" = "camera draaien";

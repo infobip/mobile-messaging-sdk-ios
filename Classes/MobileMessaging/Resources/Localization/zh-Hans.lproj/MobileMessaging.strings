@@ -13,7 +13,7 @@
 "mm_flip_camera" = "切换相机";
 "mm_speaker" = "扬声器";
 "mm_calling" = "呼叫(%1$@)";
-"mm_microphone_muted" = "您的麦克风未开启";
+"mm_microphone_muted" = "您的麦克风已静音。";
 "mm_notification_ringing" = "响铃中…";
 "mm_audio_permission_not_granted" = "未授予音频权限";
 "mm_calls_usage_error" = "出现错误无法正常使用通话功能，请联系技术支持";
@@ -24,8 +24,8 @@
 "mm_microphone" = "麦克风";
 "mm_finish_current_call" = "结束当前通话以开始一个新的通话";
 "mm_user_busy" = "用户忙";
-"mm_user_not_found_destination" = "该用户不存在";
-"mm_user_declined_call" = "用户已拒绝";
+"mm_user_not_found_destination" = "未找到目标用户";
+"mm_user_declined_call" = "用户拒绝了通话";
 "mm_screen_share" = "共享屏幕";
 "mm_user_sharing_screen" = "您正在共享屏幕。";
 "mm_stop_sharing" = "停止共享屏幕";

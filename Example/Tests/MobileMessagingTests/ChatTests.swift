@@ -537,6 +537,30 @@ class ChatLanguageTests: MMTestCase {
 		XCTAssertEqual(language, MMLanguage.fr)
 	}
 
+	func testNewLocalesLoadStringsFromCoreAndChatBundles() {
+		MMTestCase.startWithCorrectApplicationCode()
+		_ = mobileMessagingInstance.withInAppChat()
+		guard let service = MMInAppChatService.sharedInstance else { XCTFail("Chat service unavailable"); return }
+
+		let locales: [(tag: String, language: MMLanguage, accept: String, message: String)] = [
+			("bs-BA", .bs, "Prihvati", "Pošaljite poruku..."),
+			("el-GR", .el, "Αποδοχή", "Στείλτε ένα μήνυμα..."),
+			("lt-LT", .lt, "Priimti", "Siųskite žinutę..."),
+			("lv-LV", .lv, "Pieņemt", "Sūtiet ziņu...")
+		]
+
+		for locale in locales {
+			service.setLanguage(locale.tag)
+			XCTAssertEqual(MMLanguage.sessionLanguage, locale.language)
+			XCTAssertEqual(MMLanguage.resourceLanguageCode, locale.language.stringValue)
+			XCTAssertEqual(MMLoc.buttonAccept, locale.accept)
+			XCTAssertEqual(
+				ChatLocalization.localizedString(forKey: "mm_send_message_placeholder", defaultString: "missing"),
+				locale.message
+			)
+		}
+	}
+
 	func testSetLanguage_ResourceOnlyLocalePreservesRequestedLanguage() {
 		MMTestCase.startWithCorrectApplicationCode()
 		_ = mobileMessagingInstance.withInAppChat()
@@ -564,7 +588,8 @@ class ChatLanguageTests: MMTestCase {
 		XCTAssertEqual(MMLanguage.resourceLanguageCode, "sw")
 		MMLanguage.sessionLanguage = .bs
 		XCTAssertEqual(MMLanguage.sessionLanguage, .bs)
-		XCTAssertEqual(MMLanguage.resourceLanguageCode, "en")
+		XCTAssertEqual(MMLanguage.resourceLanguageCode, "bs")
+		XCTAssertEqual(MMLoc.buttonAccept, "Prihvati")
 	}
 
 	func testResourceOnlyHebrewResolvesRightToLeftDirection() {
@@ -721,7 +746,7 @@ class ChatLanguageTests: MMTestCase {
 	func testChatLanguageDoesNotDependOnBundledStrings() {
 		let resourceLocalizations = MobileMessaging.resourceBundle.localizations
 		let languages: [(tag: String, language: MMLanguage)] = [
-			("bs-BA", .bs), ("el-GR", .el), ("lt-LT", .lt), ("lv-LV", .lv), ("sl-SI", .sl)
+			("sl-SI", .sl)
 		]
 		for item in languages {
 			let resolved = MMLanguage.resolveLanguages(

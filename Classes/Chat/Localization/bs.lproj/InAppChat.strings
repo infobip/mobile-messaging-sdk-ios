@@ -1,0 +1,10 @@
+"mm_no_connection_label" = "Nema veze";
+"mm_send_message_placeholder" = "Pošaljite poruku...";
+"mm_action_sheet_take_photo_or_video" = "Snimi fotografiju ili video";
+"mm_action_sheet_photo_library" = "Fototeka";
+"mm_action_sheet_browse" = "Pregledaj";
+"mm_button_settings" = "Postavke";
+"mm_attachment_upload_failed_alert_title" = "Prijenos privitka nije uspio";
+"mm_attachment_upload_failed_alert_message" = "Prekoračena je najveća dopuštena veličina";
+"mm_permissions_alert_message" = "Da biste odobrili dozvole, idite u Postavke.";
+"mm_error_try_again_or_contact_support" = "Pokušajte ponovo kasnije ili se obratite korisničkoj podršci. Šifra greške: %1$@.";

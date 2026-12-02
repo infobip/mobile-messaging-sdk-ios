@@ -28,10 +28,10 @@ public enum MMLoc {
     public static var `callsUsageError`: String { return  MMLocalization.localizedString(forKey: "mm_calls_usage_error", defaultString: "There was an error preventing proper usage of calls, please contact support") }
     public static var `dialpad`: String { return  MMLocalization.localizedString(forKey: "mm_dialpad", defaultString: "dialpad") }
     public static var `permissionNeeded`: String { return  MMLocalization.localizedString(forKey: "mm_permission_needed", defaultString: "Permission needed") }
-    public static var `cameraPermissionPermanentlyDenied`: String { return  MMLocalization.localizedString(forKey: "mm_camera_permission_permanently_denied", defaultString: "Camera is permanently denied.") }
-    public static var `microphonePermissionPermanentlyDenied`: String { return  MMLocalization.localizedString(forKey: "mm_microphone_permission_permanently_denied", defaultString: "Microphone is permanently denied.") }
+    public static var `cameraPermissionPermanentlyDenied`: String { return  MMLocalization.localizedString(forKey: "mm_camera_permission_permanently_denied", defaultString: "Camera permission has been permanently denied.") }
+    public static var `microphonePermissionPermanentlyDenied`: String { return  MMLocalization.localizedString(forKey: "mm_microphone_permission_permanently_denied", defaultString: "Microphone permission has been permanently denied.") }
     public static var `microphone`: String { return  MMLocalization.localizedString(forKey: "mm_microphone", defaultString: "Microphone") }
-    public static var `finishCurrentCall`: String { return  MMLocalization.localizedString(forKey: "mm_finish_current_call", defaultString: "Finish current call to start new one.") }
+    public static var `finishCurrentCall`: String { return  MMLocalization.localizedString(forKey: "mm_finish_current_call", defaultString: "Finish the current call to start a new one.") }
     public static var `userBusy`: String { return  MMLocalization.localizedString(forKey: "mm_user_busy", defaultString: "User was busy") }
     public static var `userNotFoundDestination`: String { return  MMLocalization.localizedString(forKey: "mm_user_not_found_destination", defaultString: "End user not found at destination") }
     public static var `userDeclinedCall`: String { return  MMLocalization.localizedString(forKey: "mm_user_declined_call", defaultString: "Call declined by end user") }

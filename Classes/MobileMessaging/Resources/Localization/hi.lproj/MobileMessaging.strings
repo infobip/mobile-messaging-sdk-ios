@@ -11,7 +11,7 @@
 "mm_something_went_wrong_please_contact_support" = "कुछ गलत हो गया। कृपया समर्थन से संपर्क करें।";
 "mm_video_call" = "वीडियो कॉल";
 "mm_flip_camera" = "फ्लिप कैमरा";
-"mm_speaker" = "वक्ता";
+"mm_speaker" = "लाउडस्पीकर";
 "mm_calling" = "कॉलिंग (%1$@)";
 "mm_microphone_muted" = "आपका माइक्रोफ़ोन म्यूट है.";
 "mm_notification_ringing" = "बज रहा है...";

@@ -1,0 +1,10 @@
+"mm_no_connection_label" = "Nėra ryšio";
+"mm_send_message_placeholder" = "Siųskite žinutę...";
+"mm_action_sheet_take_photo_or_video" = "Fotografuoti arba filmuoti";
+"mm_action_sheet_photo_library" = "Nuotraukų biblioteka";
+"mm_action_sheet_browse" = "Naršyti";
+"mm_button_settings" = "Nustatymai";
+"mm_attachment_upload_failed_alert_title" = "Nepavyko įkelti priedo";
+"mm_attachment_upload_failed_alert_message" = "Viršytas didžiausias leidžiamas dydis";
+"mm_permissions_alert_message" = "Norėdami suteikti leidimus, eikite į nustatymus.";
+"mm_error_try_again_or_contact_support" = "Bandykite dar kartą vėliau arba kreipkitės į klientų aptarnavimo tarnybą. Klaidos kodas: %1$@.";

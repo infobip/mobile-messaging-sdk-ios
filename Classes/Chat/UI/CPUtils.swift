@@ -60,7 +60,7 @@ extension UIViewController {
         DispatchQueue.main.async {
             let alert = UIAlertController.mmInit(title: title, message: message, preferredStyle: .alert, sourceView: self.view)
             alert.view.tintColor = MMChatSettings.getMainTextColor()
-            alert.addAction(UIAlertAction(title: MMLocalization.localizedString(forKey: "mm_ok", defaultString: "Cancel"), style: .cancel, handler: dismissActionHandler))
+            alert.addAction(UIAlertAction(title: MMLocalization.localizedString(forKey: "mm_ok", defaultString: "OK"), style: .cancel, handler: dismissActionHandler))
             self.present(alert, animated: true, completion: nil)
         }
     }

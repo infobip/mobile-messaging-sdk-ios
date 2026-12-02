@@ -19,10 +19,10 @@
 "mm_calls_usage_error" = "There was an error preventing proper usage of calls, please contact support";
 "mm_dialpad" = "dialpad";
 "mm_permission_needed" = "Permission needed";
-"mm_camera_permission_permanently_denied" = "Camera is permanently denied.";
-"mm_microphone_permission_permanently_denied" = "Microphone is permanently denied.";
+"mm_camera_permission_permanently_denied" = "Camera permission has been permanently denied.";
+"mm_microphone_permission_permanently_denied" = "Microphone permission has been permanently denied.";
 "mm_microphone" = "Microphone";
-"mm_finish_current_call" = "Finish current call to start new one.";
+"mm_finish_current_call" = "Finish the current call to start a new one.";
 "mm_user_busy" = "User was busy";
 "mm_user_not_found_destination" = "End user not found at destination";
 "mm_user_declined_call" = "Call declined by end user";
