@@ -7,5 +7,5 @@
 //
 
 class MMVersion {
-    static let mobileMessagingVersion = "15.12.1"
+    static let mobileMessagingVersion = "16.0.0"
 }
