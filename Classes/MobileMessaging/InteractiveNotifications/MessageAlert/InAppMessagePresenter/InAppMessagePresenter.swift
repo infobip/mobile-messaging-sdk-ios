@@ -27,12 +27,19 @@ protocol InAppMessagePresenterDelegate: AnyObject {
     /// - Returns: The view controller which will be used to present the message. If it's `nil`, the process will not continue.
     func getPresenterViewController() -> UIViewController?
     
+    /// Called on the **main thread** immediately before the message is handed over to UIKit.
+    /// - Returns: An instruction whether to continue the process. If it's `false`, `didAbortPresentation()` follows.
+    func shouldPresent() -> Bool
+    
     /// Called after the message has been dismissed.
     func didDismissMessage()
     
     /// Called when it becomes evidend that the message cannot be presented.
     func didFailToPresent()
     
-    /// Called when presented the message successfully.
+    /// Called when the process was stopped on purpose (by `shouldLoadResources()` or `shouldPresent()`) before anything was presented.
+    func didAbortPresentation()
+    
+    /// Called after the message has been presented successfully, i.e. once UIKit confirmed the presentation.
     func didPresent()
 }

@@ -33,8 +33,10 @@ class RetryableDownloadTask: NamedLogger {
 		let request = URLRequest(url: contentUrl)
 		logDebug("starting download attempt \(attemptsMade)/\(maxAttempts) with request \(request)...")
 
-		let task = urlSession.downloadTask(with: request) { [weak self] tempURL, response, error in
-			guard let self = self else { return }
+		// `self` is captured strongly on purpose: callers don't keep the returned task, so it has to stay alive until the
+		// download finishes, otherwise the completion would never be called. URLSession releases this closure once the
+		// task completes, which breaks the temporary cycle.
+		let task = urlSession.downloadTask(with: request) { tempURL, response, error in
 
 			if let error = error {
 				if self.attemptsMade < self.maxAttempts {

@@ -10,7 +10,7 @@
 class NativeInAppMessagePresenter: NamedLogger, InAppMessagePresenter, NativeInteractiveMessageAlertControllerDelegate {
     private let message: MM_MTMessage
     private let text: String
-    private unowned let delegate: InAppMessagePresenterDelegate
+    private weak var delegate: InAppMessagePresenterDelegate?
     private var messageController: NativeInteractiveMessageAlertController?
     
     init(forMessage message: MM_MTMessage, text: String, withDelegate delegate: InAppMessagePresenterDelegate) {
@@ -21,8 +21,8 @@ class NativeInAppMessagePresenter: NamedLogger, InAppMessagePresenter, NativeInt
     
     // MARK: - InAppMessagePresenter
     func presentMessage() {
-        guard delegate.shouldLoadResources() else {
-            self.delegate.didFailToPresent()
+        guard let delegate, delegate.shouldLoadResources() else {
+            self.delegate?.didAbortPresentation()
             return
         }
 
@@ -48,7 +48,9 @@ class NativeInAppMessagePresenter: NamedLogger, InAppMessagePresenter, NativeInt
 
         logDebug("downloading image attachment \(String(describing: safeUrl))...")
 
-        message.downloadImageAttachment() { (url, error) in
+        // Weak, so a cancelled alert operation (and this presenter) can be released while the image is still downloading.
+        message.downloadImageAttachment() { [weak self] (url, error) in
+            guard let self else { return }
             if let url, let data = try? Data(contentsOf: url) {
                 self.logDebug("image attachment downloaded")
                 let image = DefaultImageProcessor().process(item: ImageProcessItem.data(data), options: [])
@@ -61,15 +63,16 @@ class NativeInAppMessagePresenter: NamedLogger, InAppMessagePresenter, NativeInt
     }
     
     private func present(image: UIImage?) -> Void {
-        let category = message.getCategoryForInteractiveMessageAlertController()
-        let newMessageController = createMessageControllerWithCategory(category, image: image)
-        
+        // The alert operation may have been cancelled and released while the image was downloading.
+        guard let delegate else { return }
         guard let presenterController = delegate.getPresenterViewController() else {
             logError("couldn't find the presenter view controller to present the message")
             delegate.didFailToPresent()
             return
         }
 
+        let category = message.getCategoryForInteractiveMessageAlertController()
+        let newMessageController = createMessageControllerWithCategory(category, image: image)
         self.messageController = newMessageController
         newMessageController.delegate = self
         presenterController.present(newMessageController, animated: true, completion: nil)
@@ -77,7 +80,7 @@ class NativeInAppMessagePresenter: NamedLogger, InAppMessagePresenter, NativeInt
     
     // MARK: - NativeInteractiveMessageAlertControllerDelegate
     func nativeInteractiveMessageAlertControllerDidDismissWithAction(_ action: MMNotificationAction, categoryId: String?) {
-        self.delegate.didDismissMessage()
+        self.delegate?.didDismissMessage()
         self.messageController = nil
         
         MobileMessaging.handleAction(

@@ -19,6 +19,7 @@
 		5087EDB01CEF067100B85546 /* InfoTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAC1CEF067100B85546 /* InfoTableViewController.swift */; };
 		5087EDB11CEF067100B85546 /* ListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAD1CEF067100B85546 /* ListViewController.swift */; };
 		5087EDB21CEF067100B85546 /* MessageDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAE1CEF067100B85546 /* MessageDetailsViewController.swift */; };
+		F8186E022EB0000000C0FFEE /* InAppDisplayTestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8186E012EB0000000C0FFEE /* InAppDisplayTestViewController.swift */; };
 		5087EDB31CEF067100B85546 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAF1CEF067100B85546 /* SettingsViewController.swift */; };
 		50B8C10D1CAD3362000FB79A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
@@ -75,6 +76,7 @@
 		5087EDAC1CEF067100B85546 /* InfoTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InfoTableViewController.swift; sourceTree = "<group>"; };
 		5087EDAD1CEF067100B85546 /* ListViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListViewController.swift; sourceTree = "<group>"; };
 		5087EDAE1CEF067100B85546 /* MessageDetailsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageDetailsViewController.swift; sourceTree = "<group>"; };
+		F8186E012EB0000000C0FFEE /* InAppDisplayTestViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InAppDisplayTestViewController.swift; sourceTree = "<group>"; };
 		5087EDAF1CEF067100B85546 /* SettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* MobileMessagingExample_SPM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MobileMessagingExample_SPM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -136,6 +138,7 @@
 				5087EDAD1CEF067100B85546 /* ListViewController.swift */,
 				5087EDAE1CEF067100B85546 /* MessageDetailsViewController.swift */,
 				5087EDAF1CEF067100B85546 /* SettingsViewController.swift */,
+				F8186E012EB0000000C0FFEE /* InAppDisplayTestViewController.swift */,
 				A04F34BE1F5950AE00B9CC6E /* ViewControllerWithToolbar.swift */,
 			);
 			name = ViewControllers;
@@ -453,6 +456,7 @@
 				607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */,
 				5087EDB11CEF067100B85546 /* ListViewController.swift in Sources */,
 				5087EDB31CEF067100B85546 /* SettingsViewController.swift in Sources */,
+				F8186E022EB0000000C0FFEE /* InAppDisplayTestViewController.swift in Sources */,
 				0230BA912DDDD5DB00525CE1 /* JwtSupplierExampleImpl.swift in Sources */,
 				A0ED14F91F4EEB2700EB3262 /* InteractiveNotifications.swift in Sources */,
 			);

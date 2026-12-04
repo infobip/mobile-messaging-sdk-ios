@@ -25,25 +25,41 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func applicationDidFinishLaunching(_ application: UIApplication) {
         if !ProcessInfo.processInfo.arguments.contains("-IsStartedToRunTests") {    
             setupLogging()
-            
-            let jwtSupplier = JwtSupplierExampleImpl()
-            jwtSupplier.setExternalUserId("jwtExtUserId1")
-            
-            let jwtSupplierNil = JwtSupplierExampleNilImpl()
-            
-            MobileMessaging
-                .withApplicationCode(
-                    "<# your application code #>",
-                    notificationType: MMUserNotificationType(options: [.alert, .sound]))?
-                .withInteractiveNotificationCategories(customCategories)
-                .withFullFeaturedInApps()
-                .withJwtSupplier(jwtSupplier)
-                .start()
-            
-            MobileMessaging.jwtSupplier = jwtSupplierNil
-            //MobileMessaging.setJwtSupplier(jwtSupplier)
+            startMobileMessaging()
         }
         UIToolbar.setupAppearance()
+    }
+    
+    /// Starts the SDK. Also used by the "Restart SDK" scenario of the In-App Display test screen (Tools tab).
+    func startMobileMessaging() {
+        let jwtSupplier = JwtSupplierExampleImpl()
+        jwtSupplier.setExternalUserId("jwtExtUserId1")
+        
+        let jwtSupplierNil = JwtSupplierExampleNilImpl()
+        
+        // In-app display testing, see InAppDisplayTestViewController. Display is enabled by default.
+        let inAppDisplayEnabledOnStart = !InAppDisplayStartupSettings.startDisabled
+        
+        MobileMessaging
+            .withApplicationCode(
+                "9521d5d4fab8af8bf87c2f3174affea2-b4f789ef-374a-42be-a590-2f7d1b6f2c81",
+                notificationType: MMUserNotificationType(options: [.alert, .sound]))?
+            .withInteractiveNotificationCategories(customCategories)
+            .withFullFeaturedInApps()
+            .withFullFeaturedInAppDisplayEnabled(inAppDisplayEnabledOnStart)
+            .withJwtSupplier(jwtSupplier)
+            .start()
+        
+        MobileMessaging.jwtSupplier = jwtSupplierNil
+        //MobileMessaging.setJwtSupplier(jwtSupplier)
+        
+        let monitor = InAppDisplayMonitor.shared
+        MobileMessaging.messageHandlingDelegate = monitor
+        monitor.log("SDK started, display \(inAppDisplayEnabledOnStart ? "enabled" : "DISABLED") on start")
+        let autoEnableDelay = InAppDisplayStartupSettings.autoEnableDelay
+        if !inAppDisplayEnabledOnStart && autoEnableDelay > 0 {
+            monitor.scheduleDisplayEnabled(true, after: TimeInterval(autoEnableDelay), reason: "simulated login \(autoEnableDelay) s after start")
+        }
     }
     
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
@@ -66,9 +82,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                     MobileMessaging.scheduleUserNotification(with: message) {
                         MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: completionHandler)
                     }
+                } else {
+                    completionHandler(.noData)
                 }
             } else if !isExpired {
                 MobileMessaging.didReceiveRemoteNotification(userInfo, fetchCompletionHandler: completionHandler)
+            } else {
+                // Expired (validUntil passed), dropped on purpose. iOS still requires the completion handler to be called.
+                completionHandler(.noData)
             }
         } else {
             // Other push vendors might have their code here and handle a remote notification as well.

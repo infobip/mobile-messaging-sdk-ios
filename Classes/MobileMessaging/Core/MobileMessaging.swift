@@ -75,11 +75,23 @@ public final class MobileMessaging: NSObject, NamedLogger {
     
     /**
      Fabric method for Mobile Messaging session.
-     Use this method to enable Full-featured In-App notifications (more about this feature - https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-notifications#full-featured-in-app-notifications)
-     - remark: Without enabling Full-featured In-app notifications `MMNotificationMessageReceived` event is triggered, but In-App not processed and not displayed within WebView.
+     Use this method to enable In-App notifications (more about this feature - https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-notifications#full-featured-in-app-notifications)
+     - remark: Without enabling In-App notifications `MMNotificationMessageReceived` event is triggered, but In-App not processed and not displayed within WebView.
      */
     public func withFullFeaturedInApps() -> MobileMessaging {
         fullFeaturedInAppsEnabled = true
+        return self
+    }
+    
+    /**
+     Fabric method for Mobile Messaging session.
+     Use this method to configure whether In-App notifications may be displayed from the start of the session. Display is enabled by default.
+     Disable it if In-App notifications must not appear before your UI is ready, i.e. before login or while the application is locked, and enable it later with `MobileMessaging.setFullFeaturedInAppDisplayEnabled(true)`.
+     - parameter enabled: Initial display permission for In-App notifications.
+     - remark: This setting doesn't enable In-App notifications, `withFullFeaturedInApps()` is still required. It doesn't affect message reception and delivery reporting, nor mirror push notifications. The permission isn't persisted: every new session starts with the value configured here.
+     */
+    public func withFullFeaturedInAppDisplayEnabled(_ enabled: Bool) -> MobileMessaging {
+        fullFeaturedInAppDisplayController.configureInitialDisplayEnabled(enabled)
         return self
     }
     
@@ -617,6 +629,29 @@ public final class MobileMessaging: NSObject, NamedLogger {
     }
     
     /**
+     Pauses or resumes displaying of In-App notifications at runtime.
+     
+     While the display is disabled, or while the application isn't active, In-App notifications are received and reported as usual, but not displayed. Only the latest of them is retained in memory and it is displayed once the display gets enabled and the application is active, provided it hasn't expired. Older messages are never displayed afterwards.
+     Disabling the display doesn't dismiss an In-App notification that is already visible. The permission isn't persisted: every new session starts with the value configured by `withFullFeaturedInAppDisplayEnabled(_:)` (enabled by default).
+     - parameter enabled: Whether In-App notifications may be displayed.
+     - remark: Enable the display only once your UI is ready to show In-App notifications. This isn't an authentication or data-access security mechanism. Mirror push notifications aren't affected.
+     */
+    public class func setFullFeaturedInAppDisplayEnabled(_ enabled: Bool) {
+        guard let mm = MobileMessaging.sharedInstance else {
+            MMLogWarn("[MobileMessaging] In-app display permission can't be changed, the SDK isn't initialized")
+            return
+        }
+        mm.fullFeaturedInAppDisplayController.setDisplayEnabled(enabled)
+    }
+    
+    /**
+     Whether In-App notifications may currently be displayed. See `setFullFeaturedInAppDisplayEnabled(_:)`. Returns `true` (the default) if the SDK isn't initialized.
+     */
+    public class var isFullFeaturedInAppDisplayEnabled: Bool {
+        return MobileMessaging.sharedInstance?.fullFeaturedInAppDisplayController.isDisplayEnabled ?? true
+    }
+    
+    /**
      It is strongly recommended to setup UNUserNotificationCenter delegate as soon as possible during the app launch in order to handle user notifications interactions properly. This method allows you to set the delegate up independently from MobileMessaging initialization.
      */
     public class func setupUserNotificationCenterDelegate() {
@@ -638,6 +673,8 @@ public final class MobileMessaging: NSObject, NamedLogger {
     public let applicationCode: String
     var registeringForRemoteNotificationsDisabled: Bool = false
     var fullFeaturedInAppsEnabled: Bool = false
+    /// Display permission and pending content of In-App notifications. Lives in memory only, for the lifetime of this instance.
+    let fullFeaturedInAppDisplayController = FullFeaturedInAppDisplayController()
     var overridingNotificationCenterDeleageDisabled: Bool = false
     var unregisteringForRemoteNotificationsDisabled: Bool = false
     var storageType: MMStorageType = .SQLite
@@ -697,6 +734,7 @@ public final class MobileMessaging: NSObject, NamedLogger {
                 MobileMessaging.keychain.clear()
             }
             mm.apnsRegistrationManager.cleanup()
+            mm.fullFeaturedInAppDisplayController.clearPendingContent()
             MobileMessaging.keychain.applicationCode = nil
         }
         
@@ -720,6 +758,8 @@ public final class MobileMessaging: NSObject, NamedLogger {
         NotificationCenter.default.post(name: Notification.Name.init("mobileMessagingWillStop"), object: self)
         
         apnsRegistrationManager.stop()
+        // Pending in-app content must not outlive the session, and runtime permission changes must not leak into the next one.
+        fullFeaturedInAppDisplayController.reset()
         
         let dispatchGroup = DispatchGroup()
         performForEachSubservice { subservice in

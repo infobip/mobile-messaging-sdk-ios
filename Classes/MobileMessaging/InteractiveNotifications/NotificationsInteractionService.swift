@@ -301,6 +301,12 @@ public class NotificationsInteractionService: MobileMessagingService {
         syncWithServer({_ in completion() })
     }
     
+    public override func depersonalizeService(_ mmContext: MobileMessaging, userInitiated: Bool, completion: @escaping () -> Void) {
+        // A pending in-app message belongs to the previous user. The display permission is kept as is.
+        mmContext.fullFeaturedInAppDisplayController.clearPendingContent()
+        completion()
+    }
+    
     func syncWithServer(_ completion: @escaping (NSError?) -> Void) {
         assert(!Thread.isMainThread)
         self.mmContext.retryMoMessageSending() { (_, error) in

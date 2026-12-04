@@ -45,8 +45,17 @@ class SettingsViewController : UIViewController, UITextFieldDelegate {
 		// Set placeholder for external user ID field
 		externalUserIdTextField.placeholder = "Enter External User ID"
 		
+		// Scenarios for testing in-app display permission (MobileMessaging.setFullFeaturedInAppDisplayEnabled)
+		let inAppDisplayButton = UIBarButtonItem(title: "In-App Display", style: .plain, target: self, action: #selector(openInAppDisplayTests))
+		inAppDisplayButton.tintColor = .white
+		navigationItem.leftBarButtonItem = inAppDisplayButton
+		
 		// Fetch current user state from server
 		fetchUserAndUpdateUI()
+	}
+
+	@objc private func openInAppDisplayTests() {
+		navigationController?.pushViewController(InAppDisplayTestViewController(), animated: true)
 	}
 
 	//MARK: UITextFieldDelegate

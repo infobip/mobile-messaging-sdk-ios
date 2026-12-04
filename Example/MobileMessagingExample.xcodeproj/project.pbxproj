@@ -32,6 +32,7 @@
 		5087EDB01CEF067100B85546 /* InfoTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAC1CEF067100B85546 /* InfoTableViewController.swift */; };
 		5087EDB11CEF067100B85546 /* ListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAD1CEF067100B85546 /* ListViewController.swift */; };
 		5087EDB21CEF067100B85546 /* MessageDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAE1CEF067100B85546 /* MessageDetailsViewController.swift */; };
+		F8186C022EB0000000C0FFEE /* InAppDisplayTestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8186C012EB0000000C0FFEE /* InAppDisplayTestViewController.swift */; };
 		5087EDB31CEF067100B85546 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAF1CEF067100B85546 /* SettingsViewController.swift */; };
 		50B8C10D1CAD3362000FB79A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
@@ -45,6 +46,10 @@
 		76174FD92334F8F6000438A8 /* PrimaryDeviceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADB4039820E248690020CA64 /* PrimaryDeviceTests.swift */; };
 		76174FDA2334F9B2000438A8 /* PersonalizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7636909D21F0B7E9000CF3F8 /* PersonalizeTests.swift */; };
 		76174FDB2334F9B3000438A8 /* PersonalizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7636909D21F0B7E9000CF3F8 /* PersonalizeTests.swift */; };
+		F8186B022EB0000000C0FFEE /* FullFeaturedInAppDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8186B012EB0000000C0FFEE /* FullFeaturedInAppDisplayTests.swift */; };
+		F8186B032EB0000000C0FFEE /* FullFeaturedInAppDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8186B012EB0000000C0FFEE /* FullFeaturedInAppDisplayTests.swift */; };
+		F8186D022EB0000000C0FFEE /* RetryableDownloadTaskTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8186D012EB0000000C0FFEE /* RetryableDownloadTaskTests.swift */; };
+		F8186D032EB0000000C0FFEE /* RetryableDownloadTaskTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8186D012EB0000000C0FFEE /* RetryableDownloadTaskTests.swift */; };
 		762E22D42417BED8003E2696 /* InAppAlertTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762E22D32417BED8003E2696 /* InAppAlertTests.swift */; };
 		762E22D52417BED8003E2696 /* InAppAlertTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762E22D32417BED8003E2696 /* InAppAlertTests.swift */; };
 		762E2E5427F1C04200CFC5ED /* OtherVendorsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762E2E5327F1C04200CFC5ED /* OtherVendorsTests.swift */; };
@@ -211,6 +216,7 @@
 		5087EDAC1CEF067100B85546 /* InfoTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InfoTableViewController.swift; sourceTree = "<group>"; };
 		5087EDAD1CEF067100B85546 /* ListViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListViewController.swift; sourceTree = "<group>"; };
 		5087EDAE1CEF067100B85546 /* MessageDetailsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageDetailsViewController.swift; sourceTree = "<group>"; };
+		F8186C012EB0000000C0FFEE /* InAppDisplayTestViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InAppDisplayTestViewController.swift; sourceTree = "<group>"; };
 		5087EDAF1CEF067100B85546 /* SettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		508B62E31CAAA1BB009A265F /* MobileMessaging.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileMessaging.framework; path = "Pods/../build/Debug-iphoneos/MobileMessaging.framework"; sourceTree = "<group>"; };
 		509B06631D7444C900E2C065 /* SystemDataTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SystemDataTests.swift; sourceTree = "<group>"; };
@@ -224,6 +230,8 @@
 		6E3B11C21F34D4C800C48B92 /* WindowExtension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WindowExtension.swift; sourceTree = "<group>"; };
 		7614AD6D20751913004A2F90 /* DepersonalizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepersonalizeTests.swift; sourceTree = "<group>"; };
 		761D091521C7AECC00B326E8 /* InstallationsManagementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallationsManagementTests.swift; sourceTree = "<group>"; };
+		F8186B012EB0000000C0FFEE /* FullFeaturedInAppDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullFeaturedInAppDisplayTests.swift; sourceTree = "<group>"; };
+		F8186D012EB0000000C0FFEE /* RetryableDownloadTaskTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetryableDownloadTaskTests.swift; sourceTree = "<group>"; };
 		762E22D32417BED8003E2696 /* InAppAlertTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppAlertTests.swift; sourceTree = "<group>"; };
 		762E2E5327F1C04200CFC5ED /* OtherVendorsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtherVendorsTests.swift; sourceTree = "<group>"; };
 		762F9D3B22064DCB00A35F1E /* InstallationCoreDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallationCoreDataProvider.swift; sourceTree = "<group>"; };
@@ -368,6 +376,7 @@
 				5087EDAD1CEF067100B85546 /* ListViewController.swift */,
 				5087EDAE1CEF067100B85546 /* MessageDetailsViewController.swift */,
 				5087EDAF1CEF067100B85546 /* SettingsViewController.swift */,
+				F8186C012EB0000000C0FFEE /* InAppDisplayTestViewController.swift */,
 				A04F34BE1F5950AE00B9CC6E /* ViewControllerWithToolbar.swift */,
 			);
 			path = ViewControllers;
@@ -557,7 +566,9 @@
 				76E49FE922118B4B002B810D /* TimezoneFormatterTests.swift */,
 				76C3C9B923D6126100562C57 /* UserSessionTests.swift */,
 				763A1B0723E82D8400C997BC /* EventsTests.swift */,
+				F8186B012EB0000000C0FFEE /* FullFeaturedInAppDisplayTests.swift */,
 				762E22D32417BED8003E2696 /* InAppAlertTests.swift */,
+				F8186D012EB0000000C0FFEE /* RetryableDownloadTaskTests.swift */,
 				02F80FE52E2E891700E5C2B2 /* TrustedDomainsTests.swift */,
 			);
 			path = MobileMessagingTests;
@@ -1013,6 +1024,7 @@
 				607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */,
 				5087EDB11CEF067100B85546 /* ListViewController.swift in Sources */,
 				5087EDB31CEF067100B85546 /* SettingsViewController.swift in Sources */,
+				F8186C022EB0000000C0FFEE /* InAppDisplayTestViewController.swift in Sources */,
 				02E2AF6A2DD534E5004015F8 /* JwtSupplierExampleImpl.swift in Sources */,
 				A0ED14F91F4EEB2700EB3262 /* InteractiveNotifications.swift in Sources */,
 			);
@@ -1064,7 +1076,9 @@
 				A0218EE92ADFD2B900219258 /* CodingDecodingTests.swift in Sources */,
 				A026DDBD2AC3215C00A7318C /* InboxDataModelsTests.swift in Sources */,
 				A0F1B0022F00000000C0FFEE /* MMInboxFilterOptionsTests.swift in Sources */,
+				F8186B022EB0000000C0FFEE /* FullFeaturedInAppDisplayTests.swift in Sources */,
 				762E22D42417BED8003E2696 /* InAppAlertTests.swift in Sources */,
+				F8186D022EB0000000C0FFEE /* RetryableDownloadTaskTests.swift in Sources */,
 				A89C6A212F30CAF2004D545B /* UserIdentityMergeTests.swift in Sources */,
 				76AAE58125FBF58000E70F13 /* UtilsTests.swift in Sources */,
 				767B849E1EA8AD1100CCD81F /* Mocks.swift in Sources */,
@@ -1121,7 +1135,9 @@
 				76934B36232BD2F000882DAA /* RegistrationTests.swift in Sources */,
 				76934B3A232C415800882DAA /* MOMessageSendingTests.swift in Sources */,
 				7640DC3A22036F4E00F50470 /* MessageSeenTests.swift in Sources */,
+				F8186B032EB0000000C0FFEE /* FullFeaturedInAppDisplayTests.swift in Sources */,
 				762E22D52417BED8003E2696 /* InAppAlertTests.swift in Sources */,
+				F8186D032EB0000000C0FFEE /* RetryableDownloadTaskTests.swift in Sources */,
 				02F80FE82E2E891700E5C2B2 /* TrustedDomainsTests.swift in Sources */,
 				02E2AF6C2DD619DF004015F8 /* JwtValidatorTests.swift in Sources */,
 				76AAE58225FBF58000E70F13 /* UtilsTests.swift in Sources */,

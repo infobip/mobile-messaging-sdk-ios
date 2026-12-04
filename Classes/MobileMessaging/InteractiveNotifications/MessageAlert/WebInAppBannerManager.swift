@@ -79,9 +79,17 @@ class WebInAppBannerManager: NSObject, NamedLogger, WKNavigationDelegate, UserIn
         scriptEventRecipient.listener = self
     }
     
-    func startPresenting() {
-        self.container = UIApplication.usableWindow
-        guard self.container != nil else { return }
+    /// The key window of the foreground active scene, if there is one.
+    static var usableWindow: UIWindow? {
+        return UIApplication.shared.connectedScenes
+            .first(where: { $0.activationState == .foregroundActive })
+            .flatMap { $0 as? UIWindowScene }?
+            .windows
+            .first(where: { $0.isKeyWindow })
+    }
+    
+    func startPresenting(in window: UIWindow) {
+        self.container = window
         
         container.addSubview(msgView)
         
@@ -240,19 +248,6 @@ class WebInAppBannerManager: NSObject, NamedLogger, WKNavigationDelegate, UserIn
 }
 
 // MARK: - Utility Extensions
-fileprivate extension UIApplication {
-    static var usableWindow: UIWindow? {
-        get {
-            return UIApplication.shared.connectedScenes
-                .first(where: { $0.activationState == .foregroundActive })
-                .flatMap { $0 as? UIWindowScene }?
-                .windows
-                .first(where: { $0.isKeyWindow })
-        }
-    }
-}
-
-
 extension Array where Element == NSLayoutConstraint {
     /// Sets the specified priority to every constriant.
     func setPriority(_ priority: Float) {

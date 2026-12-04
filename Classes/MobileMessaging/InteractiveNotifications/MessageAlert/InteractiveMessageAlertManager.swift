@@ -32,6 +32,10 @@ class InteractiveMessageAlertManager: NamedLogger {
 
     func showModalNotificationManually(forMessage message: MM_MTMessage) {
         logDebug("Displaying modal in-app manually")
+        if let inAppMessage = message as? MMInAppMessage {
+            submitFullFeaturedInApp(inAppMessage)
+            return
+        }
         showModalNotification(forMessage: message, exclusively: false)
     }
     
@@ -46,6 +50,10 @@ class InteractiveMessageAlertManager: NamedLogger {
         
         if (MobileMessaging.messageHandlingDelegate?.shouldShowModalInAppNotification?(for: message) ?? true) {
             logDebug("Displaying modal in-app automatically")
+            if let inAppMessage = message as? MMInAppMessage {
+                submitFullFeaturedInApp(inAppMessage)
+                return
+            }
             showModalNotification(forMessage: message, exclusively: MobileMessaging.application.applicationState == .background)
         } else {
             logDebug("Modal notification for message: \(message.messageId) text: \(message.text.orNil) is disabled by MMMessageHandlingDelegate")
@@ -85,6 +93,17 @@ class InteractiveMessageAlertManager: NamedLogger {
         guard noActionPerformed else { return false }
         
         return true
+    }
+
+    /// Full-Featured in-app messages don't go to the `AlertQueue` directly. Their presentation depends on the display
+    /// permission and the application state, which `FullFeaturedInAppDisplayController` takes care of.
+    private func submitFullFeaturedInApp(_ message: MMInAppMessage) {
+        guard let mm = MobileMessaging.sharedInstance else { return }
+        guard mm.fullFeaturedInAppsEnabled else {
+            logDebug("FullFeaturedInApps are disabled. In order to use, enable by calling withFullFeaturedInApps() on MobileMessaging.start()")
+            return
+        }
+        mm.fullFeaturedInAppDisplayController.submit(message)
     }
 
 	private func showModalNotification(forMessage message: MM_MTMessage, exclusively: Bool) {

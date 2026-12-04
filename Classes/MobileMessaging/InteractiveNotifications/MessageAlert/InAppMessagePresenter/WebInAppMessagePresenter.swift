@@ -41,7 +41,7 @@ class WebInAppMessagePresenter: NamedLogger,
     private let message: MMInAppMessage
     private var webView: WKWebView?
     private var webViewDelegate: WebViewPreloadingDelegate?
-    private unowned let delegate: InAppMessagePresenterDelegate
+    private weak var delegate: InAppMessagePresenterDelegate?
     private var messageController: WebInteractiveMessageAlertController?
     private var bannerManager: WebInAppBannerManager?
     
@@ -56,26 +56,41 @@ class WebInAppMessagePresenter: NamedLogger,
     
     // MARK: - InAppMessagePresenter
     func presentMessage() {
-        guard delegate.shouldLoadResources() else {
-            self.delegate.didFailToPresent()
+        guard let delegate, delegate.shouldLoadResources() else {
+            self.delegate?.didAbortPresentation()
             return
         }
         
-        prepareWebView() { [weak self] webViewWithHeight in
+        DispatchQueue.main.async() { [weak self] in
             guard let self else { return }
-            
-            guard let webViewWithHeight else {
-                self.delegate.didFailToPresent()
+            // Display permission or application state could have changed meanwhile, check again right before loading.
+            guard let delegate = self.delegate, delegate.shouldLoadResources() else {
+                self.delegate?.didAbortPresentation()
                 return
             }
             
-            DispatchQueue.main.async() {
-                self.present(webViewWithHeight: webViewWithHeight)
+            self.prepareWebView() { [weak self] webViewWithHeight in
+                guard let self else { return }
+                
+                guard let webViewWithHeight else {
+                    self.releaseWebView()
+                    self.delegate?.didFailToPresent()
+                    return
+                }
+                
+                DispatchQueue.main.async() {
+                    self.present(webViewWithHeight: webViewWithHeight)
+                }
             }
         }
     }
     
     func dismissPresentedMessage() {
+        guard messageController != nil || bannerManager != nil else {
+            // Nothing presented yet, stop loading so late callbacks have nothing to present.
+            releaseWebView()
+            return
+        }
         // We don't know weather we have `controller` or `bannerManager` so we dismiss both.
         self.messageController?.dismiss(animated: false)
         self.bannerManager?.dismiss()
@@ -109,41 +124,81 @@ class WebInAppMessagePresenter: NamedLogger,
     }
     
     // MARK: -
+    /// Loads the message into a web view. Must be called on the **main thread**. Loading alone doesn't mark the message seen.
     private func prepareWebView(completion completionHandler: @escaping (WebViewWithHeight?) -> Void) {
-        DispatchQueue.main.async() { [self] in
-            guard let appWindow else { return completionHandler(nil) }
-            let webView = WKWebView()
-            self.webView = webView
-            webViewDelegate = WebViewPreloadingDelegate(withCompletion: {[weak self] webViewWithHeight in
-                completionHandler(webViewWithHeight)
-                self?.delegate.didPresent()
-            })
-            webView.navigationDelegate = webViewDelegate
-            webView.frame.size.width = appWindow.frame.smallerDimension - 2 * inAppHorizontalMargin
-            let request = prepareWebViewURLRequest(url: message.url)
-            webView.load(request)
-        }
+        guard let appWindow else { return completionHandler(nil) }
+        let webView = WKWebView()
+        self.webView = webView
+        webViewDelegate = WebViewPreloadingDelegate(withCompletion: completionHandler)
+        webView.navigationDelegate = webViewDelegate
+        webView.frame.size.width = appWindow.frame.smallerDimension - 2 * inAppHorizontalMargin
+        let request = prepareWebViewURLRequest(url: message.url)
+        webView.load(request)
+    }
+    
+    private func releaseWebView() {
+        webView?.navigationDelegate = nil
+        webView?.stopLoading()
+        webView = nil
+        webViewDelegate = nil
     }
     
     private func present(webViewWithHeight: WebViewWithHeight) -> Void {
+        guard let delegate, webView === webViewWithHeight.webView else {
+            // Late callback of an aborted attempt.
+            return
+        }
+        
         if message.type != .banner {
-            let newMessageController = WebInteractiveMessageAlertController(message: message,
-                                                                            webViewWithHeight: webViewWithHeight)
-            
             guard let presenterController = delegate.getPresenterViewController() else {
                 logError("couldn't find the presenter view controller to present the message")
+                releaseWebView()
                 delegate.didFailToPresent()
                 return
             }
             
+            guard delegate.shouldPresent() else {
+                releaseWebView()
+                delegate.didAbortPresentation()
+                return
+            }
+            
+            let newMessageController = WebInteractiveMessageAlertController(message: message,
+                                                                            webViewWithHeight: webViewWithHeight)
             self.messageController = newMessageController
             newMessageController.delegate = self
-            presenterController.present(newMessageController, animated: true, completion: nil)
+            presenterController.present(newMessageController, animated: true, completion: { [weak self] in
+                // Popup and fullscreen messages are seen once UIKit confirms the presentation.
+                self?.delegate?.didPresent()
+            })
+            
+            if newMessageController.presentingViewController == nil {
+                // UIKit refused the presentation (i.e. the presenter is already presenting) and won't call the completion.
+                logError("presenter view controller refused to present the message")
+                self.messageController = nil
+                releaseWebView()
+                delegate.didFailToPresent()
+            }
         } else {
+            guard let window = WebInAppBannerManager.usableWindow else {
+                logError("couldn't find the window to present the banner")
+                releaseWebView()
+                delegate.didFailToPresent()
+                return
+            }
+            
+            guard delegate.shouldPresent() else {
+                releaseWebView()
+                delegate.didAbortPresentation()
+                return
+            }
+            
             let newBannerManager = WebInAppBannerManager(message: message, webViewWithHeight: webViewWithHeight)
             self.bannerManager = newBannerManager
             newBannerManager.delegate = self
-            newBannerManager.startPresenting()
+            newBannerManager.startPresenting(in: window)
+            // Banners are seen once they are added to the window.
+            delegate.didPresent()
         }
     }
     
@@ -161,7 +216,7 @@ class WebInAppMessagePresenter: NamedLogger,
     }
     
     private func dismissAndCleanup() {
-        delegate.didDismissMessage()
+        delegate?.didDismissMessage()
         
         self.messageController = nil
         self.bannerManager = nil

@@ -56,7 +56,10 @@ class AlertQueue {
 	}
 	
 	func enqueueAlert(message: MM_MTMessage, text: String) {
-        let operation = AlertOperation(withMessage: message, text: text)
+        enqueueAlert(operation: AlertOperation(withMessage: message, text: text))
+	}
+
+	func enqueueAlert(operation: AlertOperation) {
 		operationQueue.addOperation(operation)
 	}
 }

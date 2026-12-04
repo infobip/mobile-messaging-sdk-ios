@@ -205,6 +205,7 @@
 		A0672BF72AC1A4C0005EDCD9 /* InAppMessagePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0672BE52AC1A4BF005EDCD9 /* InAppMessagePresenter.swift */; };
 		A0672BF82AC1A4C0005EDCD9 /* InteractiveMessageButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0672BE62AC1A4BF005EDCD9 /* InteractiveMessageButton.swift */; };
 		A0672BFA2AC1A4C0005EDCD9 /* WebInAppMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0672BE82AC1A4C0005EDCD9 /* WebInAppMessageView.swift */; };
+		F8186A012EB0000000C0FFEE /* FullFeaturedInAppDisplayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8186A022EB0000000C0FFEE /* FullFeaturedInAppDisplayController.swift */; };
 		A0672BFB2AC1A4C0005EDCD9 /* InteractiveMessageAlertManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0672BE92AC1A4C0005EDCD9 /* InteractiveMessageAlertManager.swift */; };
 		A0672BFC2AC1A4C0005EDCD9 /* AlertQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0672BEB2AC1A4C0005EDCD9 /* AlertQueue.swift */; };
 		A0672BFD2AC1A4C0005EDCD9 /* AlertOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0672BEC2AC1A4C0005EDCD9 /* AlertOperation.swift */; };
@@ -515,6 +516,7 @@
 		A0672BE52AC1A4BF005EDCD9 /* InAppMessagePresenter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InAppMessagePresenter.swift; sourceTree = "<group>"; };
 		A0672BE62AC1A4BF005EDCD9 /* InteractiveMessageButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InteractiveMessageButton.swift; sourceTree = "<group>"; };
 		A0672BE82AC1A4C0005EDCD9 /* WebInAppMessageView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WebInAppMessageView.swift; sourceTree = "<group>"; };
+		F8186A022EB0000000C0FFEE /* FullFeaturedInAppDisplayController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FullFeaturedInAppDisplayController.swift; sourceTree = "<group>"; };
 		A0672BE92AC1A4C0005EDCD9 /* InteractiveMessageAlertManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InteractiveMessageAlertManager.swift; sourceTree = "<group>"; };
 		A0672BEB2AC1A4C0005EDCD9 /* AlertQueue.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AlertQueue.swift; sourceTree = "<group>"; };
 		A0672BEC2AC1A4C0005EDCD9 /* AlertOperation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AlertOperation.swift; sourceTree = "<group>"; };
@@ -761,6 +763,7 @@
 			children = (
 				A0672BEA2AC1A4C0005EDCD9 /* AlertQueue */,
 				A0672BDF2AC1A4BF005EDCD9 /* InAppMessagePresenter */,
+				F8186A022EB0000000C0FFEE /* FullFeaturedInAppDisplayController.swift */,
 				A0672BE92AC1A4C0005EDCD9 /* InteractiveMessageAlertManager.swift */,
 				A0672BE62AC1A4BF005EDCD9 /* InteractiveMessageButton.swift */,
 				A0672BDB2AC1A4BF005EDCD9 /* LoadingImageView.swift */,
@@ -1671,6 +1674,7 @@
 				7601F1A2208E056500738C1A /* AnimatedImageView.swift in Sources */,
 				A87017A829028E6F00B696CE /* MMWebRTCService+Push.swift in Sources */,
 				7645568E1F78FF6500B8F14B /* MMCoreDataStorage.swift in Sources */,
+				F8186A012EB0000000C0FFEE /* FullFeaturedInAppDisplayController.swift in Sources */,
 				A0672BFB2AC1A4C0005EDCD9 /* InteractiveMessageAlertManager.swift in Sources */,
 				A0D477C629FAAC60000B6C45 /* Migration_2_3.xcmappingmodel in Sources */,
 				764556A61F78FF8B00B8F14B /* UserNotificationCenterDelegate.swift in Sources */,
