@@ -7,11 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0944664530B46B3C00AEDCC0 /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 0944664430B46B3C00AEDCC0 /* MobileMessaging */; };
+		0944664730B46B3C00AEDCC0 /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 0944664630B46B3C00AEDCC0 /* MobileMessagingInbox */; };
+		0944664930B46B3C00AEDCC0 /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = 0944664830B46B3C00AEDCC0 /* MobileMessagingLogging */; };
 		2C3494644B754BAC84590731 /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24938C96C20FD1971A255D7A /* MessageView.swift */; };
-		335901C7EFE2E2379D800980 /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 677E2724DBBD4B62F3482620 /* MobileMessagingInbox */; };
 		4A015B9B7C098C04B84BB85C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A8292A759C57F55784F10D /* AppModel.swift */; };
 		4B69C4390C7F116CCBF411D7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C058DBC7C31EDAB7CFFD6B3 /* SettingsView.swift */; };
-		71845C0DE4FFD50EC1F75C47 /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = CAE6271D5190EA4CCFF03412 /* MobileMessaging */; };
 		768139AD283E2E260049B681 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 768139AC283E2E260049B681 /* Assets.xcassets */; };
 		768139B0283E2E260049B681 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 768139AE283E2E260049B681 /* LaunchScreen.storyboard */; };
 		7EEE24C2CB54CA4ABFD7E7F1 /* InboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD59AB26F46EE4C720C1147F /* InboxView.swift */; };
@@ -53,8 +54,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				71845C0DE4FFD50EC1F75C47 /* MobileMessaging in Frameworks */,
-				335901C7EFE2E2379D800980 /* MobileMessagingInbox in Frameworks */,
+				0944664730B46B3C00AEDCC0 /* MobileMessagingInbox in Frameworks */,
+				0944664930B46B3C00AEDCC0 /* MobileMessagingLogging in Frameworks */,
+				0944664530B46B3C00AEDCC0 /* MobileMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -73,7 +75,6 @@
 			children = (
 				DFF579F66C4503AE0232B3A9 /* LiveInboxAPITests.swift */,
 			);
-			name = InboxExampleTests;
 			path = InboxExampleTests;
 			sourceTree = "<group>";
 		};
@@ -82,7 +83,6 @@
 			children = (
 				038547C619788C07A8BE23BC /* InboxModel.swift */,
 			);
-			name = Inbox;
 			path = Inbox;
 			sourceTree = "<group>";
 		};
@@ -125,7 +125,6 @@
 				24938C96C20FD1971A255D7A /* MessageView.swift */,
 				1C058DBC7C31EDAB7CFFD6B3 /* SettingsView.swift */,
 			);
-			name = Views;
 			path = Views;
 			sourceTree = "<group>";
 		};
@@ -136,7 +135,6 @@
 				12A8292A759C57F55784F10D /* AppModel.swift */,
 				C5067584C536C39CC5F1657D /* JWTSigner.swift */,
 			);
-			name = App;
 			path = App;
 			sourceTree = "<group>";
 		};
@@ -175,8 +173,9 @@
 			);
 			name = InboxExample;
 			packageProductDependencies = (
-				CAE6271D5190EA4CCFF03412 /* MobileMessaging */,
-				677E2724DBBD4B62F3482620 /* MobileMessagingInbox */,
+				0944664430B46B3C00AEDCC0 /* MobileMessaging */,
+				0944664630B46B3C00AEDCC0 /* MobileMessagingInbox */,
+				0944664830B46B3C00AEDCC0 /* MobileMessagingLogging */,
 			);
 			productName = InboxExample;
 			productReference = 768139A0283E2E250049B681 /* InboxExample.app */;
@@ -207,7 +206,7 @@
 			);
 			mainGroup = 76813997283E2E250049B681;
 			packageReferences = (
-				A4B4DA6DF0D6508090C5805B /* XCLocalSwiftPackageReference ".." */,
+				096C325B30B48023007C9CB1 /* XCLocalSwiftPackageReference ".." */,
 			);
 			productRefGroup = 768139A1283E2E250049B681 /* Products */;
 			projectDirPath = "";
@@ -528,22 +527,24 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		A4B4DA6DF0D6508090C5805B /* XCLocalSwiftPackageReference ".." */ = {
+		096C325B30B48023007C9CB1 /* XCLocalSwiftPackageReference ".." */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ..;
+			relativePath = "..";
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		677E2724DBBD4B62F3482620 /* MobileMessagingInbox */ = {
+		0944664430B46B3C00AEDCC0 /* MobileMessaging */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A4B4DA6DF0D6508090C5805B /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessaging;
+		};
+		0944664630B46B3C00AEDCC0 /* MobileMessagingInbox */ = {
+			isa = XCSwiftPackageProductDependency;
 			productName = MobileMessagingInbox;
 		};
-		CAE6271D5190EA4CCFF03412 /* MobileMessaging */ = {
+		0944664830B46B3C00AEDCC0 /* MobileMessagingLogging */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A4B4DA6DF0D6508090C5805B /* XCLocalSwiftPackageReference ".." */;
-			productName = MobileMessaging;
+			productName = MobileMessagingLogging;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

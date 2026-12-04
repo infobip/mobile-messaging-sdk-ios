@@ -8,11 +8,10 @@
 
 import UIKit
 import MobileMessaging
-#if USING_SPM
 import WebRTCUI
 import InAppChat
 import MobileMessagingLogging
-#endif
+
 
 class ExternalChatInputViewController: UIViewController, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
     

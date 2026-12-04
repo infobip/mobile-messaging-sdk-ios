@@ -19,7 +19,7 @@
 #endif
 
 #import "MMNotifications.h"
-#import "MobileMessagingPluginApplicationDelegate.h"
+#import "MMPluginConstants.h"
 #import "SwiftTryCatch.h"
 
 FOUNDATION_EXPORT double MobileMessagingVersionNumber;

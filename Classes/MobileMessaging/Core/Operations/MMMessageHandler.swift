@@ -417,15 +417,12 @@ public class MMMessageHandler: MobileMessagingService {
     }
 
     static func isNotificationTapped(_ notificationUserInfo: [String: Any]?, applicationState: UIApplication.State) -> Bool {
-        //plugins aren't supported with swift package
-        //FIXME: ApplicationLaunchedByNotification_Key was used in plugins only, might be removed, looks not used at all
-#if SWIFT_PACKAGE
-        return applicationState == .inactive
-#else
-        let ret = applicationState == .inactive || (notificationUserInfo != nil ? notificationUserInfo![ApplicationLaunchedByNotification_Key] != nil : false)
-        logDebug("Determined if app was launched by notification: \(ret) (applicationState: \(applicationState), notificationUserInfo![ApplicationLaunchedByNotification_Key] = \(String(describing: notificationUserInfo?[ApplicationLaunchedByNotification_Key]))")
+        // ApplicationLaunchedByNotification_Key is set by MobileMessagingPluginApplicationDelegate (and plugins hooking
+        // the app delegate themselves) when the app was inactive at the moment the notification arrived.
+        let launchedByNotificationValue = notificationUserInfo?[ApplicationLaunchedByNotification_Key]
+        let ret = applicationState == .inactive || launchedByNotificationValue != nil
+        logDebug("Determined if app was launched by notification: \(ret) (applicationState: \(applicationState), notificationUserInfo[ApplicationLaunchedByNotification_Key] = \(String(describing: launchedByNotificationValue)))")
         return ret
-#endif
     }
 
     private func cancelOperations() {

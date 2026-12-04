@@ -8,9 +8,8 @@
 
 import Foundation
 import MobileMessaging
-#if USING_SPM
 import MobileMessagingLogging
-#endif
+
 
 extension AppDelegate {
 	func setupLogging() {

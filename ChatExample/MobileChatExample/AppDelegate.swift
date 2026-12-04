@@ -9,11 +9,9 @@
 import UIKit
 import MobileMessaging
 import InfobipRTC
-#if USING_SPM
 import WebRTCUI
 import InAppChat
 import MobileMessagingLogging
-#endif
 
 let mmApplicationCode = "<# your mobile application code #>"
 let webrtcConfigurationId = "<# your webrtc config id #>"

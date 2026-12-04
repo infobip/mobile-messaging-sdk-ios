@@ -29,7 +29,7 @@ Build a snapshot version
 ```
 fastlane ios release
 ```
-Build a release version, publish to Cocoapods
+Build a release version, tag it and publish a GitHub release
 
 ----
 

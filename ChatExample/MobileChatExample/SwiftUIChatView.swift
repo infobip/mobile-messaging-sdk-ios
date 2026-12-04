@@ -9,11 +9,10 @@
 import SwiftUI
 import MobileMessaging
 import PhotosUI
-#if USING_SPM
 import WebRTCUI
 import InAppChat
 import MobileMessagingLogging
-#endif
+
 typealias View = SwiftUI.View
 
 // MARK: - Default Chat (simplest usage)

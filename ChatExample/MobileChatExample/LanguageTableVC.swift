@@ -8,12 +8,10 @@
 
 import Foundation
 import UIKit
-import MobileMessaging
-#if USING_SPM
 import WebRTCUI
+import MobileMessaging
 import InAppChat
 import MobileMessagingLogging
-#endif
 
 class LanguageTableVC: UITableViewController {
     override func numberOfSections(in tableView: UITableView) -> Int {

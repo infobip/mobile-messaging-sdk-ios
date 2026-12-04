@@ -15,10 +15,6 @@
 		257DAFB22B7CB33900E4418D /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFB12B7CB33900E4418D /* MobileMessaging */; };
 		257DAFB62B7CB33900E4418D /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFB52B7CB33900E4418D /* MobileMessagingInbox */; };
 		257DAFB82B7CB33900E4418D /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFB72B7CB33900E4418D /* MobileMessagingLogging */; };
-		257DAFBB2B7CB47A00E4418D /* InAppChat in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFBA2B7CB47A00E4418D /* InAppChat */; };
-		257DAFBD2B7CB47A00E4418D /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFBC2B7CB47A00E4418D /* MobileMessaging */; };
-		257DAFC12B7CB47A00E4418D /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFC02B7CB47A00E4418D /* MobileMessagingInbox */; };
-		257DAFC32B7CB47A00E4418D /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFC22B7CB47A00E4418D /* MobileMessagingLogging */; };
 		257DAFC52B7CB47A00E4418D /* WebRTCUI in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFC42B7CB47A00E4418D /* WebRTCUI */; };
 /* End PBXBuildFile section */
 
@@ -37,13 +33,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				257DAFC12B7CB47A00E4418D /* MobileMessagingInbox in Frameworks */,
-				257DAFC32B7CB47A00E4418D /* MobileMessagingLogging in Frameworks */,
-				257DAFBD2B7CB47A00E4418D /* MobileMessaging in Frameworks */,
 				257DAFB82B7CB33900E4418D /* MobileMessagingLogging in Frameworks */,
 				257DAFB02B7CB33900E4418D /* InAppChat in Frameworks */,
 				257DAFC52B7CB47A00E4418D /* WebRTCUI in Frameworks */,
-				257DAFBB2B7CB47A00E4418D /* InAppChat in Frameworks */,
 				257DAFB62B7CB33900E4418D /* MobileMessagingInbox in Frameworks */,
 				257DAFB22B7CB33900E4418D /* MobileMessaging in Frameworks */,
 			);
@@ -110,10 +102,6 @@
 				257DAFB12B7CB33900E4418D /* MobileMessaging */,
 				257DAFB52B7CB33900E4418D /* MobileMessagingInbox */,
 				257DAFB72B7CB33900E4418D /* MobileMessagingLogging */,
-				257DAFBA2B7CB47A00E4418D /* InAppChat */,
-				257DAFBC2B7CB47A00E4418D /* MobileMessaging */,
-				257DAFC02B7CB47A00E4418D /* MobileMessagingInbox */,
-				257DAFC22B7CB47A00E4418D /* MobileMessagingLogging */,
 				257DAFC42B7CB47A00E4418D /* WebRTCUI */,
 			);
 			productName = ChatSwiftUIDemo;
@@ -145,7 +133,7 @@
 			);
 			mainGroup = 257DAF942B7CB23800E4418D;
 			packageReferences = (
-				257DAFB92B7CB47A00E4418D /* XCLocalSwiftPackageReference ".." */,
+				096C323730B47E6D007C9CB1 /* XCLocalSwiftPackageReference ".." */,
 			);
 			productRefGroup = 257DAF9E2B7CB23800E4418D /* Products */;
 			projectDirPath = "";
@@ -313,15 +301,16 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ChatSwiftUIDemo/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "MobileChatExample wants to use camera to take photos and videos";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MobileChatExample wants to use microphone to record audio";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "MobileChatExample wants to save attachments to photo library";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MobileChatExample wants to use photo library to send attachments";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -349,15 +338,16 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ChatSwiftUIDemo/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "MobileChatExample wants to use camera to take photos and videos";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MobileChatExample wants to use microphone to record audio";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "MobileChatExample wants to save attachments to photo library";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MobileChatExample wants to use photo library to send attachments";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -396,9 +386,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		257DAFB92B7CB47A00E4418D /* XCLocalSwiftPackageReference ".." */ = {
+		096C323730B47E6D007C9CB1 /* XCLocalSwiftPackageReference ".." */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ..;
+			relativePath = "..";
 		};
 /* End XCLocalSwiftPackageReference section */
 
@@ -416,22 +406,6 @@
 			productName = MobileMessagingInbox;
 		};
 		257DAFB72B7CB33900E4418D /* MobileMessagingLogging */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = MobileMessagingLogging;
-		};
-		257DAFBA2B7CB47A00E4418D /* InAppChat */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = InAppChat;
-		};
-		257DAFBC2B7CB47A00E4418D /* MobileMessaging */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = MobileMessaging;
-		};
-		257DAFC02B7CB47A00E4418D /* MobileMessagingInbox */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = MobileMessagingInbox;
-		};
-		257DAFC22B7CB47A00E4418D /* MobileMessagingLogging */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MobileMessagingLogging;
 		};

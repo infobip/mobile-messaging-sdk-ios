@@ -8,11 +8,9 @@
 
 import UIKit
 import MobileMessaging
-#if USING_SPM
 import MobileMessagingInbox
 import InAppChat
 import WebRTCUI
-#endif
 import UserNotifications
 
 

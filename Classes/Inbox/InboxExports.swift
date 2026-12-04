@@ -6,6 +6,4 @@
 //  Licensed under the Apache License, Version 2.0
 //
 
-#if SWIFT_PACKAGE
 @_exported import MobileMessaging
-#endif

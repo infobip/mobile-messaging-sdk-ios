@@ -57,7 +57,6 @@ let package = Package(
         .target(
             name: "MobileMessagingObjC",
             path: "Classes/MobileMessagingObjC",
-            exclude: ["Core/Plugins/MobileMessagingPluginApplicationDelegate.m", "Headers/MobileMessagingPluginApplicationDelegate.h"],
             publicHeadersPath: "Headers"
         ),
         .target(

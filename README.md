@@ -1,14 +1,14 @@
 # Mobile Messaging SDK for iOS
 
-[![Version](https://img.shields.io/cocoapods/v/MobileMessaging.svg?style=flat)](http://cocoapods.org/pods/MobileMessaging)
-[![License](https://img.shields.io/cocoapods/l/MobileMessaging.svg?style=flat)](http://cocoapods.org/pods/MobileMessaging)
-[![Platform](https://img.shields.io/cocoapods/p/MobileMessaging.svg?style=flat)](http://cocoapods.org/pods/MobileMessaging)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg?style=flat)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-iOS%2015.0%2B-lightgrey.svg?style=flat)](https://github.com/infobip/mobile-messaging-sdk-ios)
+[![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen.svg?style=flat)](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager)
 
 Mobile Messaging SDK is designed and developed to easily enable push notification channel in your mobile application. In almost no time of implementation you get push notification in your application and access to the features of <a href="https://www.infobip.com/en/products/mobile-app-messaging" target="_blank">Infobip Mobile Apps Messaging</a>. The document describes library integration steps. Additional information can be found in our <a href="https://github.com/infobip/mobile-messaging-sdk-ios/wiki" target="_blank">Wiki</a>.
 
 ## Requirements
 - Xcode 16+
-- Swift 5.5+
+- Swift 5.8+
 - iOS 15.0+
 
 ## Quick start guide
@@ -23,23 +23,8 @@ This guide is designed to get you up and running with Mobile Messaging SDK integ
     2. Turn on Background Modes and check the Remote notifications checkbox.
     <img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/background_modes.png?raw=true" alt="Enable Remote Notifications in Background Modes settings"/>
     
-3. Include Mobile Messaging as dependency in your project with your preferred method:
-
-a) Using <a href="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager" target="_blank">Swift Package Manager</a>, directly in Xcode's *Package Dependencies* or your *Package.swift* file, from this URL: https://github.com/infobip/mobile-messaging-sdk-ios.
-
-b) Or alternatively, using <a href="https://guides.cocoapods.org/using/getting-started.html#getting-started" target="_blank">CocoaPods</a>, specify it in your `Podfile`:
-
-    ```ruby
-    source 'https://github.com/CocoaPods/Specs.git'
-    platform :ios, '12.0'
-    use_frameworks!
-    pod 'MobileMessaging'
-    ```
-
-    > #### Notice 
-    > CocoaLumberjack logging used by default, in order to use other logging or switch it off follow [this guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-install-the-SDK-without-CocoaLumberjack%3F).
-
-    If you use Carthage, see <a href="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage" target="_blank">Integration via Carthage</a> guide.
+3. Include Mobile Messaging as dependency in your project via using <a href="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager" target="_blank">Swift Package Manager</a>, directly in Xcode's *Package Dependencies* or your *Package.swift* file, from this URL: 
+   - https://github.com/infobip/mobile-messaging-sdk-ios
 
 4. Import the library into your AppDelegate file:
 

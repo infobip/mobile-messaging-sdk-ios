@@ -8,6 +8,7 @@
 
 import XCTest
 @testable import MobileMessaging
+@testable import MobileMessagingInbox
 
 class MMInboxFilterOptionsTests: XCTestCase {
     

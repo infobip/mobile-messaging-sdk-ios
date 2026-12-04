@@ -9,6 +9,7 @@
 import XCTest
 import Foundation
 @testable import MobileMessaging
+@testable import MobileMessagingInbox
 
 final class InboxServiceTests: MMTestCase {
     /// Inbox requests require a server-issued registration ID, independently of APNs permission/token state.

@@ -191,18 +191,7 @@ public class MMWebRTCService: MobileMessagingService {
         }
     }
 
-    static let resourceBundle: Bundle = {
-    #if SWIFT_PACKAGE
-        return Bundle.module
-    #else
-        guard let resourceBundleURL = MobileMessaging.bundle.url(forResource: "MMWebRTCUI", withExtension: "bundle"),
-              let bundle = Bundle(url: resourceBundleURL) else {
-            // in case of Carthage usage, MobileMessaging bundle will be used
-            return MobileMessaging.bundle
-        }
-        return bundle
-    #endif
-    }()
+    static let resourceBundle: Bundle = Bundle.module
         
 	init(mmContext: MobileMessaging) {
         self.q = DispatchQueue(label: "webrtcui-service", qos: DispatchQoS.default, attributes: .concurrent, autoreleaseFrequency: DispatchQueue.AutoreleaseFrequency.inherit, target: nil)

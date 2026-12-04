@@ -7,8 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0230BA8F2DDDD2C100525CE1 /* SwiftJWT in Frameworks */ = {isa = PBXBuildFile; productRef = 0230BA8E2DDDD2C100525CE1 /* SwiftJWT */; };
+		A08599472A2F6602005AED85 /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = A08599462A2F6602005AED85 /* MobileMessaging */; };
+		A08599492A2F6606005AED85 /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = A08599482A2F6606005AED85 /* MobileMessagingLogging */; };
+		A085994D2A2F76C3005AED85 /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = A085994C2A2F76C3005AED85 /* MobileMessagingInbox */; };
+		A09C67592A7BE27C00559A5F /* InAppChat in Frameworks */ = {isa = PBXBuildFile; productRef = A09C67582A7BE27C00559A5F /* InAppChat */; };
+		A09C675B2A7BE28000559A5F /* WebRTCUI in Frameworks */ = {isa = PBXBuildFile; productRef = A09C675A2A7BE28000559A5F /* WebRTCUI */; };
 		0230BA912DDDD5DB00525CE1 /* JwtSupplierExampleImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0230BA902DDDD5DB00525CE1 /* JwtSupplierExampleImpl.swift */; };
+		096C325A30B47FB0007C9CB1 /* SwiftJWT in Frameworks */ = {isa = PBXBuildFile; productRef = 096C325930B47FB0007C9CB1 /* SwiftJWT */; };
 		098EB51B3061170100D4190C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098EB51A3061170100D4190C /* SceneDelegate.swift */; };
 		5000030C1CCB7B2F00C91479 /* (null) in Resources */ = {isa = PBXBuildFile; };
 		5000030D1CCB7B2F00C91479 /* (null) in Resources */ = {isa = PBXBuildFile; };
@@ -31,12 +36,7 @@
 		A04F34BB1F594E8B00B9CC6E /* DeeplinkViewControllers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04F34BA1F594E8B00B9CC6E /* DeeplinkViewControllers.swift */; };
 		A04F34BD1F594EA600B9CC6E /* LinksHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04F34BC1F594EA600B9CC6E /* LinksHandler.swift */; };
 		A04F34BF1F5950AE00B9CC6E /* ViewControllerWithToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04F34BE1F5950AE00B9CC6E /* ViewControllerWithToolbar.swift */; };
-		A08599472A2F6602005AED85 /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = A08599462A2F6602005AED85 /* MobileMessaging */; };
-		A08599492A2F6606005AED85 /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = A08599482A2F6606005AED85 /* MobileMessagingLogging */; };
-		A085994D2A2F76C3005AED85 /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = A085994C2A2F76C3005AED85 /* MobileMessagingInbox */; };
 		A08859571CEC5ADE003EE4A3 /* NSErrorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08859561CEC5ADE003EE4A3 /* NSErrorExtension.swift */; };
-		A09C67592A7BE27C00559A5F /* InAppChat in Frameworks */ = {isa = PBXBuildFile; productRef = A09C67582A7BE27C00559A5F /* InAppChat */; };
-		A09C675B2A7BE28000559A5F /* WebRTCUI in Frameworks */ = {isa = PBXBuildFile; productRef = A09C675A2A7BE28000559A5F /* WebRTCUI */; };
 		A09FE7341F4F09A7007B66E8 /* UIToolbarExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09FE7331F4F09A7007B66E8 /* UIToolbarExtension.swift */; };
 		A0ED14F91F4EEB2700EB3262 /* InteractiveNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0ED14F81F4EEB2700EB3262 /* InteractiveNotifications.swift */; };
 		A80C3C542E964F9A00D3EB78 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A80C3C512E964F9A00D3EB78 /* Main.storyboard */; };
@@ -85,7 +85,6 @@
 		6E3B11C21F34D4C800C48B92 /* WindowExtension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WindowExtension.swift; sourceTree = "<group>"; };
 		76A1FD861F7D32E000924B51 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		76A1FD881F7D32E900924B51 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
-		854CAD8A86B9610693BA4BC7 /* MobileMessaging.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = MobileMessaging.podspec; path = ../MobileMessaging.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		A013D44F1ED8355F00B371C0 /* NotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A013D4511ED8355F00B371C0 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		A013D4531ED8355F00B371C0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -110,12 +109,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A09C675B2A7BE28000559A5F /* WebRTCUI in Frameworks */,
 				A08599472A2F6602005AED85 /* MobileMessaging in Frameworks */,
-				0230BA8F2DDDD2C100525CE1 /* SwiftJWT in Frameworks */,
+				A08599492A2F6606005AED85 /* MobileMessagingLogging in Frameworks */,
 				A085994D2A2F76C3005AED85 /* MobileMessagingInbox in Frameworks */,
 				A09C67592A7BE27C00559A5F /* InAppChat in Frameworks */,
-				A08599492A2F6606005AED85 /* MobileMessagingLogging in Frameworks */,
+				A09C675B2A7BE28000559A5F /* WebRTCUI in Frameworks */,
+				096C325A30B47FB0007C9CB1 /* SwiftJWT in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -182,7 +181,7 @@
 				A08599362A2F6276005AED85 /* Packages */,
 				76A1FD871F7D32E000924B51 /* Localizable.strings */,
 				A03999F11DE5A4E6001CCA3B /* MobileMessagingExample.entitlements */,
-				607FACF51AFB993E008FA782 /* Podspec Metadata */,
+				607FACF51AFB993E008FA782 /* Project Metadata */,
 				607FACD21AFB9204008FA782 /* Example for MobileMessaging */,
 				A013D4501ED8355F00B371C0 /* NotificationServiceExtension */,
 				607FACD11AFB9204008FA782 /* Products */,
@@ -227,14 +226,13 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		607FACF51AFB993E008FA782 /* Podspec Metadata */ = {
+		607FACF51AFB993E008FA782 /* Project Metadata */ = {
 			isa = PBXGroup;
 			children = (
-				854CAD8A86B9610693BA4BC7 /* MobileMessaging.podspec */,
 				DA73038AA431C3538C3F8E66 /* README.md */,
 				F131340E2E65C8C12A3D0354 /* LICENSE */,
 			);
-			name = "Podspec Metadata";
+			name = "Project Metadata";
 			path = ../Example;
 			sourceTree = "<group>";
 		};
@@ -289,7 +287,7 @@
 				A085994C2A2F76C3005AED85 /* MobileMessagingInbox */,
 				A09C67582A7BE27C00559A5F /* InAppChat */,
 				A09C675A2A7BE28000559A5F /* WebRTCUI */,
-				0230BA8E2DDDD2C100525CE1 /* SwiftJWT */,
+				096C325930B47FB0007C9CB1 /* SwiftJWT */,
 			);
 			productName = MobileMessaging;
 			productReference = 607FACD01AFB9204008FA782 /* MobileMessagingExample_SPM.app */;
@@ -323,7 +321,7 @@
 			attributes = {
 				LastSwiftUpdateCheck = 0830;
 				LastUpgradeCheck = 1000;
-				ORGANIZATIONNAME = CocoaPods;
+				ORGANIZATIONNAME = "Infobip d.o.o.";
 				TargetAttributes = {
 					607FACCF1AFB9204008FA782 = {
 						CreatedOnToolsVersion = 6.3.1;
@@ -367,8 +365,8 @@
 			);
 			mainGroup = 607FACC71AFB9204008FA782;
 			packageReferences = (
-				0230BA8D2DDDD2C100525CE1 /* XCRemoteSwiftPackageReference "Swift-JWT" */,
-				7B9E7BA82F55C58D00BF5BD8 /* XCLocalSwiftPackageReference ".." */,
+				096C324B30B47F72007C9CB1 /* XCLocalSwiftPackageReference ".." */,
+				096C325830B47FB0007C9CB1 /* XCRemoteSwiftPackageReference "Swift-JWT" */,
 			);
 			productRefGroup = 607FACD11AFB9204008FA782 /* Products */;
 			projectDirPath = "";
@@ -648,7 +646,6 @@
 					"@executable_path/Frameworks",
 				);
 				MODULE_NAME = ExampleApp;
-				OTHER_SWIFT_FLAGS = "-D USING_SPM";
 				PRODUCT_BUNDLE_IDENTIFIER = com.infobip.mobilemessaging.example;
 				PRODUCT_NAME = MobileMessagingExample_SPM;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -680,7 +677,6 @@
 					"@executable_path/Frameworks",
 				);
 				MODULE_NAME = ExampleApp;
-				OTHER_SWIFT_FLAGS = "-D USING_SPM";
 				PRODUCT_BUNDLE_IDENTIFIER = com.infobip.mobilemessaging.example;
 				PRODUCT_NAME = MobileMessagingExample_SPM;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -779,14 +775,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		7B9E7BA82F55C58D00BF5BD8 /* XCLocalSwiftPackageReference ".." */ = {
+		096C324B30B47F72007C9CB1 /* XCLocalSwiftPackageReference ".." */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "..";
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		0230BA8D2DDDD2C100525CE1 /* XCRemoteSwiftPackageReference "Swift-JWT" */ = {
+		096C325830B47FB0007C9CB1 /* XCRemoteSwiftPackageReference "Swift-JWT" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Kitura/Swift-JWT.git";
 			requirement = {
@@ -797,9 +793,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		0230BA8E2DDDD2C100525CE1 /* SwiftJWT */ = {
+		096C325930B47FB0007C9CB1 /* SwiftJWT */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 0230BA8D2DDDD2C100525CE1 /* XCRemoteSwiftPackageReference "Swift-JWT" */;
+			package = 096C325830B47FB0007C9CB1 /* XCRemoteSwiftPackageReference "Swift-JWT" */;
 			productName = SwiftJWT;
 		};
 		A08599462A2F6602005AED85 /* MobileMessaging */ = {

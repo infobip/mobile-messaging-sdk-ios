@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the **Mobile Messaging SDK for iOS** by Infobip - a comprehensive push notification and mobile messaging framework. It's a Swift-based SDK (minimum iOS 15.0, Swift 5.5+) that provides push notifications, in-app messaging, chat functionality, inbox features, and WebRTC UI capabilities.
+This is the **Mobile Messaging SDK for iOS** by Infobip - a comprehensive push notification and mobile messaging framework. It's a Swift-based SDK (minimum iOS 15.0, Swift 5.8+) that provides push notifications, in-app messaging, chat functionality, inbox features, and WebRTC UI capabilities.
 
 ## Architecture
 
@@ -38,15 +38,11 @@ The SDK follows a modular architecture with the main components in the `Classes/
 
 ### Distribution Methods
 
-The SDK supports multiple integration methods:
-
-1. **Swift Package Manager** (Package.swift) - Primary modern distribution
-2. **CocoaPods** (MobileMessaging.podspec) - Traditional dependency management
-3. **Carthage** - Framework-based integration
+The SDK is distributed via **Swift Package Manager** (Package.swift). CocoaPods support has been removed.
 
 ### Modular Design
 
-Each module is designed as an optional subspec/target:
+Each module is designed as an optional SPM product/target:
 - Core module provides base functionality
 - Optional modules (InAppChat, Inbox, WebRTCUI, Logging) can be added as needed
 - Default includes CocoaLumberjack for logging
@@ -57,17 +53,15 @@ Each module is designed as an optional subspec/target:
 
 **Run tests:**
 ```bash
-# Main test suite (via Travis CI configuration)
-xcodebuild test -workspace Example/MobileMessaging.xcworkspace -scheme MobileMessaging-Example -sdk iphonesimulator ONLY_ACTIVE_ARCH=NO | xcpretty
-
-# CocoaPods validation
-pod lib lint
+# Main test suite (list simulators with: xcrun simctl list devices available)
+xcodebuild test -project Example/MobileMessagingExample.xcodeproj -scheme MobileMessagingExample \
+  -destination 'platform=iOS Simulator,name=<simulator name>' ENABLE_TESTABILITY=YES
 ```
+Tests run in the Release configuration, where `assert()` is compiled out. SwiftPM doesn't build package targets with testability in Release, so `ENABLE_TESTABILITY=YES` is required for `@testable import MobileMessaging`; without it the build fails with "module was not compiled for testing". Running tests with ⌘U in Xcode hits that error, because Xcode can't pass the setting; use the command above.
 
 **Working with Examples:**
-- `Example/` - Main CocoaPods example project
+- `Example/` - Main example project
 - `Example_SPM/` - Swift Package Manager example
-- `Example_static/` - Static library example
 - `ChatExample/` - In-app chat demo
 - `InboxExample/` - Inbox functionality demo
 - `SPMChatExample/` - SPM-based chat demo
@@ -120,14 +114,12 @@ MobileMessaging.withApplicationCode("your-app-code", notificationType: userNotif
 - Mock objects in `Example/Tests/mocks/`
 - Device-specific test configurations
 
-**CI/CD:** Travis CI configuration in `.travis.yml`
+**CI/CD:** Runs `fastlane <lane>` in `Example/` (see `Example/fastlane/Fastfile`, which passes `ENABLE_TESTABILITY=YES` to the tests).
 
 ## Important Files
 
-- `MobileMessaging.podspec` - CocoaPods specification and module definitions
 - `Package.swift` - Swift Package Manager configuration
 - `MobileMessaging.xcodeproj/` - Main Xcode project
-- `Framework/MobileMessaging.xcconfig` - Build configuration
 - `MobileMessaging-umbrella.h` - Objective-C umbrella header
 
 ## Development Notes
@@ -138,12 +130,9 @@ MobileMessaging.withApplicationCode("your-app-code", notificationType: userNotif
 - Application code obfuscation recommended for production
 
 ### Vendor Dependencies
-- InfobipRTC (exact version 2.6.2) for WebRTC functionality
-- CocoaLumberjack (3.8.5+) for logging
+- InfobipRTC (exact version 2.6.13) for WebRTC functionality
+- CocoaLumberjack (3.10.0+) for logging
 - Minimal external dependencies in core module
 
 ### Build Targets
-The project supports multiple deployment targets and can be built as:
-- Dynamic framework (default)
-- Static library (Example_static)
-- Swift Package Manager package
+The SDK is consumed as a Swift Package Manager package. Its library products don't declare a linkage type, so Xcode picks one per build: usually static, but it switches the whole SDK graph to dynamic frameworks when static linking would duplicate code (e.g. a hosted test target with `BUNDLE_LOADER` also linking SDK products). `MobileMessaging.xcodeproj` builds the SDK as a dynamic framework and is used by the release lane for version bumps.

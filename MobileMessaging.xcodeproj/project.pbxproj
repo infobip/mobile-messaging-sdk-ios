@@ -27,6 +27,7 @@
 		25C335E52D81CE0400624BAC /* ChatWebViewHandlerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25C335E02D81CE0400624BAC /* ChatWebViewHandlerProtocol.swift */; };
 		25FBD4422D834F4200A2AD9E /* AsyncJSExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25FBD4412D834F4200A2AD9E /* AsyncJSExecutor.swift */; };
 		29566AA147F6FD93CB02A407FA10605F /* MobileMessaging-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 678B9956A3F9356BB03269CCEE1C7E97 /* MobileMessaging-dummy.m */; };
+		A8F0C0DE2F00000000C0FF31 /* Bundle+Module.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8F0C0DE2F00000000C0FF30 /* Bundle+Module.swift */; };
 		2DB0698D631E361433379DEF06D8206A /* CoreTelephony.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B8116A9E9AAC273BE7D9374768311E08 /* CoreTelephony.framework */; };
 		3659D846292B5A4E00D6ECF8 /* MMWebRTCSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3659D845292B5A4E00D6ECF8 /* MMWebRTCSettings.swift */; };
 		367B1A9A2918F3640081983C /* MMLoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 367B1A992918F3640081983C /* MMLoc.swift */; };
@@ -90,8 +91,6 @@
 		764556751F78FF5800B8F14B /* MMLoggingUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7645560C1F78FF4F00B8F14B /* MMLoggingUtil.swift */; };
 		764556781F78FF5800B8F14B /* MMVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7645560F1F78FF4F00B8F14B /* MMVersion.swift */; };
 		7645567A1F78FF5800B8F14B /* MobileMessaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764556111F78FF4F00B8F14B /* MobileMessaging.swift */; };
-		7645567E1F78FF5800B8F14B /* MobileMessagingPluginApplicationDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 764556151F78FF4F00B8F14B /* MobileMessagingPluginApplicationDelegate.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		7645567F1F78FF5800B8F14B /* MobileMessagingPluginApplicationDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 764556161F78FF4F00B8F14B /* MobileMessagingPluginApplicationDelegate.m */; };
 		764556801F78FF5D00B8F14B /* MMAPIKeysAndValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764555D61F78FF4E00B8F14B /* MMAPIKeysAndValues.swift */; };
 		764556831F78FF5D00B8F14B /* MMRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764555D91F78FF4E00B8F14B /* MMRequests.swift */; };
 		764556841F78FF5D00B8F14B /* MMResponses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764555DA1F78FF4E00B8F14B /* MMResponses.swift */; };
@@ -231,6 +230,8 @@
 		A0D477D429FABF0F000B6C45 /* MMMessageStorageModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = A0D477D229FABF0F000B6C45 /* MMMessageStorageModel.xcdatamodeld */; };
 		A0D477D629FBBDD9000B6C45 /* MMNotifications.m in Sources */ = {isa = PBXBuildFile; fileRef = A0D477D529FBBDD9000B6C45 /* MMNotifications.m */; };
 		A0D477D829FBBDEF000B6C45 /* MMNotifications.h in Headers */ = {isa = PBXBuildFile; fileRef = A0D477D729FBBDEF000B6C45 /* MMNotifications.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A8F0C0DE2F00000000C0FF41 /* MMPluginConstants.h in Headers */ = {isa = PBXBuildFile; fileRef = A8F0C0DE2F00000000C0FF40 /* MMPluginConstants.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A8F0C0DE2F00000000C0FF43 /* MMPluginConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = A8F0C0DE2F00000000C0FF42 /* MMPluginConstants.m */; };
 		A0E1D3C924ED196400373B47 /* ChatConnector.html in Resources */ = {isa = PBXBuildFile; fileRef = A0E1D3C824ED196400373B47 /* ChatConnector.html */; };
 		A0E1D3CB24ED197400373B47 /* MobileMessagingChatImages.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0E1D3CA24ED197400373B47 /* MobileMessagingChatImages.xcassets */; };
 		A0E2E4E6264AB3F100891124 /* MobileMessaging-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = A0E2E4E5264AB39400891124 /* MobileMessaging-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -271,6 +272,7 @@
 		D7D8676991D4F24F952F3F9B /* UserDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D8601249D4FAAD2A589A3D /* UserDataService.swift */; };
 		E2173FF52ECB665C00A65BEC /* UserDataValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2173FF42ECB665C00A65BEC /* UserDataValidator.swift */; };
 		E82568AF2D65C97200D6098F /* MobileMessaging+PluginsMethods.swift in Sources */ = {isa = PBXBuildFile; fileRef = E82568AE2D65C97200D6098F /* MobileMessaging+PluginsMethods.swift */; };
+		A8F0C0DE2F00000000C0FF11 /* MobileMessagingPluginApplicationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8F0C0DE2F00000000C0FF10 /* MobileMessagingPluginApplicationDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -282,7 +284,6 @@
 		0270CF172DBFCA380070EB08 /* MMJwtUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMJwtUtils.swift; sourceTree = "<group>"; };
 		02A31D1B2C9C1AE000051D30 /* WebInAppClickPersistingOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebInAppClickPersistingOperation.swift; sourceTree = "<group>"; };
 		02A31D1D2C9C1AF800051D30 /* WebInAppClickReportingOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebInAppClickReportingOperation.swift; sourceTree = "<group>"; };
-		1DEBE42652391EE1D71D4A0DE46B1042 /* MobileMessaging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = MobileMessaging.xcconfig; sourceTree = "<group>"; };
 		25C335CF2D81CDC200624BAC /* ChatAPIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatAPIKeys.swift; sourceTree = "<group>"; };
 		25C335D02D81CDC200624BAC /* ChatRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRequests.swift; sourceTree = "<group>"; };
 		25C335D12D81CDC200624BAC /* GetChatRegistrationOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetChatRegistrationOperation.swift; sourceTree = "<group>"; };
@@ -298,6 +299,7 @@
 		37333A54A8B807D53AD68E200638BAC7 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5DA5DE23D784670AD3273801C61534ED /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS10.0.sdk/System/Library/Frameworks/SystemConfiguration.framework; sourceTree = DEVELOPER_DIR; };
 		678B9956A3F9356BB03269CCEE1C7E97 /* MobileMessaging-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "MobileMessaging-dummy.m"; sourceTree = "<group>"; };
+		A8F0C0DE2F00000000C0FF30 /* Bundle+Module.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Module.swift"; sourceTree = "<group>"; };
 		67D34D6EBA51E58A87E7A34D766E7A15 /* MobileMessaging.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MobileMessaging.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C60A4A11FD6B169001744BC /* State.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = State.swift; sourceTree = "<group>"; };
 		760085801F977CC100837D75 /* MTMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MTMessage.swift; sourceTree = "<group>"; };
@@ -410,8 +412,6 @@
 		7645560C1F78FF4F00B8F14B /* MMLoggingUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMLoggingUtil.swift; sourceTree = "<group>"; };
 		7645560F1F78FF4F00B8F14B /* MMVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMVersion.swift; sourceTree = "<group>"; };
 		764556111F78FF4F00B8F14B /* MobileMessaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileMessaging.swift; sourceTree = "<group>"; };
-		764556151F78FF4F00B8F14B /* MobileMessagingPluginApplicationDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = MobileMessagingPluginApplicationDelegate.h; path = ../../../MobileMessagingObjC/Headers/MobileMessagingPluginApplicationDelegate.h; sourceTree = "<group>"; };
-		764556161F78FF4F00B8F14B /* MobileMessagingPluginApplicationDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MobileMessagingPluginApplicationDelegate.m; path = ../../../MobileMessagingObjC/Core/Plugins/MobileMessagingPluginApplicationDelegate.m; sourceTree = "<group>"; };
 		764556181F78FF4F00B8F14B /* MessageUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageUtils.swift; sourceTree = "<group>"; };
 		7645561C1F78FF4F00B8F14B /* MessageFetchingOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageFetchingOperation.swift; sourceTree = "<group>"; };
 		7645561D1F78FF4F00B8F14B /* MessageHandlingOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageHandlingOperation.swift; sourceTree = "<group>"; };
@@ -579,6 +579,8 @@
 		A0D477D329FABF0F000B6C45 /* MMMessageStorage.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = MMMessageStorage.xcdatamodel; sourceTree = "<group>"; };
 		A0D477D529FBBDD9000B6C45 /* MMNotifications.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MMNotifications.m; path = Classes/MobileMessagingObjC/Core/MMNotifications.m; sourceTree = SOURCE_ROOT; };
 		A0D477D729FBBDEF000B6C45 /* MMNotifications.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MMNotifications.h; path = Classes/MobileMessagingObjC/Headers/MMNotifications.h; sourceTree = SOURCE_ROOT; };
+		A8F0C0DE2F00000000C0FF40 /* MMPluginConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MMPluginConstants.h; path = Classes/MobileMessagingObjC/Headers/MMPluginConstants.h; sourceTree = SOURCE_ROOT; };
+		A8F0C0DE2F00000000C0FF42 /* MMPluginConstants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MMPluginConstants.m; path = Classes/MobileMessagingObjC/Core/Plugins/MMPluginConstants.m; sourceTree = SOURCE_ROOT; };
 		A0E1D3C824ED196400373B47 /* ChatConnector.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = ChatConnector.html; sourceTree = "<group>"; };
 		A0E1D3CA24ED197400373B47 /* MobileMessagingChatImages.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = MobileMessagingChatImages.xcassets; sourceTree = "<group>"; };
 		A0E2E4E5264AB39400891124 /* MobileMessaging-umbrella.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MobileMessaging-umbrella.h"; sourceTree = "<group>"; };
@@ -632,6 +634,7 @@
 		D7D8601249D4FAAD2A589A3D /* UserDataService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserDataService.swift; sourceTree = "<group>"; };
 		E2173FF42ECB665C00A65BEC /* UserDataValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDataValidator.swift; sourceTree = "<group>"; };
 		E82568AE2D65C97200D6098F /* MobileMessaging+PluginsMethods.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MobileMessaging+PluginsMethods.swift"; sourceTree = "<group>"; };
+		A8F0C0DE2F00000000C0FF10 /* MobileMessagingPluginApplicationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileMessagingPluginApplicationDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -723,7 +726,7 @@
 			children = (
 				37333A54A8B807D53AD68E200638BAC7 /* Info.plist */,
 				90D97F4115E4ED0FAB0D933212A2ECFA /* MobileMessaging.modulemap */,
-				1DEBE42652391EE1D71D4A0DE46B1042 /* MobileMessaging.xcconfig */,
+				A8F0C0DE2F00000000C0FF30 /* Bundle+Module.swift */,
 				678B9956A3F9356BB03269CCEE1C7E97 /* MobileMessaging-dummy.m */,
 				87D23AEB9B8E45723819ED8B7152EBC5 /* MobileMessaging-prefix.pch */,
 			);
@@ -911,6 +914,8 @@
 				A8F1EAB52BD0FC5700E3AAC8 /* PrivacyInfo.xcprivacy */,
 				A0D477D729FBBDEF000B6C45 /* MMNotifications.h */,
 				A0D477D529FBBDD9000B6C45 /* MMNotifications.m */,
+				A8F0C0DE2F00000000C0FF40 /* MMPluginConstants.h */,
+				A8F0C0DE2F00000000C0FF42 /* MMPluginConstants.m */,
 				76EA825A2727DE2500D16E66 /* MobileMessagingService */,
 				763A1AFF23E5D10600C997BC /* SeenReports */,
 				763A1AF823E4908500C997BC /* CustomEvents */,
@@ -1255,11 +1260,10 @@
 		A03FD20923EC52F90066390C /* Plugins */ = {
 			isa = PBXGroup;
 			children = (
-				764556151F78FF4F00B8F14B /* MobileMessagingPluginApplicationDelegate.h */,
-				764556161F78FF4F00B8F14B /* MobileMessagingPluginApplicationDelegate.m */,
+				A8F0C0DE2F00000000C0FF10 /* MobileMessagingPluginApplicationDelegate.swift */,
 			);
 			name = Plugins;
-			path = ../../MobileMessagingObjC/Core/Plugins;
+			path = Plugins;
 			sourceTree = "<group>";
 		};
 		A0672BDF2AC1A4BF005EDCD9 /* InAppMessagePresenter */ = {
@@ -1365,10 +1369,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				A0D477D829FBBDEF000B6C45 /* MMNotifications.h in Headers */,
+				A8F0C0DE2F00000000C0FF41 /* MMPluginConstants.h in Headers */,
 				7601F19C208E056500738C1A /* Kingfisher.h in Headers */,
 				76B0A7C324EFB43F0006A815 /* SwiftTryCatch.h in Headers */,
 				A0E2E4E6264AB3F100891124 /* MobileMessaging-umbrella.h in Headers */,
-				7645567E1F78FF5800B8F14B /* MobileMessagingPluginApplicationDelegate.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1623,6 +1627,7 @@
 				A843A43D28F5A6D700D5196F /* MMCallKitManager.swift in Sources */,
 				A0672BED2AC1A4C0005EDCD9 /* NativeInteractiveMessageAlertController.swift in Sources */,
 				29566AA147F6FD93CB02A407FA10605F /* MobileMessaging-dummy.m in Sources */,
+				A8F0C0DE2F00000000C0FF31 /* Bundle+Module.swift in Sources */,
 				7645569F1F78FF8500B8F14B /* MessagesSyncOperation.swift in Sources */,
 				A8AD09A32F167C4C0061B3BF /* UIAlertController+MMSetup.swift in Sources */,
 				A8AD09A42F167C4C0061B3BF /* UIWindow+Extension.swift in Sources */,
@@ -1667,9 +1672,11 @@
 				764556A31F78FF8500B8F14B /* SeenStatusSendingOperation.swift in Sources */,
 				76B0A7C424EFB43F0006A815 /* SwiftTryCatch.m in Sources */,
 				A0D477D629FBBDD9000B6C45 /* MMNotifications.m in Sources */,
+				A8F0C0DE2F00000000C0FF43 /* MMPluginConstants.m in Sources */,
 				763A1AF623E4873000C997BC /* CustomEventObject+CoreDataClass.swift in Sources */,
 				764556831F78FF5D00B8F14B /* MMRequests.swift in Sources */,
 				764556941F78FF7F00B8F14B /* MMMessageHandler.swift in Sources */,
+				A8F0C0DE2F00000000C0FF11 /* MobileMessagingPluginApplicationDelegate.swift in Sources */,
 				7645567A1F78FF5800B8F14B /* MobileMessaging.swift in Sources */,
 				7601F1A2208E056500738C1A /* AnimatedImageView.swift in Sources */,
 				A87017A829028E6F00B696CE /* MMWebRTCService+Push.swift in Sources */,
@@ -1703,7 +1710,6 @@
 				760085831F977E3300837D75 /* MOMessage.swift in Sources */,
 				7601F195208E056500738C1A /* ImageView+Kingfisher.swift in Sources */,
 				7645569E1F78FF8500B8F14B /* MessagesEvictionOperation.swift in Sources */,
-				7645567F1F78FF5800B8F14B /* MobileMessagingPluginApplicationDelegate.m in Sources */,
 				7601F192208E056400738C1A /* ThreadHelper.swift in Sources */,
 				764556CD1F78FFD900B8F14B /* KeychainSwift.swift in Sources */,
 				764556BA1F78FFB200B8F14B /* Message.swift in Sources */,

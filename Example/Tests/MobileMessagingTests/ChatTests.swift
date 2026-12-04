@@ -9,6 +9,7 @@
 import XCTest
 import UIKit
 @testable import MobileMessaging
+@testable import InAppChat
 
 // MARK: - Settings Tests
 

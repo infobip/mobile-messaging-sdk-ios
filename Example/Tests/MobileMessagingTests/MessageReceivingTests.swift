@@ -8,6 +8,8 @@
 
 import XCTest
 @testable import MobileMessaging
+@testable import InAppChat
+@testable import MobileMessagingObjC
 import UserNotifications
 
 
@@ -314,7 +316,7 @@ class MessageReceivingTests: MMTestCase {
 
 	func testTapHandlerCalledIfUserInfoContainsApplicationLaunchedByNotificationKey() {
         MMTestCase.startWithCorrectApplicationCode()
-        
+
 		collectSixTappedMessages(forApplication: ActiveApplicationStub(), additionalPayload: [ApplicationLaunchedByNotification_Key: true]) { (tappedMessages) in
 			XCTAssertEqual(tappedMessages.count, 6)
 		}

@@ -115,7 +115,7 @@
         <!--Item 2-->
         <scene sceneID="m0o-tN-g6U">
             <objects>
-                <viewController id="f4i-Kj-cxL" customClass="MMChatViewController" customModule="MobileMessaging" sceneMemberID="viewController">
+                <viewController id="f4i-Kj-cxL" customClass="MMChatViewController" customModule="InAppChat" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="aZ2-iZ-l2e">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

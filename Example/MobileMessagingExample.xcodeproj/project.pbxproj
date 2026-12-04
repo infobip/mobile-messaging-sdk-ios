@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -22,7 +22,25 @@
 		02E2AF6D2DD619DF004015F8 /* JwtValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02E2AF6B2DD619D6004015F8 /* JwtValidatorTests.swift */; };
 		02F80FE72E2E891700E5C2B2 /* TrustedDomainsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02F80FE52E2E891700E5C2B2 /* TrustedDomainsTests.swift */; };
 		02F80FE82E2E891700E5C2B2 /* TrustedDomainsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02F80FE52E2E891700E5C2B2 /* TrustedDomainsTests.swift */; };
-		1723C822E0EAC23D3F4E4EA0 /* Pods_MobileMessagingExample_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 902DA39D4EC2495DF225C438 /* Pods_MobileMessagingExample_Tests.framework */; };
+		0944661930B464BD00AEDCC0 /* InAppChat in Frameworks */ = {isa = PBXBuildFile; productRef = 0944661830B464BD00AEDCC0 /* InAppChat */; };
+		0944661B30B464BD00AEDCC0 /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 0944661A30B464BD00AEDCC0 /* MobileMessaging */; };
+		0944661D30B464BD00AEDCC0 /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 0944661C30B464BD00AEDCC0 /* MobileMessagingInbox */; };
+		0944661F30B464BD00AEDCC0 /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = 0944661E30B464BD00AEDCC0 /* MobileMessagingLogging */; };
+		0944662130B464BD00AEDCC0 /* MobileMessagingNotificationExtension in Frameworks */ = {isa = PBXBuildFile; productRef = 0944662030B464BD00AEDCC0 /* MobileMessagingNotificationExtension */; };
+		0944662330B464BD00AEDCC0 /* WebRTCUI in Frameworks */ = {isa = PBXBuildFile; productRef = 0944662230B464BD00AEDCC0 /* WebRTCUI */; };
+		0944662630B4658D00AEDCC0 /* SwiftJWT in Frameworks */ = {isa = PBXBuildFile; productRef = 0944662530B4658D00AEDCC0 /* SwiftJWT */; };
+		0944662830B465EC00AEDCC0 /* InAppChat in Frameworks */ = {isa = PBXBuildFile; productRef = 0944662730B465EC00AEDCC0 /* InAppChat */; };
+		0944662A30B465EC00AEDCC0 /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 0944662930B465EC00AEDCC0 /* MobileMessaging */; };
+		0944662C30B465EC00AEDCC0 /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 0944662B30B465EC00AEDCC0 /* MobileMessagingInbox */; };
+		0944662E30B465EC00AEDCC0 /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = 0944662D30B465EC00AEDCC0 /* MobileMessagingLogging */; };
+		0944663230B465EC00AEDCC0 /* WebRTCUI in Frameworks */ = {isa = PBXBuildFile; productRef = 0944663130B465EC00AEDCC0 /* WebRTCUI */; };
+		0944663630B4672F00AEDCC0 /* MobileMessagingNotificationExtension in Frameworks */ = {isa = PBXBuildFile; productRef = 0944663530B4672F00AEDCC0 /* MobileMessagingNotificationExtension */; };
+		0944663830B467C900AEDCC0 /* InAppChat in Frameworks */ = {isa = PBXBuildFile; productRef = 0944663730B467C900AEDCC0 /* InAppChat */; };
+		0944663A30B467C900AEDCC0 /* MobileMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 0944663930B467C900AEDCC0 /* MobileMessaging */; };
+		0944663C30B467C900AEDCC0 /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 0944663B30B467C900AEDCC0 /* MobileMessagingInbox */; };
+		0944663E30B467C900AEDCC0 /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = 0944663D30B467C900AEDCC0 /* MobileMessagingLogging */; };
+		0944664030B467C900AEDCC0 /* MobileMessagingNotificationExtension in Frameworks */ = {isa = PBXBuildFile; productRef = 0944663F30B467C900AEDCC0 /* MobileMessagingNotificationExtension */; };
+		0944664230B467C900AEDCC0 /* WebRTCUI in Frameworks */ = {isa = PBXBuildFile; productRef = 0944664130B467C900AEDCC0 /* WebRTCUI */; };
 		5000030C1CCB7B2F00C91479 /* (null) in Resources */ = {isa = PBXBuildFile; };
 		5000030D1CCB7B2F00C91479 /* (null) in Resources */ = {isa = PBXBuildFile; };
 		500003101CCB7B3C00C91479 /* (null) in Resources */ = {isa = PBXBuildFile; };
@@ -35,6 +53,7 @@
 		F8186C022EB0000000C0FFEE /* InAppDisplayTestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8186C012EB0000000C0FFEE /* InAppDisplayTestViewController.swift */; };
 		5087EDB31CEF067100B85546 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087EDAF1CEF067100B85546 /* SettingsViewController.swift */; };
 		50B8C10D1CAD3362000FB79A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
+		53F7682AF25D8E121BC81E68 /* DebouncingGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCADDDAE5B29F1F0C165FF56 /* DebouncingGuardTests.swift */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
 		607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDE1AFB9204008FA782 /* LaunchScreen.xib */; };
 		6E3B11C31F34D4C800C48B92 /* WindowExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E3B11C21F34D4C800C48B92 /* WindowExtension.swift */; };
@@ -99,13 +118,9 @@
 		76934B32232BD12300882DAA /* MessageStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5073E4121D8AC93A00A175C4 /* MessageStorageTests.swift */; };
 		76934B33232BD13500882DAA /* LocalMessageFetchingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C31EEB1F73A9D0002CBF2D /* LocalMessageFetchingTests.swift */; };
 		76934B34232BD13600882DAA /* LocalMessageFetchingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C31EEB1F73A9D0002CBF2D /* LocalMessageFetchingTests.swift */; };
-		A1B2C3D4E5F6071829304A5C /* SharedReceiptIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5B /* SharedReceiptIntegrationTests.swift */; };
-		A1B2C3D4E5F6071829304A5D /* SharedReceiptIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5B /* SharedReceiptIntegrationTests.swift */; };
 		76934B35232BD2EF00882DAA /* RegistrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09103DB1CABA839001873B4 /* RegistrationTests.swift */; };
 		76934B36232BD2F000882DAA /* RegistrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09103DB1CABA839001873B4 /* RegistrationTests.swift */; };
 		76934B37232C32D100882DAA /* UserDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5079E8EB1D37C61700C09BE9 /* UserDataTests.swift */; };
-		53F7682AF25D8E121BC81E68 /* DebouncingGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCADDDAE5B29F1F0C165FF56 /* DebouncingGuardTests.swift */; };
-		D4EA8C28478033CD4F81A238 /* DebouncingGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCADDDAE5B29F1F0C165FF56 /* DebouncingGuardTests.swift */; };
 		76934B38232C32D200882DAA /* UserDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5079E8EB1D37C61700C09BE9 /* UserDataTests.swift */; };
 		76934B39232C415700882DAA /* MOMessageSendingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F30B0F1D410A3300247CED /* MOMessageSendingTests.swift */; };
 		76934B3A232C415800882DAA /* MOMessageSendingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F30B0F1D410A3300247CED /* MOMessageSendingTests.swift */; };
@@ -117,17 +132,13 @@
 		76C3C9BB23D6126100562C57 /* UserSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C3C9B923D6126100562C57 /* UserSessionTests.swift */; };
 		76E49FEB22118CD0002B810D /* TimezoneFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E49FE922118B4B002B810D /* TimezoneFormatterTests.swift */; };
 		76E49FEC22118CD1002B810D /* TimezoneFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E49FE922118B4B002B810D /* TimezoneFormatterTests.swift */; };
-		8E1156C98EFD0D9E9315E20B /* Pods_MobileMessagingExample.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 962ADE6DB32BAD2E39B502B5 /* Pods_MobileMessagingExample.framework */; };
 		8EC5E6061CEB4A36008D53A3 /* MobileMessagingExample_Tests_Device-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8EC5E6051CEB4A36008D53A3 /* MobileMessagingExample_Tests_Device-Info.plist */; };
-		98F1A2EA21E5E722B324BC1E /* Pods_MobileMessagingExample_Tests_Device.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7EB8F1065FBEB5C9EBC395C9 /* Pods_MobileMessagingExample_Tests_Device.framework */; };
 		A013D4521ED8355F00B371C0 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A013D4511ED8355F00B371C0 /* NotificationService.swift */; };
 		A013D4561ED8355F00B371C0 /* NotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A013D44F1ED8355F00B371C0 /* NotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A0218EE92ADFD2B900219258 /* CodingDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0218EE82ADFD2B900219258 /* CodingDecodingTests.swift */; };
 		A0218EEA2ADFD2B900219258 /* CodingDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0218EE82ADFD2B900219258 /* CodingDecodingTests.swift */; };
 		A026DDBD2AC3215C00A7318C /* InboxDataModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A026DDB82AC3215C00A7318C /* InboxDataModelsTests.swift */; };
 		A026DDBE2AC3215C00A7318C /* InboxDataModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A026DDB82AC3215C00A7318C /* InboxDataModelsTests.swift */; };
-		A0F1B0022F00000000C0FFEE /* MMInboxFilterOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F1B0012F00000000C0FFEE /* MMInboxFilterOptionsTests.swift */; };
-		A0F1B0032F00000000C0FFEE /* MMInboxFilterOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F1B0012F00000000C0FFEE /* MMInboxFilterOptionsTests.swift */; };
 		A026DDBF2AC3215C00A7318C /* InboxServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A026DDB92AC3215C00A7318C /* InboxServiceTests.swift */; };
 		A026DDC02AC3215C00A7318C /* InboxServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A026DDB92AC3215C00A7318C /* InboxServiceTests.swift */; };
 		A026DDC52AC3215C00A7318C /* MMInAppMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A026DDBC2AC3215C00A7318C /* MMInAppMessageTests.swift */; };
@@ -147,6 +158,10 @@
 		A0DB0FBE1E2F8FC0005F5979 /* mocks in Resources */ = {isa = PBXBuildFile; fileRef = A0DB0FBC1E2F8FC0005F5979 /* mocks */; };
 		A0DB0FBF1E2F8FC0005F5979 /* mocks in Resources */ = {isa = PBXBuildFile; fileRef = A0DB0FBC1E2F8FC0005F5979 /* mocks */; };
 		A0ED14F91F4EEB2700EB3262 /* InteractiveNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0ED14F81F4EEB2700EB3262 /* InteractiveNotifications.swift */; };
+		A0F1B0022F00000000C0FFEE /* MMInboxFilterOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F1B0012F00000000C0FFEE /* MMInboxFilterOptionsTests.swift */; };
+		A0F1B0032F00000000C0FFEE /* MMInboxFilterOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F1B0012F00000000C0FFEE /* MMInboxFilterOptionsTests.swift */; };
+		A1B2C3D4E5F6071829304A5C /* SharedReceiptIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5B /* SharedReceiptIntegrationTests.swift */; };
+		A1B2C3D4E5F6071829304A5D /* SharedReceiptIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5B /* SharedReceiptIntegrationTests.swift */; };
 		A80C3C4F2E9646EE00D3EB78 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A80C3C4E2E9646EE00D3EB78 /* SceneDelegate.swift */; };
 		A87717802F4CB2510063FEC2 /* ChatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A877177F2F4CB2510063FEC2 /* ChatTests.swift */; };
 		A87717812F4CB2510063FEC2 /* ChatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A877177F2F4CB2510063FEC2 /* ChatTests.swift */; };
@@ -154,7 +169,9 @@
 		A89C6A222F30CAF2004D545B /* UserIdentityMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A89C6A202F30CAF2004D545B /* UserIdentityMergeTests.swift */; };
 		A8CB36652F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CB36642F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift */; };
 		A8CB36662F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CB36642F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift */; };
-		D58EF5FD707FA7BD72C87822 /* Pods_NotificationServiceExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1ED54975A4029FA83B4EF9E /* Pods_NotificationServiceExtension.framework */; };
+		D4EA8C28478033CD4F81A238 /* DebouncingGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCADDDAE5B29F1F0C165FF56 /* DebouncingGuardTests.swift */; };
+		A8F0C0DE2F00000000C0FF21 /* PluginApplicationDelegateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8F0C0DE2F00000000C0FF20 /* PluginApplicationDelegateTests.swift */; };
+		A8F0C0DE2F00000000C0FF22 /* PluginApplicationDelegateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8F0C0DE2F00000000C0FF20 /* PluginApplicationDelegateTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -204,12 +221,9 @@
 		02E2AF692DD534D5004015F8 /* JwtSupplierExampleImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JwtSupplierExampleImpl.swift; sourceTree = "<group>"; };
 		02E2AF6B2DD619D6004015F8 /* JwtValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JwtValidatorTests.swift; sourceTree = "<group>"; };
 		02F80FE52E2E891700E5C2B2 /* TrustedDomainsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustedDomainsTests.swift; sourceTree = "<group>"; };
-		33AE61C7C345947DBC6FFF2B /* Pods-MobileMessagingExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MobileMessagingExample.release.xcconfig"; path = "Target Support Files/Pods-MobileMessagingExample/Pods-MobileMessagingExample.release.xcconfig"; sourceTree = "<group>"; };
-		3E3CFFAC7011D8CC1919182A /* Pods-MobileMessagingExample_Tests_Device.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MobileMessagingExample_Tests_Device.debug.xcconfig"; path = "Target Support Files/Pods-MobileMessagingExample_Tests_Device/Pods-MobileMessagingExample_Tests_Device.debug.xcconfig"; sourceTree = "<group>"; };
 		502129421CEEF450007CEF8E /* MessagesManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessagesManager.swift; sourceTree = "<group>"; };
 		5073E4121D8AC93A00A175C4 /* MessageStorageTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageStorageTests.swift; sourceTree = "<group>"; };
 		5077629C1CC2893B00499542 /* MMTestCase.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMTestCase.swift; sourceTree = "<group>"; };
-		CCADDDAE5B29F1F0C165FF56 /* DebouncingGuardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebouncingGuardTests.swift; sourceTree = "<group>"; };
 		5079E8EB1D37C61700C09BE9 /* UserDataTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserDataTests.swift; sourceTree = "<group>"; };
 		507D54FC1D81ABAC00A26F37 /* CoreDataHelpersTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CoreDataHelpersTests.swift; sourceTree = "<group>"; };
 		5087EDA61CEEF82500B85546 /* MessageCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageCell.swift; sourceTree = "<group>"; };
@@ -218,9 +232,7 @@
 		5087EDAE1CEF067100B85546 /* MessageDetailsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageDetailsViewController.swift; sourceTree = "<group>"; };
 		F8186C012EB0000000C0FFEE /* InAppDisplayTestViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InAppDisplayTestViewController.swift; sourceTree = "<group>"; };
 		5087EDAF1CEF067100B85546 /* SettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
-		508B62E31CAAA1BB009A265F /* MobileMessaging.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileMessaging.framework; path = "Pods/../build/Debug-iphoneos/MobileMessaging.framework"; sourceTree = "<group>"; };
 		509B06631D7444C900E2C065 /* SystemDataTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SystemDataTests.swift; sourceTree = "<group>"; };
-		563F4A941320456BB6551B4B /* Pods-NotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-NotificationServiceExtension/Pods-NotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* MobileMessagingExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MobileMessagingExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -248,17 +260,11 @@
 		76BD26561F7E449D00EB39C2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		76BD26571F7E44AC00EB39C2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		76C31EEB1F73A9D0002CBF2D /* LocalMessageFetchingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMessageFetchingTests.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6071829304A5B /* SharedReceiptIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedReceiptIntegrationTests.swift; sourceTree = "<group>"; };
 		76C3C9B923D6126100562C57 /* UserSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSessionTests.swift; sourceTree = "<group>"; };
 		76E49FE922118B4B002B810D /* TimezoneFormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimezoneFormatterTests.swift; sourceTree = "<group>"; };
 		76F3CAEC20359BBA008DF398 /* ApnsRegistrationManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApnsRegistrationManagerTests.swift; sourceTree = "<group>"; };
-		7EB8F1065FBEB5C9EBC395C9 /* Pods_MobileMessagingExample_Tests_Device.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MobileMessagingExample_Tests_Device.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		854CAD8A86B9610693BA4BC7 /* MobileMessaging.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = MobileMessaging.podspec; path = ../MobileMessaging.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		8EC5E6051CEB4A36008D53A3 /* MobileMessagingExample_Tests_Device-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "MobileMessagingExample_Tests_Device-Info.plist"; sourceTree = "<group>"; };
 		8EFABFDD1CEB3B9400510762 /* MobileMessagingExample_Tests_Device.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MobileMessagingExample_Tests_Device.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		902DA39D4EC2495DF225C438 /* Pods_MobileMessagingExample_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MobileMessagingExample_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		962ADE6DB32BAD2E39B502B5 /* Pods_MobileMessagingExample.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MobileMessagingExample.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		9CFD153590D87404BAFF8496 /* Pods-MobileMessagingExample_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MobileMessagingExample_Tests.release.xcconfig"; path = "Target Support Files/Pods-MobileMessagingExample_Tests/Pods-MobileMessagingExample_Tests.release.xcconfig"; sourceTree = "<group>"; };
 		A0015D7F1DF7EE0600DD4113 /* Mocks.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Mocks.swift; sourceTree = "<group>"; };
 		A013D44F1ED8355F00B371C0 /* NotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A013D4511ED8355F00B371C0 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -267,7 +273,6 @@
 		A0218EE82ADFD2B900219258 /* CodingDecodingTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CodingDecodingTests.swift; sourceTree = "<group>"; };
 		A024DEA41CF7477A00084EF5 /* EscapingQueryTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EscapingQueryTests.swift; sourceTree = "<group>"; };
 		A026DDB82AC3215C00A7318C /* InboxDataModelsTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InboxDataModelsTests.swift; sourceTree = "<group>"; };
-		A0F1B0012F00000000C0FFEE /* MMInboxFilterOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMInboxFilterOptionsTests.swift; sourceTree = "<group>"; };
 		A026DDB92AC3215C00A7318C /* InboxServiceTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InboxServiceTests.swift; sourceTree = "<group>"; };
 		A026DDBC2AC3215C00A7318C /* MMInAppMessageTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMInAppMessageTests.swift; sourceTree = "<group>"; };
 		A026E0262BD7E6FC007D042A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -288,21 +293,18 @@
 		A0DB0FBC1E2F8FC0005F5979 /* mocks */ = {isa = PBXFileReference; lastKnownFileType = folder; path = mocks; sourceTree = "<group>"; };
 		A0ED14F81F4EEB2700EB3262 /* InteractiveNotifications.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InteractiveNotifications.swift; sourceTree = "<group>"; };
 		A0ED51491CBFA72F00EF1B43 /* MessageSeenTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageSeenTests.swift; sourceTree = "<group>"; };
+		A0F1B0012F00000000C0FFEE /* MMInboxFilterOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMInboxFilterOptionsTests.swift; sourceTree = "<group>"; };
 		A0F30B0F1D410A3300247CED /* MOMessageSendingTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MOMessageSendingTests.swift; sourceTree = "<group>"; };
 		A0F6AAE21F262E7F0013A3E5 /* InteractiveNotificationsTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InteractiveNotificationsTests.swift; sourceTree = "<group>"; };
 		A0FF884A1DB1042F00A58F49 /* CheckVersionTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CheckVersionTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6071829304A5B /* SharedReceiptIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedReceiptIntegrationTests.swift; sourceTree = "<group>"; };
 		A80C3C4E2E9646EE00D3EB78 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		A877177F2F4CB2510063FEC2 /* ChatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTests.swift; sourceTree = "<group>"; };
 		A89C6A202F30CAF2004D545B /* UserIdentityMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserIdentityMergeTests.swift; sourceTree = "<group>"; };
 		A8CB36642F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkingIntegrationTests.swift; sourceTree = "<group>"; };
 		ADB4039820E248690020CA64 /* PrimaryDeviceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryDeviceTests.swift; sourceTree = "<group>"; };
-		B28804C262D4E8EE67B91749 /* Pods-MobileMessagingExample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MobileMessagingExample.debug.xcconfig"; path = "Target Support Files/Pods-MobileMessagingExample/Pods-MobileMessagingExample.debug.xcconfig"; sourceTree = "<group>"; };
-		C2FE1E9C5FC3E3EB98881D7D /* Pods-MobileMessagingExample_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MobileMessagingExample_Tests.debug.xcconfig"; path = "Target Support Files/Pods-MobileMessagingExample_Tests/Pods-MobileMessagingExample_Tests.debug.xcconfig"; sourceTree = "<group>"; };
-		D30F41FFEAEF4BF35AC4633C /* Pods-NotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-NotificationServiceExtension/Pods-NotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
-		DA73038AA431C3538C3F8E66 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
-		E1ED54975A4029FA83B4EF9E /* Pods_NotificationServiceExtension.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NotificationServiceExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		F131340E2E65C8C12A3D0354 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
-		F1917F814B88E6BCD9585116 /* Pods-MobileMessagingExample_Tests_Device.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MobileMessagingExample_Tests_Device.release.xcconfig"; path = "Target Support Files/Pods-MobileMessagingExample_Tests_Device/Pods-MobileMessagingExample_Tests_Device.release.xcconfig"; sourceTree = "<group>"; };
+		CCADDDAE5B29F1F0C165FF56 /* DebouncingGuardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebouncingGuardTests.swift; sourceTree = "<group>"; };
+		A8F0C0DE2F00000000C0FF20 /* PluginApplicationDelegateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginApplicationDelegateTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -310,7 +312,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8E1156C98EFD0D9E9315E20B /* Pods_MobileMessagingExample.framework in Frameworks */,
+				0944662330B464BD00AEDCC0 /* WebRTCUI in Frameworks */,
+				0944661F30B464BD00AEDCC0 /* MobileMessagingLogging in Frameworks */,
+				0944662630B4658D00AEDCC0 /* SwiftJWT in Frameworks */,
+				0944661B30B464BD00AEDCC0 /* MobileMessaging in Frameworks */,
+				0944661D30B464BD00AEDCC0 /* MobileMessagingInbox in Frameworks */,
+				0944661930B464BD00AEDCC0 /* InAppChat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -318,7 +325,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1723C822E0EAC23D3F4E4EA0 /* Pods_MobileMessagingExample_Tests.framework in Frameworks */,
+				0944662E30B465EC00AEDCC0 /* MobileMessagingLogging in Frameworks */,
+				0944662A30B465EC00AEDCC0 /* MobileMessaging in Frameworks */,
+				0944662C30B465EC00AEDCC0 /* MobileMessagingInbox in Frameworks */,
+				0944663230B465EC00AEDCC0 /* WebRTCUI in Frameworks */,
+				0944663630B4672F00AEDCC0 /* MobileMessagingNotificationExtension in Frameworks */,
+				0944662830B465EC00AEDCC0 /* InAppChat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -326,7 +338,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				98F1A2EA21E5E722B324BC1E /* Pods_MobileMessagingExample_Tests_Device.framework in Frameworks */,
+				0944663C30B467C900AEDCC0 /* MobileMessagingInbox in Frameworks */,
+				0944664230B467C900AEDCC0 /* WebRTCUI in Frameworks */,
+				0944664030B467C900AEDCC0 /* MobileMessagingNotificationExtension in Frameworks */,
+				0944663830B467C900AEDCC0 /* InAppChat in Frameworks */,
+				0944663A30B467C900AEDCC0 /* MobileMessaging in Frameworks */,
+				0944663E30B467C900AEDCC0 /* MobileMessagingLogging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -334,7 +351,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D58EF5FD707FA7BD72C87822 /* Pods_NotificationServiceExtension.framework in Frameworks */,
+				0944662130B464BD00AEDCC0 /* MobileMessagingNotificationExtension in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -344,28 +361,8 @@
 		0565BB9679D8FC5598A87536 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				508B62E31CAAA1BB009A265F /* MobileMessaging.framework */,
-				962ADE6DB32BAD2E39B502B5 /* Pods_MobileMessagingExample.framework */,
-				902DA39D4EC2495DF225C438 /* Pods_MobileMessagingExample_Tests.framework */,
-				7EB8F1065FBEB5C9EBC395C9 /* Pods_MobileMessagingExample_Tests_Device.framework */,
-				E1ED54975A4029FA83B4EF9E /* Pods_NotificationServiceExtension.framework */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		466736E76FE1F50B352EB009 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				B28804C262D4E8EE67B91749 /* Pods-MobileMessagingExample.debug.xcconfig */,
-				33AE61C7C345947DBC6FFF2B /* Pods-MobileMessagingExample.release.xcconfig */,
-				C2FE1E9C5FC3E3EB98881D7D /* Pods-MobileMessagingExample_Tests.debug.xcconfig */,
-				9CFD153590D87404BAFF8496 /* Pods-MobileMessagingExample_Tests.release.xcconfig */,
-				3E3CFFAC7011D8CC1919182A /* Pods-MobileMessagingExample_Tests_Device.debug.xcconfig */,
-				F1917F814B88E6BCD9585116 /* Pods-MobileMessagingExample_Tests_Device.release.xcconfig */,
-				D30F41FFEAEF4BF35AC4633C /* Pods-NotificationServiceExtension.debug.xcconfig */,
-				563F4A941320456BB6551B4B /* Pods-NotificationServiceExtension.release.xcconfig */,
-			);
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		5087EDA81CEF04CC00B85546 /* ViewControllers */ = {
@@ -416,13 +413,11 @@
 				A026E0262BD7E6FC007D042A /* PrivacyInfo.xcprivacy */,
 				76A1FD871F7D32E000924B51 /* Localizable.strings */,
 				A03999F11DE5A4E6001CCA3B /* MobileMessagingExample.entitlements */,
-				607FACF51AFB993E008FA782 /* Podspec Metadata */,
 				607FACD21AFB9204008FA782 /* Example for MobileMessaging */,
 				607FACE81AFB9204008FA782 /* Tests */,
 				A013D4501ED8355F00B371C0 /* NotificationServiceExtension */,
 				607FACD11AFB9204008FA782 /* Products */,
 				0565BB9679D8FC5598A87536 /* Frameworks */,
-				466736E76FE1F50B352EB009 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -482,16 +477,6 @@
 				607FACEA1AFB9204008FA782 /* Info.plist */,
 			);
 			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		607FACF51AFB993E008FA782 /* Podspec Metadata */ = {
-			isa = PBXGroup;
-			children = (
-				854CAD8A86B9610693BA4BC7 /* MobileMessaging.podspec */,
-				DA73038AA431C3538C3F8E66 /* README.md */,
-				F131340E2E65C8C12A3D0354 /* LICENSE */,
-			);
-			name = "Podspec Metadata";
 			sourceTree = "<group>";
 		};
 		7640DC0E2203040000F50470 /* Base */ = {
@@ -570,6 +555,7 @@
 				762E22D32417BED8003E2696 /* InAppAlertTests.swift */,
 				F8186D012EB0000000C0FFEE /* RetryableDownloadTaskTests.swift */,
 				02F80FE52E2E891700E5C2B2 /* TrustedDomainsTests.swift */,
+				A8F0C0DE2F00000000C0FF20 /* PluginApplicationDelegateTests.swift */,
 			);
 			path = MobileMessagingTests;
 			sourceTree = "<group>";
@@ -581,14 +567,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "MobileMessagingExample" */;
 			buildPhases = (
-				B0BA7A4DC115098462FD8E3A /* [CP] Check Pods Manifest.lock */,
 				5032AE431DF0240600158A29 /* Put in Application Code */,
 				607FACCC1AFB9204008FA782 /* Sources */,
 				607FACCD1AFB9204008FA782 /* Frameworks */,
 				607FACCE1AFB9204008FA782 /* Resources */,
 				A013D45A1ED8355F00B371C0 /* Embed Foundation Extensions */,
 				5032AE441DF03EA500158A29 /* Put out Application Code */,
-				B8E1DDCA3BAFE9D6059963DB /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -596,6 +580,14 @@
 				A013D4551ED8355F00B371C0 /* PBXTargetDependency */,
 			);
 			name = MobileMessagingExample;
+			packageProductDependencies = (
+				0944661830B464BD00AEDCC0 /* InAppChat */,
+				0944661A30B464BD00AEDCC0 /* MobileMessaging */,
+				0944661C30B464BD00AEDCC0 /* MobileMessagingInbox */,
+				0944661E30B464BD00AEDCC0 /* MobileMessagingLogging */,
+				0944662230B464BD00AEDCC0 /* WebRTCUI */,
+				0944662530B4658D00AEDCC0 /* SwiftJWT */,
+			);
 			productName = MobileMessaging;
 			productReference = 607FACD01AFB9204008FA782 /* MobileMessagingExample.app */;
 			productType = "com.apple.product-type.application";
@@ -604,11 +596,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 607FACF21AFB9204008FA782 /* Build configuration list for PBXNativeTarget "MobileMessagingExample_Tests" */;
 			buildPhases = (
-				9D2F1E0ACD6F78D3F0A20954 /* [CP] Check Pods Manifest.lock */,
 				607FACE11AFB9204008FA782 /* Sources */,
 				607FACE21AFB9204008FA782 /* Frameworks */,
 				607FACE31AFB9204008FA782 /* Resources */,
-				44C7F65D5B6F13FFF1376409 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -616,6 +606,14 @@
 				607FACE71AFB9204008FA782 /* PBXTargetDependency */,
 			);
 			name = MobileMessagingExample_Tests;
+			packageProductDependencies = (
+				0944662730B465EC00AEDCC0 /* InAppChat */,
+				0944662930B465EC00AEDCC0 /* MobileMessaging */,
+				0944662B30B465EC00AEDCC0 /* MobileMessagingInbox */,
+				0944662D30B465EC00AEDCC0 /* MobileMessagingLogging */,
+				0944663130B465EC00AEDCC0 /* WebRTCUI */,
+				0944663530B4672F00AEDCC0 /* MobileMessagingNotificationExtension */,
+			);
 			productName = Tests;
 			productReference = 607FACE51AFB9204008FA782 /* MobileMessagingExample_Tests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -624,11 +622,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8EFABFDA1CEB3B9400510762 /* Build configuration list for PBXNativeTarget "MobileMessagingExample_Tests_Device" */;
 			buildPhases = (
-				437A20B3D04289554ED0B465 /* [CP] Check Pods Manifest.lock */,
 				8EFABFCB1CEB3B9400510762 /* Sources */,
 				8EFABFD41CEB3B9400510762 /* Frameworks */,
 				8EFABFD71CEB3B9400510762 /* Resources */,
-				D2FFB1CD6743CEBDFB0D2D71 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -636,6 +632,14 @@
 				8EFABFC81CEB3B9400510762 /* PBXTargetDependency */,
 			);
 			name = MobileMessagingExample_Tests_Device;
+			packageProductDependencies = (
+				0944663730B467C900AEDCC0 /* InAppChat */,
+				0944663930B467C900AEDCC0 /* MobileMessaging */,
+				0944663B30B467C900AEDCC0 /* MobileMessagingInbox */,
+				0944663D30B467C900AEDCC0 /* MobileMessagingLogging */,
+				0944663F30B467C900AEDCC0 /* MobileMessagingNotificationExtension */,
+				0944664130B467C900AEDCC0 /* WebRTCUI */,
+			);
 			productName = Tests;
 			productReference = 8EFABFDD1CEB3B9400510762 /* MobileMessagingExample_Tests_Device.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -644,7 +648,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A013D4591ED8355F00B371C0 /* Build configuration list for PBXNativeTarget "NotificationServiceExtension" */;
 			buildPhases = (
-				E932435932CFBAB86C066FEC /* [CP] Check Pods Manifest.lock */,
 				A013D44B1ED8355F00B371C0 /* Sources */,
 				A013D44C1ED8355F00B371C0 /* Frameworks */,
 				A013D44D1ED8355F00B371C0 /* Resources */,
@@ -654,6 +657,9 @@
 			dependencies = (
 			);
 			name = NotificationServiceExtension;
+			packageProductDependencies = (
+				0944662030B464BD00AEDCC0 /* MobileMessagingNotificationExtension */,
+			);
 			productName = NotificationServiceExtension;
 			productReference = A013D44F1ED8355F00B371C0 /* NotificationServiceExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -667,7 +673,7 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 0830;
 				LastUpgradeCheck = 1620;
-				ORGANIZATIONNAME = CocoaPods;
+				ORGANIZATIONNAME = "Infobip d.o.o.";
 				TargetAttributes = {
 					607FACCF1AFB9204008FA782 = {
 						CreatedOnToolsVersion = 6.3.1;
@@ -719,6 +725,10 @@
 				ru,
 			);
 			mainGroup = 607FACC71AFB9204008FA782;
+			packageReferences = (
+				0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */,
+				0944662430B4658D00AEDCC0 /* XCRemoteSwiftPackageReference "Swift-JWT" */,
+			);
 			productRefGroup = 607FACD11AFB9204008FA782 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -778,64 +788,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		437A20B3D04289554ED0B465 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MobileMessagingExample_Tests_Device-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		44C7F65D5B6F13FFF1376409 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MobileMessagingExample_Tests/Pods-MobileMessagingExample_Tests-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/BlueCryptor/Cryptor.framework",
-				"${BUILT_PRODUCTS_DIR}/BlueECC/CryptorECC.framework",
-				"${BUILT_PRODUCTS_DIR}/BlueRSA/CryptorRSA.framework",
-				"${BUILT_PRODUCTS_DIR}/CocoaLumberjack/CocoaLumberjack.framework",
-				"${BUILT_PRODUCTS_DIR}/KituraContracts/KituraContracts.framework",
-				"${BUILT_PRODUCTS_DIR}/LoggerAPI/LoggerAPI.framework",
-				"${BUILT_PRODUCTS_DIR}/Logging/Logging.framework",
-				"${BUILT_PRODUCTS_DIR}/MobileMessaging/MobileMessaging.framework",
-				"${BUILT_PRODUCTS_DIR}/SwiftJWT/SwiftJWT.framework",
-				"${BUILT_PRODUCTS_DIR}/MobileMessagingNotificationExtension/MobileMessagingNotificationExtension.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Cryptor.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CryptorECC.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CryptorRSA.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaLumberjack.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/KituraContracts.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LoggerAPI.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Logging.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MobileMessaging.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftJWT.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MobileMessagingNotificationExtension.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MobileMessagingExample_Tests/Pods-MobileMessagingExample_Tests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		5032AE431DF0240600158A29 /* Put in Application Code */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -863,144 +815,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "appDelegatePath=${SRCROOT}/MobileMessagingExample/AppDelegate.swift\napplicationCodeCfgPath=${SRCROOT}/.application-code\n\nif [ ! -f \"$applicationCodeCfgPath\" ] || [ ! -f \"$appDelegatePath\" ]; then\nexit 0\nelse\napplicationCode=$(cat \"$applicationCodeCfgPath\")\nif [ -n \"$applicationCode\" ]; then\nperl -i -p -e \"s/\\\"$applicationCode\\\"/\\\"<# your application code #>\\\"/g;\" \"$appDelegatePath\"\nelse\necho \"Application code is empty\" 1>&2\nexit 1\nfi\nfi\n";
-		};
-		9D2F1E0ACD6F78D3F0A20954 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MobileMessagingExample_Tests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		B0BA7A4DC115098462FD8E3A /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MobileMessagingExample-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		B8E1DDCA3BAFE9D6059963DB /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MobileMessagingExample/Pods-MobileMessagingExample-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/BlueCryptor/Cryptor.framework",
-				"${BUILT_PRODUCTS_DIR}/BlueECC/CryptorECC.framework",
-				"${BUILT_PRODUCTS_DIR}/BlueRSA/CryptorRSA.framework",
-				"${BUILT_PRODUCTS_DIR}/CocoaLumberjack/CocoaLumberjack.framework",
-				"${BUILT_PRODUCTS_DIR}/KituraContracts/KituraContracts.framework",
-				"${BUILT_PRODUCTS_DIR}/LoggerAPI/LoggerAPI.framework",
-				"${BUILT_PRODUCTS_DIR}/Logging/Logging.framework",
-				"${BUILT_PRODUCTS_DIR}/MobileMessaging/MobileMessaging.framework",
-				"${BUILT_PRODUCTS_DIR}/SwiftJWT/SwiftJWT.framework",
-				"${BUILT_PRODUCTS_DIR}/MobileMessagingNotificationExtension/MobileMessagingNotificationExtension.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Cryptor.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CryptorECC.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CryptorRSA.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaLumberjack.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/KituraContracts.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LoggerAPI.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Logging.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MobileMessaging.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftJWT.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MobileMessagingNotificationExtension.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MobileMessagingExample/Pods-MobileMessagingExample-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		D2FFB1CD6743CEBDFB0D2D71 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MobileMessagingExample_Tests_Device/Pods-MobileMessagingExample_Tests_Device-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/BlueCryptor/Cryptor.framework",
-				"${BUILT_PRODUCTS_DIR}/BlueECC/CryptorECC.framework",
-				"${BUILT_PRODUCTS_DIR}/BlueRSA/CryptorRSA.framework",
-				"${BUILT_PRODUCTS_DIR}/CocoaLumberjack/CocoaLumberjack.framework",
-				"${BUILT_PRODUCTS_DIR}/KituraContracts/KituraContracts.framework",
-				"${BUILT_PRODUCTS_DIR}/LoggerAPI/LoggerAPI.framework",
-				"${BUILT_PRODUCTS_DIR}/Logging/Logging.framework",
-				"${BUILT_PRODUCTS_DIR}/MobileMessaging/MobileMessaging.framework",
-				"${BUILT_PRODUCTS_DIR}/SwiftJWT/SwiftJWT.framework",
-				"${BUILT_PRODUCTS_DIR}/MobileMessagingNotificationExtension/MobileMessagingNotificationExtension.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Cryptor.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CryptorECC.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CryptorRSA.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaLumberjack.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/KituraContracts.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LoggerAPI.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Logging.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MobileMessaging.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftJWT.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MobileMessagingNotificationExtension.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MobileMessagingExample_Tests_Device/Pods-MobileMessagingExample_Tests_Device-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		E932435932CFBAB86C066FEC /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-NotificationServiceExtension-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1036,6 +850,7 @@
 			files = (
 				76934B31232BD12200882DAA /* MessageStorageTests.swift in Sources */,
 				02F80FE72E2E891700E5C2B2 /* TrustedDomainsTests.swift in Sources */,
+				A8F0C0DE2F00000000C0FF21 /* PluginApplicationDelegateTests.swift in Sources */,
 				A8CB36662F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift in Sources */,
 				76174FD42334D8DD000438A8 /* SystemDataTests.swift in Sources */,
 				762F9D4A220724A300A35F1E /* DataModelsTests.swift in Sources */,
@@ -1139,6 +954,7 @@
 				762E22D52417BED8003E2696 /* InAppAlertTests.swift in Sources */,
 				F8186D032EB0000000C0FFEE /* RetryableDownloadTaskTests.swift in Sources */,
 				02F80FE82E2E891700E5C2B2 /* TrustedDomainsTests.swift in Sources */,
+				A8F0C0DE2F00000000C0FF22 /* PluginApplicationDelegateTests.swift in Sources */,
 				02E2AF6C2DD619DF004015F8 /* JwtValidatorTests.swift in Sources */,
 				76AAE58225FBF58000E70F13 /* UtilsTests.swift in Sources */,
 				767B848B1EA8A6EC00CCD81F /* Mocks.swift in Sources */,
@@ -1333,7 +1149,6 @@
 		};
 		607FACF01AFB9204008FA782 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B28804C262D4E8EE67B91749 /* Pods-MobileMessagingExample.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = MobileMessagingExample/MobileMessagingExample.entitlements;
@@ -1347,10 +1162,7 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)",
 				);
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"$(inherited)",
-					"COCOAPODS=1",
-				);
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited)";
 				INFOPLIST_FILE = MobileMessagingExample/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1359,7 +1171,6 @@
 				);
 				MODULE_NAME = ExampleApp;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu99 gnu++11";
-				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.infobip.mobilemessaging.example;
 				PRODUCT_NAME = MobileMessagingExample;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1370,7 +1181,6 @@
 		};
 		607FACF11AFB9204008FA782 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 33AE61C7C345947DBC6FFF2B /* Pods-MobileMessagingExample.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = MobileMessagingExample/MobileMessagingExample.entitlements;
@@ -1384,10 +1194,7 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)",
 				);
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"$(inherited)",
-					"COCOAPODS=1",
-				);
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited)";
 				INFOPLIST_FILE = MobileMessagingExample/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1396,7 +1203,6 @@
 				);
 				MODULE_NAME = ExampleApp;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu99 gnu++11";
-				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.infobip.mobilemessaging.example;
 				PRODUCT_NAME = MobileMessagingExample;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1407,8 +1213,8 @@
 		};
 		607FACF31AFB9204008FA782 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C2FE1E9C5FC3E3EB98881D7D /* Pods-MobileMessagingExample_Tests.debug.xcconfig */;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -1440,8 +1246,8 @@
 		};
 		607FACF41AFB9204008FA782 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9CFD153590D87404BAFF8496 /* Pods-MobileMessagingExample_Tests.release.xcconfig */;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -1469,8 +1275,8 @@
 		};
 		8EFABFDB1CEB3B9400510762 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3E3CFFAC7011D8CC1919182A /* Pods-MobileMessagingExample_Tests_Device.debug.xcconfig */;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = T6U248P7YM;
@@ -1492,7 +1298,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\"";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.infobip.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1503,8 +1308,8 @@
 		};
 		8EFABFDC1CEB3B9400510762 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F1917F814B88E6BCD9585116 /* Pods-MobileMessagingExample_Tests_Device.release.xcconfig */;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				DEVELOPMENT_TEAM = T6U248P7YM;
@@ -1522,7 +1327,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\"";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.infobip.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -1532,7 +1336,6 @@
 		};
 		A013D4571ED8355F00B371C0 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D30F41FFEAEF4BF35AC4633C /* Pods-NotificationServiceExtension.debug.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -1557,7 +1360,6 @@
 		};
 		A013D4581ED8355F00B371C0 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 563F4A941320456BB6551B4B /* Pods-NotificationServiceExtension.release.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -1629,6 +1431,116 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0944662430B4658D00AEDCC0 /* XCRemoteSwiftPackageReference "Swift-JWT" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Kitura/Swift-JWT.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0944661830B464BD00AEDCC0 /* InAppChat */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = InAppChat;
+		};
+		0944661A30B464BD00AEDCC0 /* MobileMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MobileMessaging;
+		};
+		0944661C30B464BD00AEDCC0 /* MobileMessagingInbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MobileMessagingInbox;
+		};
+		0944661E30B464BD00AEDCC0 /* MobileMessagingLogging */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MobileMessagingLogging;
+		};
+		0944662030B464BD00AEDCC0 /* MobileMessagingNotificationExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MobileMessagingNotificationExtension;
+		};
+		0944662230B464BD00AEDCC0 /* WebRTCUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WebRTCUI;
+		};
+		0944662530B4658D00AEDCC0 /* SwiftJWT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944662430B4658D00AEDCC0 /* XCRemoteSwiftPackageReference "Swift-JWT" */;
+			productName = SwiftJWT;
+		};
+		0944662730B465EC00AEDCC0 /* InAppChat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = InAppChat;
+		};
+		0944662930B465EC00AEDCC0 /* MobileMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessaging;
+		};
+		0944662B30B465EC00AEDCC0 /* MobileMessagingInbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessagingInbox;
+		};
+		0944662D30B465EC00AEDCC0 /* MobileMessagingLogging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessagingLogging;
+		};
+		0944663130B465EC00AEDCC0 /* WebRTCUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = WebRTCUI;
+		};
+		0944663530B4672F00AEDCC0 /* MobileMessagingNotificationExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessagingNotificationExtension;
+		};
+		0944663730B467C900AEDCC0 /* InAppChat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = InAppChat;
+		};
+		0944663930B467C900AEDCC0 /* MobileMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessaging;
+		};
+		0944663B30B467C900AEDCC0 /* MobileMessagingInbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessagingInbox;
+		};
+		0944663D30B467C900AEDCC0 /* MobileMessagingLogging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessagingLogging;
+		};
+		0944663F30B467C900AEDCC0 /* MobileMessagingNotificationExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = MobileMessagingNotificationExtension;
+		};
+		0944664130B467C900AEDCC0 /* WebRTCUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
+			productName = WebRTCUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 607FACC81AFB9204008FA782 /* Project object */;
 }

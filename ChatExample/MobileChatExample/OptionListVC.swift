@@ -10,11 +10,9 @@ import Foundation
 import UIKit
 import MobileMessaging
 import SwiftUI
-#if USING_SPM
 import InAppChat
 import MobileMessagingLogging
 import WebRTCUI
-#endif
 
 class OptionListVC: UIViewController, MMInAppChatDelegate {
     

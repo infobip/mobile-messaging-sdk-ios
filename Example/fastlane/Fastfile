@@ -16,12 +16,10 @@ platform :ios do
 	desc "Runs all the tests"
 	lane :test do |options|
 		load_keys
-		cocoapods
 		test_on_simulator(options[:no_tests])
 	end
 
 	lane :local_test do |options|
-		cocoapods
 		test_on_simulator(options[:no_tests])
 	end
 
@@ -41,7 +39,12 @@ platform :ios do
 					code_coverage: true,
 					result_bundle: true,
 					output_style: "raw",
-					xcpretty_args: "--test --no-color"
+					xcpretty_args: "--test --no-color",
+					# Tests run in Release (assertions compiled out) and use @testable import.
+					# SwiftPM doesn't build package targets with testability in Release, so
+					# enable it for every target, the SDK package included. This replaces the
+					# Podfile post_install hook that set ENABLE_TESTABILITY on the MobileMessaging pod.
+					xcargs: "ENABLE_TESTABILITY=YES"
 				}
 				if simulator_udid.to_s.empty?
 					scan_options[:devices] = ["iPhone 11"]
@@ -88,25 +91,24 @@ platform :ios do
 	desc "Build a snapshot version"
 	lane :snapshot_build do |options|
 		load_keys
-		cocoapods(repo_update: true)
 		test_on_simulator(options[:no_tests])
 		test_on_device(options[:no_device_tests])
 
 	end
 
-	desc "Build a release candidate and publish to Cocoapods"
+	desc "Build a release candidate, tag it and publish a GitHub release"
 	lane :release_candidate do |options|
 		release(true, options)
 	end
 
-	desc "Build a release version, publish to Cocoapods"
+	desc "Build a release version, tag it and publish a GitHub release"
 	lane :release do |options|
 		release(false, options)
 	end
 
 	def release(is_prerelease, options)
 		begin
-			carthage_xcodeproj_path = "../MobileMessaging.xcodeproj"
+			framework_xcodeproj_path = "../MobileMessaging.xcodeproj"
 			example_xcodeproj_path = "MobileMessagingExample.xcodeproj"
 			release_notes = options[:release_notes]
 
@@ -134,12 +136,10 @@ platform :ios do
 			new_version_number = lane_context[SharedValues::VERSION_NUMBER]
 			new_build_number = increment_build_number
 
-			increment_version_number(version_number: new_version_number, xcodeproj: carthage_xcodeproj_path)
-			increment_build_number(build_number: new_build_number, xcodeproj: carthage_xcodeproj_path)
+			increment_version_number(version_number: new_version_number, xcodeproj: framework_xcodeproj_path)
+			increment_build_number(build_number: new_build_number, xcodeproj: framework_xcodeproj_path)
 
 			new_version_tag = "#{new_version_number}"
-
-			cocoapods
 
 			test_on_simulator(options[:no_tests])
 			test_on_device(options[:no_device_tests])
@@ -148,20 +148,16 @@ platform :ios do
 			branch = ENV["BRANCH_NAME_TO_BUILD"]
 			change_log = change_log_since_last_tag
 			workspace = ENV["WORKSPACE"]
-			podspec_path = "#{workspace}/MobileMessaging.podspec"
-			nse_podspec_path = "#{workspace}/MobileMessagingNotificationExtension.podspec"
 			swift_version_path = "#{workspace}/Classes/MobileMessaging/Core/MMVersion.swift"
 			nse_version_path = "#{workspace}/Classes/NotificationExtension/MMNSEVersion.swift"
 			tagged_commit_msg = "Version bump for SDK: #{new_version_number}"
 
 			commit_version_bump(force: true, message: "Version bump for example project: #{new_version_number}", xcodeproj: example_xcodeproj_path)
-			commit_version_bump(force: true, message: tagged_commit_msg, xcodeproj: carthage_xcodeproj_path)
+			commit_version_bump(force: true, message: tagged_commit_msg, xcodeproj: framework_xcodeproj_path)
 
-			desc "Comitting podspec and global var version changes"
-			version_bump_podspec(path: podspec_path, version_number: new_version_number)
-			version_bump_podspec(path: nse_podspec_path, version_number: new_version_number)
+			desc "Comitting global var version changes"
 			sh "perl -i -p -e 's/(?<=\")\\d+(?:.\\d+)+(?=\")/#{new_version_number}/g;' #{swift_version_path} #{nse_version_path}"
-			sh "git commit --amend -m \"#{tagged_commit_msg}\" \"#{podspec_path}\" \"#{nse_podspec_path}\" \"#{swift_version_path}\" \"#{nse_version_path}\""
+			sh "git commit --amend -m \"#{tagged_commit_msg}\" \"#{swift_version_path}\" \"#{nse_version_path}\""
 
 			desc "Tagging"
 			sh "git tag #{new_version_tag}"
@@ -180,16 +176,6 @@ platform :ios do
 					tag_name: new_version_number,
 					name: new_version_number,
 					is_prerelease: is_prerelease
-					)
-
-				pod_push(
-					path: podspec_path,
-					allow_warnings: true
-					)
-
-				pod_push(
-					path: nse_podspec_path,
-					allow_warnings: true
 					)
 			end
 		end

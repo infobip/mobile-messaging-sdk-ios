@@ -7,9 +7,7 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
 @_spi(InAppChat) import MobileMessaging
-#endif
 
 class ChatLocalization {
     class func localizedString(forKey key: String?, defaultString: String) -> String {

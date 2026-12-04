@@ -8,6 +8,8 @@
 
 import Foundation
 @testable import MobileMessaging
+@testable import MobileMessagingInbox
+@testable import InAppChat
 
 class UserDataServiceMock: UserDataService {
     var syncCompletion: (() -> Void)?

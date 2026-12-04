@@ -9,6 +9,7 @@
 import XCTest
 import Foundation
 @testable import MobileMessaging
+@testable import MobileMessagingInbox
 
 // MARK: - MockURLProtocol
 

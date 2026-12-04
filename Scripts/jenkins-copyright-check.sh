@@ -20,7 +20,6 @@ declare -a PROJECTS=(
   "ChatSwiftUIDemo ChatSwiftUIDemo"
   "MobileMessagingExample Example"
   "MobileMessagingExample Example_SPM"
-  "MobileMessagingExample Example_static"
   "InboxExample InboxExample"
 )
 
