@@ -19,7 +19,7 @@ HEADER="//
 EXTS=("swift" "h" "m" "mm" "c" "cpp" "hpp")
 
 # Example/demo directories to skip only when ROOT is "."
-EXCLUDES_DIRS_ROOT_ONLY="ChatExample ChatSwiftUIDemo Example Example_SPM InboxExample SPMChatExample"
+EXCLUDES_DIRS_ROOT_ONLY="ChatExample ChatExampleLegacy Example Example_SPM InboxExample"
 
 # Directories to always skip regardless of ROOT
 EXCLUDES_DIRS_ALWAYS="Vendor PIP"

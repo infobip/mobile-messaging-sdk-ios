@@ -14,25 +14,34 @@ class ChatAttachmentUtils: NamedLogger {
     static let DefaultMaxAttachmentSize: UInt = 10*1024*1024 // 10Mb
     static let DefaultMaxTextLength: UInt = 1024*4 // above 4096, char counter becomes red
     static let charCounterVisibleForLength: UInt = 4000 // above, char counter becomes visible as light gray
-    static func mimeType(forData data: Data) -> String {
-        var result = "application/octet-stream"
+    static func mimeType(forData data: Data, fileName: String? = nil) -> String {
         if let mimeType = Swime.mimeType(data: data)?.mime {
-            result = mimeType
+            return mimeType
         }
-        return result
+        if let pathExtension = fileName.flatMap({ URL(fileURLWithPath: $0).pathExtension }),
+           !pathExtension.isEmpty,
+           let mimeType = mimeType(for: pathExtension) {
+            return mimeType
+        }
+        return "application/octet-stream"
     }
 
     static func fileExtension(forData data: Data) -> String? {
         return Swime.mimeType(data: data)?.ext
     }
-    
+
     static func mimeType(for pathExtension: String) -> String? {
         guard let utType = UTType(filenameExtension: pathExtension) else {
                return nil
            }
        return utType.preferredMIMEType
     }
-    
+
+    static func fileExtension(forMimeType mimeType: String) -> String? {
+        guard mimeType != "application/octet-stream" else { return nil } // unrecognised, no extension for it
+        return UTType(mimeType: mimeType)?.preferredFilenameExtension
+    }
+
     static func isInfoPlistKeyDefined(_ key: String) -> Bool {
         let result = ((Bundle.main.infoDictionary?.index(forKey: key)) != nil)
         if !result {

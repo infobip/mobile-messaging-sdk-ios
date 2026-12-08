@@ -9,6 +9,7 @@
 import Foundation
 import WebKit
 import UIKit
+import LiveChatUI
 
 public extension MobileMessaging {
 
@@ -32,26 +33,28 @@ public extension MobileMessaging {
 				MMInAppChatService.sharedInstance = MMInAppChatService(mmContext: defaultContext)
 			}
 		}
-        return self
-    }
-
-    /// - parameter pushPresentationMode: `InAppChatPushPresentationMode` enum value. Define it if you want the SDK to present the chat for you, and navigate to a thread, when an inbound message push notification has been tapped. Alternatively, you can intercept this actions with the MMMessageHandlingDelegate's method 'inAppInboundLiveChatPushTapped'. Pass `nil` to clear the saved mode; `withInAppChat()` keeps the saved mode.
-    func withInAppChat(pushPresentationMode: InAppChatPushPresentationMode?) -> MobileMessaging {
-        _ = withInAppChat()
-		if Thread.isMainThread {
-			MainActor.assumeIsolated {
-				MMInAppChatService.pushPresentationMode = pushPresentationMode
-			}
-		} else {
-			DispatchQueue.main.sync {
-				MMInAppChatService.pushPresentationMode = pushPresentationMode
-			}
-		}
 		return self
 	}
 
-    enum InAppChatPushPresentationMode {
-        case uikit
+    /// Enables SDK presentation for inbound and open chat push taps. `.uikit` presents a view controller;
+    /// `.swiftUI` uses `mmChatNotificationPresentation()` for new-design widgets on iOS 16 and later.
+    /// Passing `nil` clears the saved mode; calling `withInAppChat()` leaves it unchanged.
+    func withInAppChat(pushPresentationMode: InAppChatPushPresentationMode?) -> MobileMessaging {
+        _ = withInAppChat()
+        if Thread.isMainThread {
+            MainActor.assumeIsolated {
+                MMInAppChatService.pushPresentationMode = pushPresentationMode
+            }
+        } else {
+            DispatchQueue.main.sync {
+                MMInAppChatService.pushPresentationMode = pushPresentationMode
+            }
+        }
+        return self
+    }
+
+    enum InAppChatPushPresentationMode: Equatable {
+        case uikit, swiftUI
     }
 }
 
@@ -66,12 +69,22 @@ public class MMInAppChatService: MobileMessagingService {
     private let getWidgetQueue, getChatRegistrationQueue: MMOperationQueue
     private let widgetLock = NSLock()
     private var _chatWidget: ChatWidget?
+    private var lastKnownUseNewDesign: Bool?
     var chatWidget: ChatWidget? {
         get { widgetLock.withLock { _chatWidget } }
         set {
-            widgetLock.withLock { _chatWidget = newValue }
+            widgetLock.withLock {
+                _chatWidget = newValue
+                if let useNewDesign = newValue?.useNewDesign {
+                    lastKnownUseNewDesign = useNewDesign
+                }
+            }
             notifyInstallationReceivers()
         }
+    }
+    var knownUseNewDesign: Bool? {
+        // This variable avoids flickering in future openings on dark mode: we know new design exists, and prepare for it
+        widgetLock.withLock { lastKnownUseNewDesign }
     }
     private var isConfigurationSynced: Bool = false
     private var callsEnabled: Bool?
@@ -92,7 +105,40 @@ public class MMInAppChatService: MobileMessagingService {
     @MainActor static var pushPresentationMode: MobileMessaging.InAppChatPushPresentationMode?
     
     public lazy var api: MMInAppChatWidgetAPIProtocol = MMInAppChatWidgetAPI()
+    @MainActor public private(set) var uiMode: LCUIChatTheme.ColorMode = .auto
+    public static let uiModeDidChangeNotification = Notification.Name("com.mobile-messaging.chat.ui-mode.updated")
+
+    // MARK: - SwiftUI presentation
+    @MainActor static weak var notificationPresentationHost: MMChatNotificationPresentationHost?
     
+    /// Updates the loaded widget and the native chat colors. A widget loaded later uses the stored mode.
+    @MainActor
+    public func setUIMode(_ mode: LCUIChatTheme.ColorMode) {
+        uiMode = mode
+        NotificationCenter.default.post(name: Self.uiModeDidChangeNotification, object: self)
+    }
+
+    /// Interface-style compatibility for clients that set an explicit appearance.
+    /// Explicit styles update the chat UI mode; `.unspecified` restores automatic mode.
+    @MainActor
+    public var interfaceStyle: UIUserInterfaceStyle {
+        get {
+            switch uiMode {
+            case .auto: return .unspecified
+            case .light: return .light
+            case .dark: return .dark
+            }
+        }
+        set {
+            switch newValue {
+            case .light: setUIMode(.light)
+            case .dark: setUIMode(.dark)
+            case .unspecified: setUIMode(.auto)
+            @unknown default: setUIMode(.auto)
+            }
+        }
+    }
+
 	init(mmContext: MobileMessaging) {
         self.q = DispatchQueue(label: "chat-service", qos: DispatchQoS.default, attributes: .concurrent, autoreleaseFrequency: DispatchQueue.AutoreleaseFrequency.inherit, target: nil)
         self.getWidgetQueue = MMOperationQueue.newSerialQueue(underlyingQueue: q, name: "getWidgetQueue")
@@ -153,11 +199,20 @@ public class MMInAppChatService: MobileMessagingService {
 		return ["inappchat": true]
 	}
 
-    weak var webViewDelegate: ChatWebViewDelegate? {
-		didSet {
-            update(for: webViewDelegate)
+    private weak var _webViewDelegate: ChatWebViewDelegate?
+
+    var webViewDelegate: ChatWebViewDelegate? {
+        get { _webViewDelegate }
+        set {
+            _webViewDelegate = newValue
+            update(for: newValue)
         }
-	}
+    }
+
+    /// Hands the delegate role back to whoever held it before the current owner claimed it, without replaying `update(for:)` on it. 
+    func restoreWebViewDelegate(_ delegate: ChatWebViewDelegate?) {
+        _webViewDelegate = delegate
+    }
     
     public var onRawMessageReceived: ((Any) -> Void)?
 
@@ -167,6 +222,7 @@ public class MMInAppChatService: MobileMessagingService {
         getChatRegistrationQueue.cancelAllOperations()
         isConfigurationSynced = false
         notifyForChatAvailabilityChange()
+        widgetLock.withLock { lastKnownUseNewDesign = nil }
         chatWidget = nil
         cleanCache()
         stopReachabilityListener()
@@ -295,8 +351,13 @@ public class MMInAppChatService: MobileMessagingService {
         subscriber?.didLoad(chatWidget)
         obtainChatRegistrations()
         MMChatSettings.sharedInstance.update(withChatWidget: chatWidget)
+        if let defaultUIMode = chatWidget.defaultUiMode.flatMap(LCUIChatTheme.ColorMode.init(rawValue:)) {
+            Task { @MainActor [weak self] in
+                guard let self, self.uiMode == .auto else { return }
+                self.setUIMode(defaultUIMode)
+            }
+        }
 	}
-
 
     @objc
     private func chatRegistrationRequested() {

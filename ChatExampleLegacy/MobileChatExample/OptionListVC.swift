@@ -116,6 +116,11 @@ class OptionListVC: UIViewController, MMInAppChatDelegate {
         let vc = UIHostingController(rootView: LiveChatAPIView())
         navigationController?.present(vc, animated: true)
     }
+
+    func onNativeSwiftUIChat() {
+        let vc = MMChatViewController.makeChildNavigationViewController()
+        navigationController?.pushViewController(vc, animated: true)
+    }
     
     func presentAndSendContextualData() {
         // We first display the chat, and few seconds later (chat should be loaded and connected) we send
@@ -333,12 +338,14 @@ class OptionListVC: UIViewController, MMInAppChatDelegate {
         BadgeCounterHandler.clearBadge()
         guard let suboption = SwiftUIChatOptions(rawValue: option) else { return }
         switch suboption {
-        case .defaultSwiftUIChat:
+        case .uikitOnSwiftUIChat:
             onShowSwiftUIDefaultChat()
-        case .swiftUIChatWithExternalInput:
+        case .uikitOnSwiftUIChatWithExternalInput:
             onShowSwiftUIChat()
-        case .swiftUIChatWithCustomNavigation:
+        case .uikitOnSwiftUIChatWithCustomNavigation:
             onSwiftUIChatWithCustomNavigation()
+        case .nativeSwiftUIChat:
+            onNativeSwiftUIChat()
         }
     }
     

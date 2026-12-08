@@ -19,7 +19,10 @@ class AttachmentPreviewController: MMModalDismissableViewController, ChatSetting
         case .image:
             contentView = ChatAttachmentImagePreview(frame: view.bounds)
         case .video:
-            contentView = ChatAttachmentVideoPreview(frame: view.bounds, navigationDelegate: self)
+            contentView = ChatAttachmentVideoPreview(
+                frame: view.bounds,
+                navigationDelegate: self,
+                onPlaybackFailure: { [weak self] in self?.failPreview(reason: "video playback failed") })
         case .document:
             contentView = ChatAttachmentWebViewPreview(frame: view.bounds, navigationDelegate: self)
         }
@@ -43,6 +46,7 @@ class AttachmentPreviewController: MMModalDismissableViewController, ChatSetting
     }()
 
     var responseData: MMDownloadResult?
+    private var downloadTask: URLSessionDownloadTask?
 
     init(type: CPBackButtonType, attachment: ChatWebAttachment) {
         self.attachment = attachment
@@ -61,7 +65,14 @@ class AttachmentPreviewController: MMModalDismissableViewController, ChatSetting
     override func viewDidLoad() {
         super.viewDidLoad()
         registerToChatSettingsChanges()
+        contentView.onPreviewFailure = { [weak self] in
+            self?.previewDidFail()
+        }
         loadAttachment(forURL: attachment.url)
+    }
+
+    deinit {
+        downloadTask?.cancel()
     }
 
     static func makeRootInNavigationController(forAttachment attachment: ChatWebAttachment) -> UINavigationController {
@@ -75,23 +86,27 @@ class AttachmentPreviewController: MMModalDismissableViewController, ChatSetting
         view.addSubview(contentView)
         contentView.startLoading()
 
-        let request = URLRequest(url: attachment.url)
-        let task = urlSession.downloadTask(with: request) { [weak self] tempURL, response, error in
-            guard let self = self else { return }
+        let request = URLRequest(url: url)
+        downloadTask = urlSession.downloadTask(with: request) { [weak self] tempURL, response, error in
+            guard let self else { return }
 
             DispatchQueue.main.async {
+                self.downloadTask = nil
                 self.contentView.stopLoading()
 
-                if let error = error {
-                    self.logError("attachment download failed: \(error)")
-                    self.shareButtonItem.isEnabled = false
-                    self.contentView.showError()
+                if let error {
+                    if let tempURL { try? FileManager.default.removeItem(at: tempURL) }
+                    let nsError = error as NSError
+                    if nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled { return }
+                    self.failPreview(reason: "attachment download failed: \(error)")
                     return
                 }
 
-                guard let tempURL = tempURL, let response = response else {
-                    self.shareButtonItem.isEnabled = false
-                    self.contentView.showError()
+                guard let tempURL, let response,
+                      let httpResponse = response as? HTTPURLResponse,
+                      (200..<300).contains(httpResponse.statusCode) else {
+                    if let tempURL { try? FileManager.default.removeItem(at: tempURL) }
+                    self.failPreview(reason: "attachment download returned an invalid response")
                     return
                 }
 
@@ -107,20 +122,47 @@ class AttachmentPreviewController: MMModalDismissableViewController, ChatSetting
                     }
                     try fm.moveItem(at: tempURL, to: destinationURL)
                 } catch {
-                    self.logError("attachment file move failed: \(error)")
-                    self.shareButtonItem.isEnabled = false
-                    self.contentView.showError()
+                    try? FileManager.default.removeItem(at: tempURL)
+                    self.failPreview(reason: "attachment file move failed: \(error)")
                     return
                 }
 
-                let data = try? Data(contentsOf: destinationURL)
+                guard FileManager.default.isReadableFile(atPath: destinationURL.path) else {
+                    try? FileManager.default.removeItem(at: destinationURL)
+                    self.failPreview(reason: "attachment file could not be read")
+                    return
+                }
+                let data: Data?
+                if self.attachment.type == .image {
+                    do {
+                        data = try Data(contentsOf: destinationURL)
+                    } catch {
+                        try? FileManager.default.removeItem(at: destinationURL)
+                        self.failPreview(reason: "attachment image file could not be read: \(error)")
+                        return
+                    }
+                } else {
+                    data = nil
+                }
                 let downloadResult = MMDownloadResult(value: data, destinationURL: destinationURL, error: nil)
                 self.responseData = downloadResult
                 self.shareButtonItem.isEnabled = true
                 self.contentView.showContentFrom(responseData: downloadResult)
             }
         }
-        task.resume()
+        downloadTask?.resume()
+    }
+
+    private func failPreview(reason: String) {
+        logError(reason)
+        contentView.showError()
+    }
+
+    /// Invoked by `contentView` whenever it ends up showing its error, either requested by `failPreview` or because the downloaded content could not be rendered.
+    private func previewDidFail() {
+        responseData = nil
+        shareButtonItem.isEnabled = false
+        contentView.stopLoading()
     }
 
     private func setupToolbars() {
@@ -165,9 +207,8 @@ class AttachmentPreviewController: MMModalDismissableViewController, ChatSetting
 extension AttachmentPreviewController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
         guard navigationResponse.canShowMIMEType else {
-            contentView.showError()
-            logError("attachment mimeType isn't supported")
             decisionHandler(.cancel)
+            failPreview(reason: "attachment mimeType isn't supported")
             return
         }
         decisionHandler(.allow)
@@ -188,10 +229,21 @@ extension AttachmentPreviewController: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         contentView.stopLoading()
+        guard !isNavigationCancellation(error) else { return }
+        failPreview(reason: "attachment preview navigation failed: \(error)")
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         contentView.stopLoading()
+        guard !isNavigationCancellation(error) else { return }
+        failPreview(reason: "attachment preview navigation failed: \(error)")
+    }
+
+    private func isNavigationCancellation(_ error: Error) -> Bool {
+        let nsError = error as NSError
+        // WebKit reports a frame load interrupted by navigation policy as WebKitErrorDomain code 102.
+        return (nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled) ||
+            (nsError.domain == "WebKitErrorDomain" && nsError.code == 102)
     }
 }
 

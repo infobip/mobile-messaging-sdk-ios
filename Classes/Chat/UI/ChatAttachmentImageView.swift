@@ -14,6 +14,7 @@ class ChatAttachmentPreview: UIView {
     var contentView: UIView?
     let bckgrColor = MMChatSettings.sharedInstance.attachmentPreviewBarsColor ?? .black
     let vTintColor = MMChatSettings.sharedInstance.attachmentPreviewItemsColor ?? .white
+    var onPreviewFailure: (() -> Void)? // Called on the main thread every time the error is shown
 
     lazy var activityIndicatior: UIActivityIndicatorView = {
         let activityIndicator = UIActivityIndicatorView(frame: bounds)
@@ -42,7 +43,9 @@ class ChatAttachmentPreview: UIView {
     }
     func showError() {
         DispatchQueue.mmEnsureMain {
+            self.contentView?.isHidden = true // a partially rendered document or a broken video player must not show behind the error
             self.errorView.isHidden = false
+            self.onPreviewFailure?()
         }
     }
 
@@ -91,20 +94,62 @@ class ChatAttachmentImagePreview: ChatAttachmentPreview {
     }
 }
 
+private final class AttachmentPreviewVideoFailureHandler: NSObject, WKScriptMessageHandler {
+    private let onFailure: () -> Void
+
+    init(onFailure: @escaping () -> Void) {
+        self.onFailure = onFailure
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == "attachmentPreviewFailure" else { return }
+        onFailure()
+    }
+}
+
 class ChatAttachmentVideoPreview: ChatAttachmentWebViewPreview {
+    init(frame: CGRect, navigationDelegate: WKNavigationDelegate, onPlaybackFailure: @escaping () -> Void) {
+        let userContentController = WKUserContentController()
+        let failureHandler = AttachmentPreviewVideoFailureHandler(onFailure: onPlaybackFailure)
+        userContentController.add(failureHandler, name: "attachmentPreviewFailure")
+        userContentController.addUserScript(WKUserScript(
+            source: "document.addEventListener('error', function(event) { if (event.target && event.target.tagName === 'VIDEO') window.webkit.messageHandlers.attachmentPreviewFailure.postMessage('video'); }, true);",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true))
+        let configuration = WKWebViewConfiguration()
+        configuration.userContentController = userContentController
+        super.init(frame: frame, navigationDelegate: navigationDelegate, configuration: configuration)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     override func showContentFrom(responseData: MMDownloadResult) {
         guard let destinationURL = responseData.destinationURL else {
             showError()
             return
         }
         let hexBckgroundColor = bckgrColor.mmHexStringFromColor()
-        webView.loadHTMLString("<video style=\"background-color: \(hexBckgroundColor); height: 100%; width: 100%;\" src=\(destinationURL.lastPathComponent) controls playsinline></video>", baseURL: destinationURL.deletingLastPathComponent())
+        var safePathCharacters = CharacterSet.alphanumerics
+        safePathCharacters.insert(charactersIn: "-._~")
+        let videoPath = destinationURL.lastPathComponent.addingPercentEncoding(withAllowedCharacters: safePathCharacters)
+            ?? destinationURL.lastPathComponent
+        webView.loadHTMLString(
+            "<video style=\"background-color: \(hexBckgroundColor); height: 100%; width: 100%;\" src=\"\(videoPath)\" controls playsinline></video>",
+            baseURL: destinationURL.deletingLastPathComponent())
     }
 }
 
 class ChatAttachmentWebViewPreview: ChatAttachmentPreview {
+    private let webViewConfiguration: WKWebViewConfiguration
 
-    init(frame: CGRect, navigationDelegate: WKNavigationDelegate) {
+    init(
+        frame: CGRect,
+        navigationDelegate: WKNavigationDelegate,
+        configuration: WKWebViewConfiguration = WKWebViewConfiguration()
+    ) {
+        webViewConfiguration = configuration
         super.init(frame: frame)
         webView.navigationDelegate = navigationDelegate
         contentView = webView
@@ -116,10 +161,9 @@ class ChatAttachmentWebViewPreview: ChatAttachmentPreview {
     }
 
     lazy var webView: WKWebView = {
-        let configuration = WKWebViewConfiguration()
-        configuration.allowsInlineMediaPlayback = true
-        configuration.mediaTypesRequiringUserActionForPlayback = []
-        let webView = WKWebView(frame: bounds, configuration: configuration)
+        webViewConfiguration.allowsInlineMediaPlayback = true
+        webViewConfiguration.mediaTypesRequiringUserActionForPlayback = []
+        let webView = WKWebView(frame: bounds, configuration: webViewConfiguration)
         webView.contentMode = .scaleAspectFit
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         webView.isOpaque = false

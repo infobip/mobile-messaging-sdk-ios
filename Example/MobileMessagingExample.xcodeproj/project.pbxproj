@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D4C3675206304EB29ECF1FCD /* LiveChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = D4C3675306304EB29ECF1FCD /* LiveChatUI */; };
+		D4C3675406304EB29ECF1FCD /* LiveChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = D4C3675506304EB29ECF1FCD /* LiveChatUI */; };
 		0230BA8B2DD726E800525CE1 /* JwtSupplierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0230BA8A2DD726DE00525CE1 /* JwtSupplierTests.swift */; };
 		0230BA8C2DD726E800525CE1 /* JwtSupplierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0230BA8A2DD726DE00525CE1 /* JwtSupplierTests.swift */; };
 		0283EA082E6705DB00CE5BAD /* InstallationDataServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0283EA072E6705DB00CE5BAD /* InstallationDataServiceTests.swift */; };
@@ -165,6 +167,8 @@
 		A80C3C4F2E9646EE00D3EB78 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A80C3C4E2E9646EE00D3EB78 /* SceneDelegate.swift */; };
 		A87717802F4CB2510063FEC2 /* ChatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A877177F2F4CB2510063FEC2 /* ChatTests.swift */; };
 		A87717812F4CB2510063FEC2 /* ChatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A877177F2F4CB2510063FEC2 /* ChatTests.swift */; };
+		A87717912F4CB2510063FEC3 /* ChatSwiftUICoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87717902F4CB2510063FEC3 /* ChatSwiftUICoordinatorTests.swift */; };
+		A87717922F4CB2510063FEC3 /* ChatSwiftUICoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87717902F4CB2510063FEC3 /* ChatSwiftUICoordinatorTests.swift */; };
 		A89C6A212F30CAF2004D545B /* UserIdentityMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A89C6A202F30CAF2004D545B /* UserIdentityMergeTests.swift */; };
 		A89C6A222F30CAF2004D545B /* UserIdentityMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A89C6A202F30CAF2004D545B /* UserIdentityMergeTests.swift */; };
 		A8CB36652F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CB36642F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift */; };
@@ -300,6 +304,7 @@
 		A1B2C3D4E5F6071829304A5B /* SharedReceiptIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedReceiptIntegrationTests.swift; sourceTree = "<group>"; };
 		A80C3C4E2E9646EE00D3EB78 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		A877177F2F4CB2510063FEC2 /* ChatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTests.swift; sourceTree = "<group>"; };
+		A87717902F4CB2510063FEC3 /* ChatSwiftUICoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSwiftUICoordinatorTests.swift; sourceTree = "<group>"; };
 		A89C6A202F30CAF2004D545B /* UserIdentityMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserIdentityMergeTests.swift; sourceTree = "<group>"; };
 		A8CB36642F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkingIntegrationTests.swift; sourceTree = "<group>"; };
 		ADB4039820E248690020CA64 /* PrimaryDeviceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryDeviceTests.swift; sourceTree = "<group>"; };
@@ -330,6 +335,7 @@
 				0944662C30B465EC00AEDCC0 /* MobileMessagingInbox in Frameworks */,
 				0944663230B465EC00AEDCC0 /* WebRTCUI in Frameworks */,
 				0944663630B4672F00AEDCC0 /* MobileMessagingNotificationExtension in Frameworks */,
+				D4C3675206304EB29ECF1FCD /* LiveChatUI in Frameworks */,
 				0944662830B465EC00AEDCC0 /* InAppChat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -341,6 +347,7 @@
 				0944663C30B467C900AEDCC0 /* MobileMessagingInbox in Frameworks */,
 				0944664230B467C900AEDCC0 /* WebRTCUI in Frameworks */,
 				0944664030B467C900AEDCC0 /* MobileMessagingNotificationExtension in Frameworks */,
+				D4C3675406304EB29ECF1FCD /* LiveChatUI in Frameworks */,
 				0944663830B467C900AEDCC0 /* InAppChat in Frameworks */,
 				0944663A30B467C900AEDCC0 /* MobileMessaging in Frameworks */,
 				0944663E30B467C900AEDCC0 /* MobileMessagingLogging in Frameworks */,
@@ -505,6 +512,7 @@
 			children = (
 				A8CB36642F8E6B7C005BD2A1 /* NetworkingIntegrationTests.swift */,
 				A877177F2F4CB2510063FEC2 /* ChatTests.swift */,
+				A87717902F4CB2510063FEC3 /* ChatSwiftUICoordinatorTests.swift */,
 				A89C6A202F30CAF2004D545B /* UserIdentityMergeTests.swift */,
 				0283EA0D2E67200000CE5BAD /* NotificationExtensionTests.swift */,
 				0283EA0A2E67147C00CE5BAD /* NSEDeliveryReportingTests.swift */,
@@ -613,6 +621,7 @@
 				0944662D30B465EC00AEDCC0 /* MobileMessagingLogging */,
 				0944663130B465EC00AEDCC0 /* WebRTCUI */,
 				0944663530B4672F00AEDCC0 /* MobileMessagingNotificationExtension */,
+				D4C3675306304EB29ECF1FCD /* LiveChatUI */,
 			);
 			productName = Tests;
 			productReference = 607FACE51AFB9204008FA782 /* MobileMessagingExample_Tests.xctest */;
@@ -638,6 +647,7 @@
 				0944663B30B467C900AEDCC0 /* MobileMessagingInbox */,
 				0944663D30B467C900AEDCC0 /* MobileMessagingLogging */,
 				0944663F30B467C900AEDCC0 /* MobileMessagingNotificationExtension */,
+				D4C3675506304EB29ECF1FCD /* LiveChatUI */,
 				0944664130B467C900AEDCC0 /* WebRTCUI */,
 			);
 			productName = Tests;
@@ -728,6 +738,7 @@
 			packageReferences = (
 				0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */,
 				0944662430B4658D00AEDCC0 /* XCRemoteSwiftPackageReference "Swift-JWT" */,
+				D4C3675106304EB29ECF1FCD /* XCRemoteSwiftPackageReference "infobip-mobile-livechat-ui-ios" */,
 			);
 			productRefGroup = 607FACD11AFB9204008FA782 /* Products */;
 			projectDirPath = "";
@@ -748,15 +759,15 @@
 			files = (
 				A0DB0FBD1E2F8FC0005F5979 /* mocks in Resources */,
 				A026E0272BD7E6FC007D042A /* PrivacyInfo.xcprivacy in Resources */,
-				500003111CCB7B3C00C91479 /* (null) in Resources */,
+				500003111CCB7B3C00C91479 /* BuildFile in Resources */,
 				50B8C10D1CAD3362000FB79A /* Images.xcassets in Resources */,
-				500003101CCB7B3C00C91479 /* (null) in Resources */,
+				500003101CCB7B3C00C91479 /* BuildFile in Resources */,
 				A0953C291CAD1C660076488D /* Main.storyboard in Resources */,
 				76A1FD841F7D32E000924B51 /* Localizable.strings in Resources */,
 				8EC5E6061CEB4A36008D53A3 /* MobileMessagingExample_Tests_Device-Info.plist in Resources */,
-				5000030D1CCB7B2F00C91479 /* (null) in Resources */,
+				5000030D1CCB7B2F00C91479 /* BuildFile in Resources */,
 				607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */,
-				5000030C1CCB7B2F00C91479 /* (null) in Resources */,
+				5000030C1CCB7B2F00C91479 /* BuildFile in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -865,6 +876,7 @@
 				7640DC3522036EC000F50470 /* DeliveryReportingTests.swift in Sources */,
 				02CB0C392CDCC12C0042CE9E /* WebInAppClickTests.swift in Sources */,
 				A87717802F4CB2510063FEC2 /* ChatTests.swift in Sources */,
+				A87717912F4CB2510063FEC3 /* ChatSwiftUICoordinatorTests.swift in Sources */,
 				7665927B2E65D61F00B97A27 /* KeychainTests.swift in Sources */,
 				762F9D3922064B4000A35F1E /* InstallationMigrationTests.swift in Sources */,
 				76174FD62334EC42000438A8 /* DepersonalizeTests.swift in Sources */,
@@ -912,6 +924,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A87717812F4CB2510063FEC2 /* ChatTests.swift in Sources */,
+				A87717922F4CB2510063FEC3 /* ChatSwiftUICoordinatorTests.swift in Sources */,
 				7665927C2E65D61F00B97A27 /* KeychainTests.swift in Sources */,
 				76934B32232BD12300882DAA /* MessageStorageTests.swift in Sources */,
 				0283EA0C2E67147C00CE5BAD /* NSEDeliveryReportingTests.swift in Sources */,
@@ -1448,6 +1461,14 @@
 				minimumVersion = 4.0.2;
 			};
 		};
+		D4C3675106304EB29ECF1FCD /* XCRemoteSwiftPackageReference "infobip-mobile-livechat-ui-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/infobip/infobip-mobile-livechat-ui-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1539,6 +1560,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 0944661730B464BD00AEDCC0 /* XCLocalSwiftPackageReference ".." */;
 			productName = WebRTCUI;
+		};
+		D4C3675306304EB29ECF1FCD /* LiveChatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D4C3675106304EB29ECF1FCD /* XCRemoteSwiftPackageReference "infobip-mobile-livechat-ui-ios" */;
+			productName = LiveChatUI;
+		};
+		D4C3675506304EB29ECF1FCD /* LiveChatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D4C3675106304EB29ECF1FCD /* XCRemoteSwiftPackageReference "infobip-mobile-livechat-ui-ios" */;
+			productName = LiveChatUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

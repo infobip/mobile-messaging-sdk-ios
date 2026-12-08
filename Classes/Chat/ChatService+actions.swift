@@ -56,7 +56,7 @@ public extension MMInAppChatService {
     private func doHandleMessageDelegate(for message: MM_MTMessage) {
         if message.isChatMessage {
             MobileMessaging.messageHandlingDelegate?.inAppInboundLiveChatPushTapped?(for: message)
-        } else { // broadcast action
+        } else {
             MobileMessaging.messageHandlingDelegate?.inAppOpenLiveChatActionTapped?(for: message)
         }
     }
@@ -92,6 +92,16 @@ public extension MMInAppChatService {
     }
 
     @MainActor
+    private func isSwiftUIPresentationAvailable(_ chatWidget: ChatWidget) -> Bool {
+        guard #available(iOS 16.0, *),
+              chatWidget.useNewDesign == true,
+              Self.pushPresentationMode == .swiftUI else {
+            return false
+        }
+        return true
+    }
+    
+    @MainActor
     internal func handleOpenLiveChatAction(
         _ message: MM_MTMessage,
         attempt: Int
@@ -115,20 +125,48 @@ public extension MMInAppChatService {
             return
         }
         Task { @MainActor [weak self] in
-            // We present the widget first, asap, for optimal UX. Widget will display loading state and further actions are async.
-            let chatDelegate = await self?.displayLiveChat(for: message)
-            if self?.isTapHandledByApp(for: message) ?? false {
-                self?.handleDelegatedTap(for: message)
+            guard let self else { return }
+            if self.isTapHandledByApp(for: message) {
+                self.handleDelegatedTap(for: message)
                 return
             }
-            // If there is a keyword, this is the "broadcast notification with metadata to be sent to the chat" scenario
-            if let keyword = message.openLiveChatKeyword {
-                await self?.sendLCMessage(keyword, to: chatWidget, chatDelegate: chatDelegate)
-            } else if let chatThreadId = message.chatThreadId, chatWidget.multiThread ?? false {
-                await self?.navigateToThreadId(chatThreadId, in: chatWidget, chatDelegate: chatDelegate)
-            } else if chatWidget.multiThread ?? false, let chatDelegate {
-                await self?.showSingleThreadUI(in: chatWidget, chatDelegate: chatDelegate)
+            if isSwiftUIPresentationAvailable(chatWidget) {
+                let host = await self.notificationHostWhenReady()
+                if self.isTapHandledByApp(for: message) {
+                    self.handleDelegatedTap(for: message)
+                    return
+                }
+                if let host {
+                    // Actions on SwiftUI (through routeLiveChatAction) are trigger only when the coordinator is ready.
+                    await host.present(message, widget: chatWidget, using: self)
+                } else {
+                    self.logDebug("In-App action to open LiveChat: SwiftUI notification host unavailable")
+                }
+                return
             }
+            // We present the widget first, asap, for optimal UX. Widget will display loading state and further actions are async.
+            let chatDelegate = await self.getUIKitChatDelegate(for: message)
+            if self.isTapHandledByApp(for: message) {
+                self.handleDelegatedTap(for: message)
+                return
+            }
+            await self.routeLiveChatAction(message, in: chatWidget, through: chatDelegate)
+        }
+    }
+
+    /// Note: this metjhd is not UIKIt exclusive. The SwiftUI path/coordination will invoke it when ready.
+    @MainActor
+    internal func routeLiveChatAction(
+        _ message: MM_MTMessage,
+        in chatWidget: ChatWidget,
+        through chatDelegate: ChatWebViewDelegate?
+    ) async {
+        if let keyword = message.openLiveChatKeyword {
+            await sendLCMessage(keyword, to: chatWidget, chatDelegate: chatDelegate)
+        } else if let chatThreadId = message.chatThreadId, chatWidget.multiThread ?? false {
+            await navigateToThreadId(chatThreadId, in: chatWidget, chatDelegate: chatDelegate)
+        } else if chatWidget.multiThread ?? false, let chatDelegate {
+            await showSingleThreadUI(in: chatWidget, chatDelegate: chatDelegate)
         }
     }
 
@@ -139,9 +177,19 @@ public extension MMInAppChatService {
             try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
         }
     }
-    
+
     @MainActor
-    private func displayLiveChat(
+    private func notificationHostWhenReady() async -> MMChatNotificationPresentationHost? {
+        if let notificationPresentationHost = Self.notificationPresentationHost { return notificationPresentationHost }
+        for _ in 0..<30 {
+            try? await Task.sleep(nanoseconds: 100_000_000) // during each sleep period, the main actor is freed
+            if let notificationPresentationHost = Self.notificationPresentationHost { return notificationPresentationHost }
+        }
+        return nil
+    }
+
+    @MainActor
+    private func getUIKitChatDelegate(
         for message: MM_MTMessage,
         attempt: Int = 0) async -> ChatWebViewDelegate?
     {
@@ -158,7 +206,7 @@ public extension MMInAppChatService {
         }
 
         if let webViewDelegate {
-            self.logDebug("LiveChat tap action: ChatViewController already loaded by parent app.")
+            self.logDebug("In-App action to open LiveChat: chat already loaded by parent app.")
             return webViewDelegate
         }
 
@@ -170,7 +218,7 @@ public extension MMInAppChatService {
                 return nil
             }
             await delayTask(seconds: 1)
-            return await self.displayLiveChat(for: message, attempt: attempt + 1)
+            return await self.getUIKitChatDelegate(for: message, attempt: attempt + 1)
         }
 
         let chatNavVC = MMChatViewController.makeRootNavigationViewController()
@@ -193,6 +241,19 @@ public extension MMInAppChatService {
                 }
             }
         }
+    }
+
+    // The new design registers its coordinator as the web view delegate, and it is not a `MMChatViewController`: its widget handler is used instead, so the payload still reaches the chat already on screen
+    @MainActor
+    private static func liveChatActions(of webViewDelegate: ChatWebViewDelegate) -> LiveChatActions?
+    {
+        (webViewDelegate as? LiveChatActions) ?? (webViewDelegate as? ChatSwiftUICoordinator)?.webViewHandler
+    }
+
+    @MainActor
+    private static func liveChatThreadsActions(of webViewDelegate: ChatWebViewDelegate) -> MMLiveChatThreadsActions?
+    {
+        (webViewDelegate as? MMLiveChatThreadsActions) ?? (webViewDelegate as? ChatSwiftUICoordinator)?.webViewHandler
     }
 
     internal func reloadChat()
@@ -218,8 +279,9 @@ public extension MMInAppChatService {
         to chatWidget: ChatWidget,
         chatDelegate: ChatWebViewDelegate?) async
     {
-        // Use the loaded chat when it implements message actions, avoiding a separate API web view.
-        let apiInterface: MMChatBasicWebViewActions = (chatDelegate as? MMChatBasicWebViewActions) ?? api
+        // Use the loaded chat, including the SwiftUI coordinator's handler, before falling back to the API.
+        let apiInterface: MMChatBasicWebViewActions =
+            chatDelegate.flatMap(Self.liveChatActions(of:)).map { $0 as MMChatBasicWebViewActions } ?? api
         let sendingToSingleThread = !(chatWidget.multiThread ?? false)
         do {
             if sendingToSingleThread {
@@ -227,7 +289,6 @@ public extension MMInAppChatService {
             } else { // multithread scenario
                 _ = try await apiInterface.createThread(keyword.livechatBasicPayload)
             }
-            
         } catch {
             if sendingToSingleThread {
                 self.logError("Failure when sending LiveChat message \(keyword) on widgetId \(chatWidget.id): error \(error.localizedDescription)")
@@ -236,15 +297,17 @@ public extension MMInAppChatService {
             }
         }
     }
-    
+
     @MainActor
     private func navigateToThreadId(
         _ threadId: String,
         in chatWidget: ChatWidget,
         chatDelegate: ChatWebViewDelegate?) async
     {
-        guard let chatActions = chatDelegate as? MMLiveChatThreadsActions else {
-            self.logError("Unable to open thread \(threadId) from push notification tap: there was not chat view controller available")
+        guard let chatActions = chatDelegate.flatMap(Self.liveChatThreadsActions(of:)) else {
+            if MobileMessaging.messageHandlingDelegate?.inAppOpenLiveChatActionTapped == nil {
+                self.logError("Unable to open thread \(threadId) from push notification tap: there was not chat view controller available")
+            } // otherwise the integrator handles this action
             return
         }
         // As opposed to 'sendMessage' method above, this action is purely UI, thus it will not be handled by the API instance in any case.
@@ -261,7 +324,7 @@ public extension MMInAppChatService {
         in chatWidget: ChatWidget,
         chatDelegate: ChatWebViewDelegate) async
     {
-        guard let chatActions = chatDelegate as? MMChatInternalWebViewActions else {
+        guard let chatActions = Self.liveChatActions(of: chatDelegate) else {
             self.logError("Unable to open single thread view in LiveChat widgetId \(chatWidget.id): no chat actions available")
             return
         }

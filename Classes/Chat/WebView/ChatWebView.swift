@@ -8,14 +8,22 @@
 
 import Foundation
 import WebKit
+import LiveChatUI
 
 class ChatWebView: WKWebView {
 	let scriptHandler = ChatScriptMessageHandler()
-    var isLoaded = false
+    var isLoaded = false {
+        didSet {
+            guard isLoaded else { return }
+            Task { @MainActor [weak self] in self?.applyCurrentUIMode() }
+        }
+    }
     var isReset = false
     var isSettingLanguage = true
+    var jwtProvider: (() -> String?)?
 
 	deinit {
+		NotificationCenter.default.removeObserver(self)
 		self.stopLoading()
 		for value in JSMessageType.allCases {
 			self.configuration.userContentController.removeScriptMessageHandler(forName: value.rawValue)
@@ -29,13 +37,33 @@ class ChatWebView: WKWebView {
 		for value in JSMessageType.allCases {
 			configuration.userContentController.add(scriptHandler, name: value.rawValue)
 		}
-        
 		super.init(frame: frame, configuration: configuration)
+		observeUIModeChanges()
 	}
 	
 	required init?(coder: NSCoder) {
 		super.init(coder: coder)
+		observeUIModeChanges()
 	}
+
+    private func observeUIModeChanges() {
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(uiModeDidChange),
+            name: MMInAppChatService.uiModeDidChangeNotification, object: nil)
+    }
+
+    @objc private func uiModeDidChange() {
+        Task { @MainActor [weak self] in self?.applyCurrentUIMode() }
+    }
+
+    @MainActor
+    private func applyCurrentUIMode() {
+        guard isLoaded, let mode = MMInAppChatService.sharedInstance?.uiMode else { return }
+        let resolvedMode = LCUIChatTheme.Colors.adaptRuntimeColorMode(for: mode)
+        setUIMode(resolvedMode) { [weak self] error in
+            if let error { self?.logError("can't update chat color mode: \(error.localizedDescription)") }
+        }
+    }
 	
     func loadWidget(_ widget: ChatWidget) {
         guard let url = MMInAppChatService.resourceBundle.url(forResource: "ChatConnector", withExtension: "html"),
@@ -51,13 +79,14 @@ class ChatWebView: WKWebView {
                 self?.logDebug("no push registration id, can't start chat")
                 return
             }
-            DispatchQueue.mmEnsureMain {
-                self?.load(request)
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.load(self.addingCurrentColorMode(to: request))
             }
         }
     }
 
-	private func request(_ widgetId: String, _ pushRegId: String, _ baseComponents: URLComponents) -> URLRequest? {
+	internal func request(_ widgetId: String, _ pushRegId: String, _ baseComponents: URLComponents) -> URLRequest? {
 		logDebug("pushregId: \(pushRegId) widgetId: \(widgetId)")
 
         var components = baseComponents
@@ -71,7 +100,7 @@ class ChatWebView: WKWebView {
             components.queryItems?.append(URLQueryItem(name: ChatAPIKeys.QueryParams.language, value: language))
         }
 
-        if let jwt = MobileMessaging.inAppChat?.jwt ?? MobileMessaging.inAppChat?.delegate?.getJWT?() {
+        if let jwt = jwtProvider?() ?? MobileMessaging.inAppChat?.jwt ?? MobileMessaging.inAppChat?.delegate?.getJWT?() {
             components.queryItems?.append(URLQueryItem(name: ChatAPIKeys.QueryParams.jwt, value: jwt))
             MobileMessaging.inAppChat?.isUsingJWT = true
         } else {
@@ -91,6 +120,30 @@ class ChatWebView: WKWebView {
 		}
         return URLRequest(url: componentsUrl, cachePolicy: .reloadIgnoringLocalCacheData)
 	}
+
+    /// The current app systemInterfaceStyle needs to be retrieved in main thread
+    @MainActor
+    private func addingCurrentColorMode(to request: URLRequest) -> URLRequest {
+        guard let colorMode = MobileMessaging.inAppChat?.uiMode else { return request }
+        guard let url = request.url,
+              var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+            logError("can't apply chat color mode to request: invalid URL")
+            return request
+        }
+
+        let resolvedMode = LCUIChatTheme.Colors.adaptRuntimeColorMode(for: colorMode)
+        components.queryItems = (components.queryItems ?? []) + [
+            URLQueryItem(name: ChatAPIKeys.QueryParams.uiMode, value: resolvedMode.rawValue)
+        ]
+        guard let updatedURL = components.url else {
+            logError("can't apply chat color mode to request: couldn't create updated URL")
+            return request
+        }
+
+        var updatedRequest = request
+        updatedRequest.url = updatedURL
+        return updatedRequest
+    }
 }
 
 @objc public enum MMChatWebViewState: Int {

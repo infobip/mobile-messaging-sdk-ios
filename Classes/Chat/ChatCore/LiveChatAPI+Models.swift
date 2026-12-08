@@ -62,12 +62,13 @@ public protocol MMLivechatPayload: Encodable {
 
 public extension MMLivechatPayload {
     var formattedThreadId: String {
-        guard let threadId = threadId else { return "" }
-        return threadId.isEmpty ? "" : ", '\(threadId)'"
+        guard let threadId = threadId, !threadId.isEmpty else { return "" }
+        // The result is interpolated into evaluated JavaScript, so it must be escaped rather than quoted by hand
+        return ", \(threadId.javaScriptEscapedString() ?? "''")"
     }
 }
 
-public struct MMLivechatBasicPayload: MMLivechatPayload {
+public struct MMLivechatBasicPayload: MMLivechatPayload, Sendable {
     public var type: MMLivechatMessageType { .BASIC }
     public var text: String?
     public private(set) var attachment: String?
@@ -76,29 +77,34 @@ public struct MMLivechatBasicPayload: MMLivechatPayload {
     var attachmentInfo: ChatMobileAttachment?
     public var threadId: String?
     public var interfaceValue: String {
-        guard let text = text else {
+        if let text, attachmentInfo == nil {
             return """
             {
-                'attachment': '\(attachment ?? "null")', 
-                'fileName': '\(fileName ?? attachmentInfo?.fileName ?? DateStaticFormatters.filenameDateString(from: Date()))',
-                'type':'\(type)' 
+                'message': \(text.javaScriptEscapedString() ?? "null"),
+                'type':'\(type)'
             }\(formattedThreadId)
             """
         }
 
+        // A file and its caption are one BASIC message. Every caller supplied value is escaped before
+        // this object literal is interpolated into evaluated JavaScript.
+        let resolvedFileName = fileName ?? attachmentInfo?.fileName ?? DateStaticFormatters.filenameDateString(from: Date())
+        let caption = text.flatMap { $0.isEmpty ? nil : $0 }
+        let messageField = caption.map { "'message': \($0.javaScriptEscapedString() ?? "null"),\n" } ?? ""
         return """
         {
-            'message': \(text.javaScriptEscapedString() ?? "null"), 
-            'type':'\(type)' 
+            'attachment': \(attachment?.javaScriptEscapedString() ?? "null"),
+            'fileName': \(resolvedFileName.javaScriptEscapedString() ?? "''"),
+            \(messageField)'type':'\(type)'
         }\(formattedThreadId)
         """
     }
 
-    public init(text: String? = nil, fileName: String? = nil, data: Data? = nil, threadId: String? = nil) {
+    public init(text: String? = nil, fileName: String? = nil, data: Data? = nil, threadId: String? = nil, mimeType: String? = nil) {
         self.text = text
         self.threadId = threadId
         if let data = data {
-            self.attachmentInfo = ChatMobileAttachment(fileName, data: data)
+            self.attachmentInfo = ChatMobileAttachment(fileName, data: data, mimeType: mimeType)
             self.byteCount = data.count
             self.attachment = "\(attachmentInfo?.base64UrlString() ?? "null")"
             self.fileName = fileName
@@ -111,10 +117,11 @@ public struct MMLivechatDraftPayload: MMLivechatPayload {
     public var text: String
     public var threadId: String?
     public var interfaceValue: String {
+        let resolvedText = text.isEmpty ? " " : text // space is used for cleaning drafts in FE - empty strings are not allowed.
         return """
         {
-            'message': \(text.javaScriptEscapedString() ?? "''"), 
-            'type':'\(type)' 
+            'message': \(resolvedText.javaScriptEscapedString() ?? "' '"),
+            'type':'\(type)'
         }\(formattedThreadId)
         """
     }

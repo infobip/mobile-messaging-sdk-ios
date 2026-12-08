@@ -10,20 +10,24 @@ import Foundation
 @_spi(InAppChat) import MobileMessaging
 
 class ChatLocalization {
-    class func localizedString(forKey key: String?, defaultString: String) -> String {
-        guard let key = key else {
-            return defaultString
-        }
-        return ChatLocalization.languageBundle().localizedString(
-            forKey: key,
-            value: defaultString,
-            table: "InAppChat")
+    private static let table = "InAppChat"
+
+    /// Returns the string for `key` in the SDK resource language, falling back to the English string.
+    class func localizedString(forKey key: String) -> String {
+        let english = bundle(for: "en").localizedString(forKey: key, value: nil, table: table)
+        return localizedString(forKey: key, defaultString: english)
     }
-    
-    private class func languageBundle() -> Bundle {
+
+    class func localizedString(forKey key: String?, defaultString: String) -> String {
+        guard let key else { return defaultString }
+        return bundle(for: MMLanguage.resourceLanguageCode)
+            .localizedString(forKey: key, value: defaultString, table: table)
+    }
+
+    private class func bundle(for language: String) -> Bundle {
         MMLocalizationBundleResolver.bundle(
             for: MMInAppChatService.resourceBundle,
-            languageCode: MMLanguage.resourceLanguageCode
+            languageCode: language
         )
     }
 }

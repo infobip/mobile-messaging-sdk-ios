@@ -16,6 +16,17 @@
 		257DAFB62B7CB33900E4418D /* MobileMessagingInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFB52B7CB33900E4418D /* MobileMessagingInbox */; };
 		257DAFB82B7CB33900E4418D /* MobileMessagingLogging in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFB72B7CB33900E4418D /* MobileMessagingLogging */; };
 		257DAFC52B7CB47A00E4418D /* WebRTCUI in Frameworks */ = {isa = PBXBuildFile; productRef = 257DAFC42B7CB47A00E4418D /* WebRTCUI */; };
+		3BF18405145946EB802E03FB /* JWTGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45648EA30584F359C7489B0 /* JWTGenerator.swift */; };
+		427BD474F6C64473894338CD /* ShowChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501570F25AC14D358889960F /* ShowChatListView.swift */; };
+		4BB0F8AFF7F048959ED0F919 /* InfobipLogoFooter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC67B7EF0F34C749A50F7FA /* InfobipLogoFooter.swift */; };
+		5660D381E9F54DDE90D23417 /* DemoRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C382495A1B47CE98925394 /* DemoRow.swift */; };
+		7C24A6B50A3D48428E320F1A /* MinimalChatComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0F2D126C4624122AEFF7144 /* MinimalChatComposerView.swift */; };
+		A3C4D96B7D314764975A685B /* AuthenticatedChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED5C67FA3F64DD09643B883 /* AuthenticatedChatView.swift */; };
+		BFFC73AA45E34E28A4BA25E4 /* AdvancedListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FC6E9FC46B8430590E0B0F0 /* AdvancedListView.swift */; };
+		CBA676ECE94B4355B3330C0D /* PersonalizeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CFA4F604CE346AAA771B500 /* PersonalizeView.swift */; };
+		D561ADFFB57B4AB4943B6293 /* SetLanguageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7519CEF8B2784F889C1CD4B2 /* SetLanguageView.swift */; };
+		E1A2B3C4D5E6F7081920A1B1 /* LegacyChatScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A2B3C4D5E6F7081920A1B0 /* LegacyChatScreen.swift */; };
+		FB0AF27A924045CB9408A55D /* SendContextualDataView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964CF302CDD4F059358051D /* SendContextualDataView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +37,17 @@
 		257DAFA72B7CB23A00E4418D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		257DAFC62B7CB5E700E4418D /* ChatSwiftUIDemo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ChatSwiftUIDemo.entitlements; sourceTree = "<group>"; };
 		257DAFC72B7CB9DA00E4418D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2CFA4F604CE346AAA771B500 /* PersonalizeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalizeView.swift; sourceTree = "<group>"; };
+		2ED5C67FA3F64DD09643B883 /* AuthenticatedChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticatedChatView.swift; sourceTree = "<group>"; };
+		2FC6E9FC46B8430590E0B0F0 /* AdvancedListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedListView.swift; sourceTree = "<group>"; };
+		3964CF302CDD4F059358051D /* SendContextualDataView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendContextualDataView.swift; sourceTree = "<group>"; };
+		501570F25AC14D358889960F /* ShowChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowChatListView.swift; sourceTree = "<group>"; };
+		7519CEF8B2784F889C1CD4B2 /* SetLanguageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetLanguageView.swift; sourceTree = "<group>"; };
+		BBC67B7EF0F34C749A50F7FA /* InfobipLogoFooter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfobipLogoFooter.swift; sourceTree = "<group>"; };
+		C2C382495A1B47CE98925394 /* DemoRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoRow.swift; sourceTree = "<group>"; };
+		C45648EA30584F359C7489B0 /* JWTGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JWTGenerator.swift; sourceTree = "<group>"; };
+		D0F2D126C4624122AEFF7144 /* MinimalChatComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinimalChatComposerView.swift; sourceTree = "<group>"; };
+		E1A2B3C4D5E6F7081920A1B0 /* LegacyChatScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyChatScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,6 +89,17 @@
 				257DAFC62B7CB5E700E4418D /* ChatSwiftUIDemo.entitlements */,
 				257DAFA02B7CB23800E4418D /* ChatSwiftUIDemoApp.swift */,
 				257DAFA22B7CB23800E4418D /* ContentView.swift */,
+				C2C382495A1B47CE98925394 /* DemoRow.swift */,
+				BBC67B7EF0F34C749A50F7FA /* InfobipLogoFooter.swift */,
+				501570F25AC14D358889960F /* ShowChatListView.swift */,
+				D0F2D126C4624122AEFF7144 /* MinimalChatComposerView.swift */,
+				E1A2B3C4D5E6F7081920A1B0 /* LegacyChatScreen.swift */,
+				2FC6E9FC46B8430590E0B0F0 /* AdvancedListView.swift */,
+				7519CEF8B2784F889C1CD4B2 /* SetLanguageView.swift */,
+				3964CF302CDD4F059358051D /* SendContextualDataView.swift */,
+				2CFA4F604CE346AAA771B500 /* PersonalizeView.swift */,
+				2ED5C67FA3F64DD09643B883 /* AuthenticatedChatView.swift */,
+				C45648EA30584F359C7489B0 /* JWTGenerator.swift */,
 				257DAFA42B7CB23A00E4418D /* Assets.xcassets */,
 				257DAFA62B7CB23A00E4418D /* Preview Content */,
 			);
@@ -163,6 +196,17 @@
 			files = (
 				257DAFA32B7CB23800E4418D /* ContentView.swift in Sources */,
 				257DAFA12B7CB23800E4418D /* ChatSwiftUIDemoApp.swift in Sources */,
+				5660D381E9F54DDE90D23417 /* DemoRow.swift in Sources */,
+				4BB0F8AFF7F048959ED0F919 /* InfobipLogoFooter.swift in Sources */,
+				7C24A6B50A3D48428E320F1A /* MinimalChatComposerView.swift in Sources */,
+				427BD474F6C64473894338CD /* ShowChatListView.swift in Sources */,
+				3BF18405145946EB802E03FB /* JWTGenerator.swift in Sources */,
+				BFFC73AA45E34E28A4BA25E4 /* AdvancedListView.swift in Sources */,
+				D561ADFFB57B4AB4943B6293 /* SetLanguageView.swift in Sources */,
+				FB0AF27A924045CB9408A55D /* SendContextualDataView.swift in Sources */,
+				CBA676ECE94B4355B3330C0D /* PersonalizeView.swift in Sources */,
+				A3C4D96B7D314764975A685B /* AuthenticatedChatView.swift in Sources */,
+				E1A2B3C4D5E6F7081920A1B1 /* LegacyChatScreen.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

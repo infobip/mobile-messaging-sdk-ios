@@ -53,7 +53,7 @@ class ChatWebViewHandler: NamedLogger {
     }
 }
 
-extension ChatWebViewHandler: ChatWebViewHandlerProtocol {
+extension ChatWebViewHandler: ChatWebViewHandlerProtocol, MMChatInternalWebViewActions {
     // MARK: - Actions
     public func sendText(_ text: String, completion: @escaping ((any Error)?) -> Void) {
         send(text.livechatBasicPayload, completion: completion)
@@ -69,13 +69,18 @@ extension ChatWebViewHandler: ChatWebViewHandlerProtocol {
     }
 
     public func send(_ payload: any MMLivechatPayload, completion: @escaping ((any Error)?) -> Void) {
+        sendMessage(payload) { _, error in completion(error) }
+    }
+
+    /// Like `send`, but also reports the thread the widget put the message in, when its response includes one.
+    func sendMessage(_ payload: any MMLivechatPayload, completion: @escaping (MMLiveChatThread?, (any Error)?) -> Void) {
         ensureWidgetLoaded { [weak self] error in
-            guard let self = self else { completion(MMChatLocalError.noWidget.foundationError);  return }
+            guard let self = self else { completion(nil, MMChatLocalError.noWidget.foundationError);  return }
             guard let chatError = self.validatePayload(payload, isCreating: false) else {
-                self.webView.send(payload, completion)
+                self.webView.sendMessage(payload) { thread, error in completion(thread, error) }
                 return
             }
-            completion(NSError(chatError: chatError, chatPayload: payload))
+            completion(nil, NSError(chatError: chatError, chatPayload: payload))
         }
     }
 
@@ -105,7 +110,7 @@ extension ChatWebViewHandler: ChatWebViewHandlerProtocol {
         } else if !(basicPayload.attachment?.isEmpty ?? true), !(chatWidget?.attachments.isEnabled ?? false) {
             return .attachmentNotAllowed
         } else if let attachmentExtension = basicPayload.attachmentInfo?.fileExtension,
-                  !(chatWidget?.attachments.allowedExtensions.contains(attachmentExtension) ?? false) {
+                  !(chatWidget?.attachments.allowedExtensions.contains(where: { $0.caseInsensitiveCompare(attachmentExtension) == .orderedSame }) ?? false) {
             return .attachmentNotAllowed
         }
         return nil
@@ -235,6 +240,7 @@ extension ChatWebViewHandler: ChatWebViewHandlerProtocol {
         }
     }
 
+    // Note: this method belongs to old design and will need to be deprecated once new becomes default
     public func setWidgetTheme(_ themeName: String, completion: @escaping ((any Error)?) -> Void) {
         ensureWidgetLoaded { [weak self] error in
             guard let self = self else { completion(MMChatLocalError.noWidget.foundationError);  return }
@@ -377,7 +383,16 @@ extension ChatWebViewHandler: ChatWebViewHandlerProtocol {
         let needsListener = shouldAddMessageListener() && !didSetOnMessageReceivedListener
         let hasCachedContextData = MMInAppChatService.sharedInstance?.contextualData != nil
         guard needsListener || hasCachedContextData else {
-            triggerPendingActions(with: nil)
+            // A listener still being added by a previous state change must settle before queued actions run
+            guard let previousTask = viewStateTask else {
+                triggerPendingActions(with: nil)
+                return
+            }
+            viewStateTask = Task { @MainActor [weak self] in
+                await previousTask.value
+                guard let self = self, !Task.isCancelled else { return }
+                self.triggerPendingActions(with: nil)
+            }
             return
         }
 
@@ -395,6 +410,8 @@ extension ChatWebViewHandler: ChatWebViewHandlerProtocol {
                 // Cached contextual data is sent as second step (if defined), so it can affect future threads (created pending actions, for example).
                 await withChatTimeout("sending the cached contextual data") { await self.sendCachedContextData(for: state) }
             }
+            // A reset while awaiting already failed the pending actions: whatever is queued now belongs to the next widget load.
+            guard !Task.isCancelled else { return }
             // In case actions are pending, we finally trigger them successfully as the view state just became valid, and script and contextual data is set.
             self.triggerPendingActions(with: nil)
         }
@@ -461,12 +478,22 @@ class ChatViewEventHandler: NamedLogger, WebEventHandlerProtocol {
             }
             MobileMessaging.inAppChat?.handleJSError(jsMessage)
         case .openAttachmentPreview:
-            guard let jsMessage = jsMessage as? AttachmentPreviewJSMessage,
-                  let attachment = ChatWebAttachment(url: jsMessage.url, typeString: jsMessage.type, fileName: jsMessage.caption) else {
+            guard let jsMessage = jsMessage as? AttachmentPreviewJSMessage else {
                 logError(failureDescription(for: jsMessage, type: type))
                 return
             }
-            MobileMessaging.inAppChat?.webViewDelegate?.didOpenPreview(forAttachment: attachment)
+            guard let attachment = ChatWebAttachment(
+                url: jsMessage.url,
+                typeString: jsMessage.type,
+                fileName: jsMessage.caption) else {
+                logError(failureDescription(for: jsMessage, type: type))
+                return
+            }
+            guard let webViewDelegate = MobileMessaging.inAppChat?.webViewDelegate else {
+                logError("attachment preview delegate is unavailable")
+                return
+            }
+            webViewDelegate.didOpenPreview(forAttachment: attachment)
         case .setControlsVisibility:
             guard let jsMessage = jsMessage as? VisibilityControlsJSMessage else {
                 logError(failureDescription(for: jsMessage, type: type))
@@ -500,6 +527,19 @@ extension ChatWebViewHandler {
                     continuation.resume(throwing: error)
                 } else {
                     continuation.resume()
+                }
+            }
+        }
+    }
+
+    /// Sends the payload and returns the thread the widget put it in, or nil when its response does not say.
+    func sendMessage(_ payload: any MMLivechatPayload) async throws -> MMLiveChatThread? {
+        try await withCheckedThrowingContinuation { continuation in
+            self.sendMessage(payload) { thread, error in
+                if let error = error {
+                    continuation.resume(throwing: error)
+                } else {
+                    continuation.resume(returning: thread)
                 }
             }
         }

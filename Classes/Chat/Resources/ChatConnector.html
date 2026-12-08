@@ -6,6 +6,9 @@
             content='width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
        />
 	   <style>
+		   html, body {
+			   background: transparent;
+		   }
 		   body {
 			   height: 100vh;
 			   margin: 0;
@@ -19,6 +22,7 @@
            const language = getQueryParameter('language');
            const jwt = getQueryParameter('jwt');
            const theme = getQueryParameter('theme');
+           const uiMode = getQueryParameter('uiMode');
            const widgetId = getQueryParameter('widgetId');
            const domain = getQueryParameter('domain');
            let prodURL = 'https://livechat.infobip.com/widget.js';
@@ -51,6 +55,9 @@
 
            if (!isNullOrBlank(theme)) {
                setTheme(theme)
+           }
+           if (!isNullOrBlank(uiMode)) {
+               setUIMode(uiMode)
            }
            // Override widget config
            liveChat('config', {
@@ -153,7 +160,11 @@
            function setTheme(themeName) {
                liveChat('set_theme', themeName);
            }
-
+           
+           function setUIMode(uiMode) {
+               liveChat('set_ui_mode', uiMode);
+           }
+           
            function openNewThread() {
                liveChat('open_new_thread'); // 'star new chat' UI only action, no thread/online effect
            }

@@ -91,19 +91,19 @@ class ChatAttachmentPicker: NSObject, NamedLogger {
         if ChatAttachmentUtils.isCameraNeeded(for: allowedContentTypes) {
             if let action = self.action(
                 for: .camera,
-                title: ChatLocalization.localizedString(forKey: "mm_action_sheet_take_photo_or_video", defaultString: "Take Photo or Video"),
+                title: ChatLocalization.localizedString(forKey: "mm_action_sheet_take_photo_or_video"),
                 presentationController: presentationController) {
                 alertController.addAction(action)
             }
             if let action = self.action(
                 for: .photoLibrary,
-                title: ChatLocalization.localizedString(forKey: "mm_action_sheet_photo_library", defaultString: "Photo Library"),
+                title: ChatLocalization.localizedString(forKey: "mm_action_sheet_photo_library"),
                 presentationController: presentationController) {
                 alertController.addAction(action)
             }
         }
         if let action = self.browseAction(
-            title: ChatLocalization.localizedString(forKey: "mm_action_sheet_browse", defaultString: "Browse"),
+            title: ChatLocalization.localizedString(forKey: "mm_action_sheet_browse"),
             presentationController: presentationController) {
             alertController.addAction(action)
         }

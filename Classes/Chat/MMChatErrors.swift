@@ -16,7 +16,7 @@ protocol MMChatThrowable {
 }
 
 internal enum MMChatAPIRequestMethod: Int {
-    case send, createThread, setLanguage, setTheme, getThreads, openThread, validate
+    case send, createThread, setLanguage, setTheme, getThreads, openThread, validate, setUIMode
     var name: String {
         String(describing: self)
     }
@@ -40,6 +40,11 @@ public struct MMChatErrorCodes {
 private typealias ec = MMChatErrorCodes
 
 internal enum MMChatLocalError: Error, MMChatThrowable {
+    // `userInfo` keys carrying the details of an `apiRequestFailure`. Only that case provides them: every
+    // other one describes itself through `NSLocalizedDescriptionKey` alone.
+    static let reasonKey = "reason"
+    static let payloadKey = "payload"
+
     case noPushRegistrationId,
          noWidget,
          messageLengthExceeded(UInt),
@@ -88,10 +93,10 @@ internal enum MMChatLocalError: Error, MMChatThrowable {
             errorDescription = "\(prefix) - \(method.name) failed: \(reason ?? ""). Payload: \(payload ?? "")"
             info = [NSLocalizedDescriptionKey: errorDescription]
             if let reason = reason {
-                info["reason"] = reason
+                info[Self.reasonKey] = reason
             }
             if let payload = payload {
-                info["payload"] = payload
+                info[Self.payloadKey] = payload
             }
             return info
         }
@@ -139,7 +144,7 @@ extension NSError {
         self.init(
             domain: MMChatLocalErrorDomain,
             code: chatError.errorCode,
-            userInfo: chatError.userInfo +  ["payload": chatPayload?.interfaceValue ?? ""])
+            userInfo: chatError.userInfo +  [MMChatLocalError.payloadKey: chatPayload?.interfaceValue ?? ""])
     }
 }
 

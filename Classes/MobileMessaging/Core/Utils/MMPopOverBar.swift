@@ -177,7 +177,7 @@ internal class MMPopoverView: UIView {
     private var stackLeadingConstraint: NSLayoutConstraint?
     private var stackTrailingConstraint: NSLayoutConstraint?
 
-    internal enum State {
+    internal enum PopoverState {
         case showing,
              hiding,
              hidden,
@@ -187,7 +187,7 @@ internal class MMPopoverView: UIView {
     private static let kAnimationDuration: TimeInterval = 0.2
     private var translationY: CGFloat = 0
     private var completion: (() -> Void)?
-    internal var state: State = .queued
+    internal var state: PopoverState = .queued
     internal var duration: TimeInterval = .zero
     internal var shouldConsiderSafeArea: Bool = true
 

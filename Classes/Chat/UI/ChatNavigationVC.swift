@@ -8,6 +8,7 @@
 
 import Foundation
 import UIKit
+import LiveChatUI
 
 /// Chat view implementation, extends UINavigationController with a ChatViewController put as a root view controller.
 open class MMChatNavigationVC: UINavigationController {
@@ -35,7 +36,7 @@ open class MMChatNavigationVC: UINavigationController {
 		}
 	}
     
-    static func makeChatNavigationViewController(transitioningDelegate: UIViewControllerTransitioningDelegate? = nil, inputView: MMChatComposer? = nil) -> MMChatNavigationVC {
+    static func makeChatNavigationViewController(transitioningDelegate: UIViewControllerTransitioningDelegate? = nil, inputView: MMChatComposer? = nil, newDesignSettings: LCUIChatSettings = .mmDefault) -> MMChatNavigationVC {
         if let transitioningDelegate = transitioningDelegate {
             let nc = makeMMChatNavigationVC(with: inputView)
             nc.customTransitioningDelegate = transitioningDelegate
@@ -46,13 +47,14 @@ open class MMChatNavigationVC: UINavigationController {
             let nc = makeMMChatNavigationVC(with: inputView)
             return nc
         }
-        
-        
+
+
         func makeMMChatNavigationVC(with inputView: MMChatComposer?) -> MMChatNavigationVC {
             let chatViewController = MMChatViewController(type: .custom, image: UIImage(mm_chat_named: "backButton"))
             if let inputView = inputView {
                 chatViewController.composeBarView = inputView
             }
+            chatViewController.newDesignSettings = newDesignSettings
             let nc = MMChatNavigationVC.init(rootViewController: chatViewController)
             return nc
         }

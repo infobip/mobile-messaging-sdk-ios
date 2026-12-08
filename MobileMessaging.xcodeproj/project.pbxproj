@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -29,9 +29,12 @@
 		29566AA147F6FD93CB02A407FA10605F /* MobileMessaging-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 678B9956A3F9356BB03269CCEE1C7E97 /* MobileMessaging-dummy.m */; };
 		A8F0C0DE2F00000000C0FF31 /* Bundle+Module.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8F0C0DE2F00000000C0FF30 /* Bundle+Module.swift */; };
 		2DB0698D631E361433379DEF06D8206A /* CoreTelephony.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B8116A9E9AAC273BE7D9374768311E08 /* CoreTelephony.framework */; };
+		326EB7AA8C0131B4076662DC /* LiveChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = D65E63CB6E41BF814A55CF0C /* LiveChatUI */; };
 		3659D846292B5A4E00D6ECF8 /* MMWebRTCSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3659D845292B5A4E00D6ECF8 /* MMWebRTCSettings.swift */; };
 		367B1A9A2918F3640081983C /* MMLoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 367B1A992918F3640081983C /* MMLoc.swift */; };
 		3BB0594CCA9D40ADAC4C3716491BE06B /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6AA76E4F387BA9691EB1B7858162678 /* CoreData.framework */; };
+		43C1A960B129C22094E9F623 /* ChatWebViewNavigationPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9CBCA03818199E41CB8669 /* ChatWebViewNavigationPolicy.swift */; };
+		47B61FDA4D48F3F778DA908D /* MMChatSwiftUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CC5EFFD4C59F87F340D1D7A /* MMChatSwiftUIView.swift */; };
 		6C60A4A31FD6B169001744BC /* State.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C60A4A11FD6B169001744BC /* State.swift */; };
 		760085811F977CC100837D75 /* MTMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760085801F977CC100837D75 /* MTMessage.swift */; };
 		760085831F977E3300837D75 /* MOMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760085821F977E3300837D75 /* MOMessage.swift */; };
@@ -116,7 +119,6 @@
 		764556A91F78FF8F00B8F14B /* MMLocalNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764556341F78FF4F00B8F14B /* MMLocalNotifications.swift */; };
 		764556AA1F78FF8F00B8F14B /* MMNSErrorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764556351F78FF4F00B8F14B /* MMNSErrorExtension.swift */; };
 		764556AB1F78FF8F00B8F14B /* MMPostponer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764556361F78FF4F00B8F14B /* MMPostponer.swift */; };
-		A24640BF60D86C5473BFE112 /* MMDebouncingGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F1B64771ED626CC8155D7E /* MMDebouncingGuard.swift */; };
 		764556AC1F78FF8F00B8F14B /* MMUserAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764556371F78FF4F00B8F14B /* MMUserAgent.swift */; };
 		764556AD1F78FF8F00B8F14B /* MMUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764556381F78FF4F00B8F14B /* MMUtils.swift */; };
 		764556AE1F78FF8F00B8F14B /* MMVersionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764556391F78FF4F00B8F14B /* MMVersionManager.swift */; };
@@ -238,6 +240,7 @@
 		A0E4439E24AF59F300387CDD /* MimeType.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E4439D24AF59F300387CDD /* MimeType.swift */; };
 		A0E443A024AF5C8400387CDD /* ChatAttachmentUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E4439F24AF5C8300387CDD /* ChatAttachmentUtils.swift */; };
 		A0E49BBD2455A4A500BABC7E /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E49BBC2455A4A500BABC7E /* ChatViewController.swift */; };
+		A24640BF60D86C5473BFE112 /* MMDebouncingGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F1B64771ED626CC8155D7E /* MMDebouncingGuard.swift */; };
 		A80F241A285B3C1F00946DEF /* MMLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A80F2419285B3C1F00946DEF /* MMLanguage.swift */; };
 		A8171FCA2ADE5D3500AC6FC4 /* MMCallController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8171FBE2ADE5D3400AC6FC4 /* MMCallController.swift */; };
 		A8171FCD2ADE5D3500AC6FC4 /* MMCallEventListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8171FC12ADE5D3400AC6FC4 /* MMCallEventListener.swift */; };
@@ -252,6 +255,7 @@
 		A843A43D28F5A6D700D5196F /* MMCallKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A843A42E28F5A6D600D5196F /* MMCallKitManager.swift */; };
 		A843A43F28F5A6D700D5196F /* MMCallFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A843A43028F5A6D600D5196F /* MMCallFactory.swift */; };
 		A843A44128F5A93600D5196F /* MMWebRTCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A843A44028F5A93600D5196F /* MMWebRTCService.swift */; };
+		A84522333094DD1C003FAEDF /* MMChatNotificationPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84522323094DD1C003FAEDF /* MMChatNotificationPresenter.swift */; };
 		A87017A829028E6F00B696CE /* MMWebRTCService+Push.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87017A729028E6F00B696CE /* MMWebRTCService+Push.swift */; };
 		A88E21562BADA839000C10A8 /* MMDispatchQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A88E21552BADA839000C10A8 /* MMDispatchQueue.swift */; };
 		A8947B282DC9E97900A3ACBF /* LiveChatAPI+Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8947B272DC9E97800A3ACBF /* LiveChatAPI+Models.swift */; };
@@ -269,9 +273,14 @@
 		A8F1EAB62BD0FC5700E3AAC8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A8F1EAB52BD0FC5700E3AAC8 /* PrivacyInfo.xcprivacy */; };
 		A8FF1E122D842113003D66C8 /* LiveChatAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8FF1E112D842112003D66C8 /* LiveChatAPI.swift */; };
 		AB0D9EA3CDC5E7C4229013439F7C9352 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DA5DE23D784670AD3273801C61534ED /* SystemConfiguration.framework */; };
+		B4256A100000000000000001 /* ChatSwiftUICoordinator+AttachmentSending.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4256A100000000000000002 /* ChatSwiftUICoordinator+AttachmentSending.swift */; };
+		B4256A100000000000000003 /* ChatSwiftUICoordinator+Delegates.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4256A100000000000000004 /* ChatSwiftUICoordinator+Delegates.swift */; };
+		B4256A100000000000000005 /* ChatSwiftUICoordinator+AttachmentSharing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4256A100000000000000006 /* ChatSwiftUICoordinator+AttachmentSharing.swift */; };
 		D7D8676991D4F24F952F3F9B /* UserDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D8601249D4FAAD2A589A3D /* UserDataService.swift */; };
+		D8B49A37F1E245A8B0C6F702 /* ChatAttachmentPreviewHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A17F9E47D44DAAA3F41901 /* ChatAttachmentPreviewHandler.swift */; };
 		E2173FF52ECB665C00A65BEC /* UserDataValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2173FF42ECB665C00A65BEC /* UserDataValidator.swift */; };
 		E82568AF2D65C97200D6098F /* MobileMessaging+PluginsMethods.swift in Sources */ = {isa = PBXBuildFile; fileRef = E82568AE2D65C97200D6098F /* MobileMessaging+PluginsMethods.swift */; };
+		F983EAFB74DBB4E16D045E34 /* ChatSwiftUICoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DCEAA7E2DE68C22F73146A1 /* ChatSwiftUICoordinator.swift */; };
 		A8F0C0DE2F00000000C0FF11 /* MobileMessagingPluginApplicationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8F0C0DE2F00000000C0FF10 /* MobileMessagingPluginApplicationDelegate.swift */; };
 /* End PBXBuildFile section */
 
@@ -284,6 +293,10 @@
 		0270CF172DBFCA380070EB08 /* MMJwtUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMJwtUtils.swift; sourceTree = "<group>"; };
 		02A31D1B2C9C1AE000051D30 /* WebInAppClickPersistingOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebInAppClickPersistingOperation.swift; sourceTree = "<group>"; };
 		02A31D1D2C9C1AF800051D30 /* WebInAppClickReportingOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebInAppClickReportingOperation.swift; sourceTree = "<group>"; };
+		03D2E5F259CFF913BEC07617 /* sq */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sq; path = sq.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		0E60910E59495B68990DD0A3 /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		13FF59D4CD34538C9BAD9C9C /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		1DCEAA7E2DE68C22F73146A1 /* ChatSwiftUICoordinator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChatSwiftUICoordinator.swift; sourceTree = "<group>"; };
 		25C335CF2D81CDC200624BAC /* ChatAPIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatAPIKeys.swift; sourceTree = "<group>"; };
 		25C335D02D81CDC200624BAC /* ChatRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRequests.swift; sourceTree = "<group>"; };
 		25C335D12D81CDC200624BAC /* GetChatRegistrationOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetChatRegistrationOperation.swift; sourceTree = "<group>"; };
@@ -297,11 +310,15 @@
 		3659D845292B5A4E00D6ECF8 /* MMWebRTCSettings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMWebRTCSettings.swift; sourceTree = "<group>"; };
 		367B1A992918F3640081983C /* MMLoc.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMLoc.swift; sourceTree = "<group>"; };
 		37333A54A8B807D53AD68E200638BAC7 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		53F1B64771ED626CC8155D7E /* MMDebouncingGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMDebouncingGuard.swift; sourceTree = "<group>"; };
+		59B06426555A5CD4B8D36938 /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		5DA5DE23D784670AD3273801C61534ED /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS10.0.sdk/System/Library/Frameworks/SystemConfiguration.framework; sourceTree = DEVELOPER_DIR; };
+		5F5F8831D6BF59B79897960C /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		678B9956A3F9356BB03269CCEE1C7E97 /* MobileMessaging-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "MobileMessaging-dummy.m"; sourceTree = "<group>"; };
 		A8F0C0DE2F00000000C0FF30 /* Bundle+Module.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Module.swift"; sourceTree = "<group>"; };
 		67D34D6EBA51E58A87E7A34D766E7A15 /* MobileMessaging.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MobileMessaging.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C60A4A11FD6B169001744BC /* State.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = State.swift; sourceTree = "<group>"; };
+		7495A837D905552A8D777132 /* bs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bs; path = bs.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		760085801F977CC100837D75 /* MTMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MTMessage.swift; sourceTree = "<group>"; };
 		760085821F977E3300837D75 /* MOMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MOMessage.swift; sourceTree = "<group>"; };
 		760085861F9790BE00837D75 /* BaseMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseMessage.swift; sourceTree = "<group>"; };
@@ -401,13 +418,6 @@
 		764556071F78FF4F00B8F14B /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		764556081F78FF4F00B8F14B /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/MobileMessaging.strings"; sourceTree = "<group>"; };
 		764556091F78FF4F00B8F14B /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/MobileMessaging.strings"; sourceTree = "<group>"; };
-		C39000012E3C100000000001 /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
-		C39000012E3C100000000002 /* rw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = rw; path = rw.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
-		C39000012E3C100000000003 /* lg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lg; path = lg.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
-		A6D532BE8CCA5F3F88D35C43 /* bs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bs; path = bs.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
-		13FF59D4CD34538C9BAD9C9C /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
-		59B06426555A5CD4B8D36938 /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
-		9E41AA6624FB5A5E8C3A875E /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		7645560B1F78FF4F00B8F14B /* MMKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMKeychain.swift; sourceTree = "<group>"; };
 		7645560C1F78FF4F00B8F14B /* MMLoggingUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMLoggingUtil.swift; sourceTree = "<group>"; };
 		7645560F1F78FF4F00B8F14B /* MMVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMVersion.swift; sourceTree = "<group>"; };
@@ -427,7 +437,6 @@
 		764556331F78FF4F00B8F14B /* MMLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMLocalization.swift; sourceTree = "<group>"; };
 		764556341F78FF4F00B8F14B /* MMLocalNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMLocalNotifications.swift; sourceTree = "<group>"; };
 		764556351F78FF4F00B8F14B /* MMNSErrorExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMNSErrorExtension.swift; sourceTree = "<group>"; };
-		53F1B64771ED626CC8155D7E /* MMDebouncingGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMDebouncingGuard.swift; sourceTree = "<group>"; };
 		764556361F78FF4F00B8F14B /* MMPostponer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMPostponer.swift; sourceTree = "<group>"; };
 		764556371F78FF4F00B8F14B /* MMUserAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMUserAgent.swift; sourceTree = "<group>"; };
 		764556381F78FF4F00B8F14B /* MMUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMUtils.swift; sourceTree = "<group>"; };
@@ -500,7 +509,10 @@
 		76FFC27B1F7A64D1009C6A2A /* LocalMessageFetchingOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMessageFetchingOperation.swift; sourceTree = "<group>"; };
 		8653CFEDB27A9FB9D1E2E629C595EBCD /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS10.0.sdk/System/Library/Frameworks/CoreLocation.framework; sourceTree = DEVELOPER_DIR; };
 		87D23AEB9B8E45723819ED8B7152EBC5 /* MobileMessaging-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MobileMessaging-prefix.pch"; sourceTree = "<group>"; };
+		8A9CBCA03818199E41CB8669 /* ChatWebViewNavigationPolicy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChatWebViewNavigationPolicy.swift; sourceTree = "<group>"; };
+		8CC5EFFD4C59F87F340D1D7A /* MMChatSwiftUIView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MMChatSwiftUIView.swift; sourceTree = "<group>"; };
 		90D97F4115E4ED0FAB0D933212A2ECFA /* MobileMessaging.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = "sourcecode.module-map"; name = MobileMessaging.modulemap; path = ../MobileMessaging.modulemap; sourceTree = "<group>"; };
+		9E41AA6624FB5A5E8C3A875E /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		A00D332E252B81480024BB12 /* ChatAttachment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChatAttachment.swift; sourceTree = "<group>"; };
 		A036A5BC24AB35A100B426EF /* ChatAttachmentPicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ChatAttachmentPicker.swift; path = UI/ChatAttachmentPicker.swift; sourceTree = "<group>"; };
 		A0672BC82AC1A3CC005EDCD9 /* MMInAppMessage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMInAppMessage.swift; sourceTree = "<group>"; };
@@ -560,9 +572,6 @@
 		A08E5038249650D000F026ED /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		A08E5039249650D000F026ED /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		A08E503A249650D000F026ED /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InAppChat.strings; sourceTree = "<group>"; };
-		C39000012E3C100000000004 /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/InAppChat.strings; sourceTree = "<group>"; };
-		C39000012E3C100000000005 /* rw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = rw; path = rw.lproj/InAppChat.strings; sourceTree = "<group>"; };
-		C39000012E3C100000000006 /* lg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lg; path = lg.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		A08E503E2496536700F026ED /* ChatLocalization.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChatLocalization.swift; sourceTree = "<group>"; };
 		A08E522F2A8D244700EDAA35 /* MobileMessagingCallUIIcons.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = MobileMessagingCallUIIcons.xcassets; path = Classes/WebRTCUI/Resources/MobileMessagingCallUIIcons.xcassets; sourceTree = SOURCE_ROOT; };
 		A0B24DBD25066782005C5403 /* AttachmentPreviewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AttachmentPreviewController.swift; sourceTree = "<group>"; };
@@ -588,6 +597,7 @@
 		A0E4439F24AF5C8300387CDD /* ChatAttachmentUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatAttachmentUtils.swift; sourceTree = "<group>"; };
 		A0E49BBC2455A4A500BABC7E /* ChatViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
 		A6AA76E4F387BA9691EB1B7858162678 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS10.0.sdk/System/Library/Frameworks/CoreData.framework; sourceTree = DEVELOPER_DIR; };
+		A6D532BE8CCA5F3F88D35C43 /* bs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bs; path = bs.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		A80F2419285B3C1F00946DEF /* MMLanguage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMLanguage.swift; sourceTree = "<group>"; };
 		A8171FBE2ADE5D3400AC6FC4 /* MMCallController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MMCallController.swift; path = CallUI/MMCallController.swift; sourceTree = "<group>"; };
 		A8171FC12ADE5D3400AC6FC4 /* MMCallEventListener.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MMCallEventListener.swift; path = CallUI/MMCallEventListener.swift; sourceTree = "<group>"; };
@@ -602,15 +612,10 @@
 		A843A42E28F5A6D600D5196F /* MMCallKitManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMCallKitManager.swift; sourceTree = "<group>"; };
 		A843A43028F5A6D600D5196F /* MMCallFactory.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMCallFactory.swift; sourceTree = "<group>"; };
 		A843A44028F5A93600D5196F /* MMWebRTCService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMWebRTCService.swift; sourceTree = "<group>"; };
+		A84522323094DD1C003FAEDF /* MMChatNotificationPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMChatNotificationPresenter.swift; sourceTree = "<group>"; };
 		A84781C02AC18440009FA3F7 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
 		A84781C12AC18440009FA3F7 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		A86ABE51285C646F00D5E00C /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/InAppChat.strings; sourceTree = "<group>"; };
-		7495A837D905552A8D777132 /* bs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bs; path = bs.lproj/InAppChat.strings; sourceTree = "<group>"; };
-		FD1C64D0DC0458C39B258725 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/InAppChat.strings; sourceTree = "<group>"; };
-		5F5F8831D6BF59B79897960C /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/InAppChat.strings; sourceTree = "<group>"; };
-		0E60910E59495B68990DD0A3 /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/InAppChat.strings; sourceTree = "<group>"; };
-		03D2E5F259CFF913BEC07617 /* sq */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sq; path = sq.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
-		BD563B795D087B26568194CA /* sq */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sq; path = sq.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		A87017A729028E6F00B696CE /* MMWebRTCService+Push.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MMWebRTCService+Push.swift"; sourceTree = "<group>"; };
 		A88E21552BADA839000C10A8 /* MMDispatchQueue.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MMDispatchQueue.swift; sourceTree = "<group>"; };
 		A8947B272DC9E97800A3ACBF /* LiveChatAPI+Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveChatAPI+Models.swift"; sourceTree = "<group>"; };
@@ -629,11 +634,23 @@
 		A8E7750A2FDBF88C0033AE2C /* ChatWidgetLoadCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatWidgetLoadCoordinator.swift; sourceTree = "<group>"; };
 		A8F1EAB52BD0FC5700E3AAC8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Classes/MobileMessaging/Resources/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
 		A8FF1E112D842112003D66C8 /* LiveChatAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveChatAPI.swift; sourceTree = "<group>"; };
+		B4256A100000000000000002 /* ChatSwiftUICoordinator+AttachmentSending.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "ChatSwiftUICoordinator+AttachmentSending.swift"; sourceTree = "<group>"; };
+		B4256A100000000000000004 /* ChatSwiftUICoordinator+Delegates.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "ChatSwiftUICoordinator+Delegates.swift"; sourceTree = "<group>"; };
+		B4256A100000000000000006 /* ChatSwiftUICoordinator+AttachmentSharing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "ChatSwiftUICoordinator+AttachmentSharing.swift"; sourceTree = "<group>"; };
 		B8116A9E9AAC273BE7D9374768311E08 /* CoreTelephony.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreTelephony.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS10.0.sdk/System/Library/Frameworks/CoreTelephony.framework; sourceTree = DEVELOPER_DIR; };
+		BD563B795D087B26568194CA /* sq */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sq; path = sq.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		C146998C41B16C1606AEA6547A0285E7 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS10.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		C39000012E3C100000000001 /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		C39000012E3C100000000002 /* rw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = rw; path = rw.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		C39000012E3C100000000003 /* lg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lg; path = lg.lproj/MobileMessaging.strings; sourceTree = "<group>"; };
+		C39000012E3C100000000004 /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		C39000012E3C100000000005 /* rw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = rw; path = rw.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		C39000012E3C100000000006 /* lg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lg; path = lg.lproj/InAppChat.strings; sourceTree = "<group>"; };
+		C4A17F9E47D44DAAA3F41901 /* ChatAttachmentPreviewHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChatAttachmentPreviewHandler.swift; sourceTree = "<group>"; };
 		D7D8601249D4FAAD2A589A3D /* UserDataService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserDataService.swift; sourceTree = "<group>"; };
 		E2173FF42ECB665C00A65BEC /* UserDataValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDataValidator.swift; sourceTree = "<group>"; };
 		E82568AE2D65C97200D6098F /* MobileMessaging+PluginsMethods.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MobileMessaging+PluginsMethods.swift"; sourceTree = "<group>"; };
+		FD1C64D0DC0458C39B258725 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/InAppChat.strings; sourceTree = "<group>"; };
 		A8F0C0DE2F00000000C0FF10 /* MobileMessagingPluginApplicationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileMessagingPluginApplicationDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -648,6 +665,7 @@
 				2DB0698D631E361433379DEF06D8206A /* CoreTelephony.framework in Frameworks */,
 				170FF8C3FBE3A5E694424BFA5DEED454 /* Foundation.framework in Frameworks */,
 				AB0D9EA3CDC5E7C4229013439F7C9352 /* SystemConfiguration.framework in Frameworks */,
+				326EB7AA8C0131B4076662DC /* LiveChatUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -705,6 +723,7 @@
 				25C335D92D81CDED00624BAC /* ChatJSWrapper.swift */,
 				25C335DA2D81CDED00624BAC /* ChatWebView.swift */,
 				25FBD4412D834F4200A2AD9E /* AsyncJSExecutor.swift */,
+				8A9CBCA03818199E41CB8669 /* ChatWebViewNavigationPolicy.swift */,
 			);
 			path = WebView;
 			sourceTree = "<group>";
@@ -1182,6 +1201,7 @@
 				7650DC2A244EEB480016233D /* CPKeyboardAwareScrollViewController.swift */,
 				7650DC2B244EEB480016233D /* CPChatComposing.swift */,
 				7650DC2C244EEB480016233D /* CPKeyboardAwareViewController.swift */,
+				E66D84248F39029745D90167 /* SwiftUINew */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -1361,6 +1381,21 @@
 			path = SwiftUI;
 			sourceTree = "<group>";
 		};
+		E66D84248F39029745D90167 /* SwiftUINew */ = {
+			isa = PBXGroup;
+			children = (
+				C4A17F9E47D44DAAA3F41901 /* ChatAttachmentPreviewHandler.swift */,
+				1DCEAA7E2DE68C22F73146A1 /* ChatSwiftUICoordinator.swift */,
+				B4256A100000000000000002 /* ChatSwiftUICoordinator+AttachmentSending.swift */,
+				B4256A100000000000000006 /* ChatSwiftUICoordinator+AttachmentSharing.swift */,
+				B4256A100000000000000004 /* ChatSwiftUICoordinator+Delegates.swift */,
+				8CC5EFFD4C59F87F340D1D7A /* MMChatSwiftUIView.swift */,
+				A84522323094DD1C003FAEDF /* MMChatNotificationPresenter.swift */,
+			);
+			name = SwiftUINew;
+			path = NewDesignCoordination;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -1393,6 +1428,9 @@
 			dependencies = (
 			);
 			name = MobileMessaging;
+			packageProductDependencies = (
+				D65E63CB6E41BF814A55CF0C /* LiveChatUI */,
+			);
 			productName = MobileMessaging;
 			productReference = 67D34D6EBA51E58A87E7A34D766E7A15 /* MobileMessaging.framework */;
 			productType = "com.apple.product-type.framework";
@@ -1457,6 +1495,9 @@
 				lv,
 			);
 			mainGroup = 7DB346D0F39D3F0E887471402A8071AB;
+			packageReferences = (
+				77836D448BCFDD95A6B1A773 /* XCRemoteSwiftPackageReference "infobip-mobile-livechat-ui-ios" */,
+			);
 			productRefGroup = 1EC852B12152CDB7042DD88F7126A70F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -1587,6 +1628,7 @@
 				76263E8F24586F0300E5C97D /* WebViewToolbar.swift in Sources */,
 				A80F241A285B3C1F00946DEF /* MMLanguage.swift in Sources */,
 				A0E443A024AF5C8400387CDD /* ChatAttachmentUtils.swift in Sources */,
+				A84522333094DD1C003FAEDF /* MMChatNotificationPresenter.swift in Sources */,
 				7626041124EC1AFE0052A36C /* NotPendingDepersonalizationCondition.swift in Sources */,
 				760085811F977CC100837D75 /* MTMessage.swift in Sources */,
 				76626D0F218AFCA600E95E2C /* InstallationDataService.swift in Sources */,
@@ -1736,6 +1778,13 @@
 				7635ABBD2431404E0069AE1D /* WebViewController.swift in Sources */,
 				D7D8676991D4F24F952F3F9B /* UserDataService.swift in Sources */,
 				7620450227C91AB0007970F8 /* MMInboxService.swift in Sources */,
+				D8B49A37F1E245A8B0C6F702 /* ChatAttachmentPreviewHandler.swift in Sources */,
+				F983EAFB74DBB4E16D045E34 /* ChatSwiftUICoordinator.swift in Sources */,
+				B4256A100000000000000001 /* ChatSwiftUICoordinator+AttachmentSending.swift in Sources */,
+				B4256A100000000000000005 /* ChatSwiftUICoordinator+AttachmentSharing.swift in Sources */,
+				B4256A100000000000000003 /* ChatSwiftUICoordinator+Delegates.swift in Sources */,
+				47B61FDA4D48F3F778DA908D /* MMChatSwiftUIView.swift in Sources */,
+				43C1A960B129C22094E9F623 /* ChatWebViewNavigationPolicy.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1975,7 +2024,11 @@
 				INFOPLIST_FILE = Framework/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				MODULEMAP_FILE = MobileMessaging.modulemap;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = org.infobip.MobileMessaging;
@@ -1995,7 +2048,11 @@
 				INFOPLIST_FILE = Framework/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				MODULEMAP_FILE = MobileMessaging.modulemap;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = org.infobip.MobileMessaging;
@@ -2027,6 +2084,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		77836D448BCFDD95A6B1A773 /* XCRemoteSwiftPackageReference "infobip-mobile-livechat-ui-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/infobip/infobip-mobile-livechat-ui-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D65E63CB6E41BF814A55CF0C /* LiveChatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 77836D448BCFDD95A6B1A773 /* XCRemoteSwiftPackageReference "infobip-mobile-livechat-ui-ios" */;
+			productName = LiveChatUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		A0D477CB29FABDEB000B6C45 /* MMInternalStorageModel.xcdatamodeld */ = {

@@ -7,6 +7,8 @@
 //
 
 import WebKit
+import SwiftUI
+import LiveChatUI
 
 ///Key component to use for displaying In-app chat view.
 ///We support two ways to quickly embed it into your own application:
@@ -15,34 +17,39 @@ import WebKit
 open class MMChatViewController: MMMessageComposingViewController, @MainActor ChatWebViewDelegate, ChatSettingsApplicable, NamedLogger {
 
     ///Will make UINavigationController with ChatViewController as root
-    public static func makeRootNavigationViewController() -> MMChatNavigationVC {
-        return MMChatNavigationVC.makeChatNavigationViewController()
+    public static func makeRootNavigationViewController(newDesignSettings: LCUIChatSettings = .mmDefault) -> MMChatNavigationVC {
+        return MMChatNavigationVC.makeChatNavigationViewController(newDesignSettings: newDesignSettings)
     }
-    
+
     //Will make ChatViewController, for usage in navigation
-    public static func makeChildNavigationViewController() -> MMChatViewController {
-        return MMChatViewController(type: .back)
+    public static func makeChildNavigationViewController(newDesignSettings: LCUIChatSettings = .mmDefault) -> MMChatViewController {
+        let vc = MMChatViewController(type: .back)
+        vc.newDesignSettings = newDesignSettings
+        return vc
     }
-    
+
     ///Will make UINavigationController with ChatViewController as root with custom transition
-    public static func makeRootNavigationViewControllerWithCustomTransition() -> MMChatNavigationVC {
-        return MMChatNavigationVC.makeChatNavigationViewController(transitioningDelegate: ChatCustomTransitionDelegate())
+    public static func makeRootNavigationViewControllerWithCustomTransition(newDesignSettings: LCUIChatSettings = .mmDefault) -> MMChatNavigationVC {
+        return MMChatNavigationVC.makeChatNavigationViewController(transitioningDelegate: ChatCustomTransitionDelegate(), newDesignSettings: newDesignSettings)
     }
-    
+
     ///Will make UINavigationController with ChatViewController as root with custom MMChatComposer
-    public static func makeRootNavigationViewController(with inputView: MMChatComposer, customTransitionDelegate: Bool = false) -> MMChatNavigationVC {
-        return MMChatNavigationVC.makeChatNavigationViewController(transitioningDelegate: customTransitionDelegate ? ChatCustomTransitionDelegate() : nil, inputView: inputView)
+    public static func makeRootNavigationViewController(with inputView: MMChatComposer, customTransitionDelegate: Bool = false, newDesignSettings: LCUIChatSettings = .mmDefault) -> MMChatNavigationVC {
+        return MMChatNavigationVC.makeChatNavigationViewController(transitioningDelegate: customTransitionDelegate ? ChatCustomTransitionDelegate() : nil, inputView: inputView, newDesignSettings: newDesignSettings)
     }
-    
+
     //Will make ChatViewController, for presenting modally
-    public static func makeModalViewController() -> MMChatViewController {
-        return MMChatViewController(type: .dismiss)
+    public static func makeModalViewController(newDesignSettings: LCUIChatSettings = .mmDefault) -> MMChatViewController {
+        let vc = MMChatViewController(type: .dismiss)
+        vc.newDesignSettings = newDesignSettings
+        return vc
     }
-    
+
     //Will make ChatViewController with a custom composeBar view
-    public static func makeCustomViewController(with inputView: MMChatComposer) -> MMChatViewController {
+    public static func makeCustomViewController(with inputView: MMChatComposer, newDesignSettings: LCUIChatSettings = .mmDefault) -> MMChatViewController {
         let vc = MMChatViewController()
         vc.composeBarView = inputView
+        vc.newDesignSettings = newDesignSettings
         return vc
     }
 
@@ -90,6 +97,29 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     var initialLeftNavigationItem: UIBarButtonItem?
     var initialLargeDisplayMode: UINavigationItem.LargeTitleDisplayMode = .automatic
     private var firstTimeHandlingMultithread = true
+    private var isMultithreadBackButtonInstalled = false
+    private var hasAppeared = false
+
+    ///Settings used for the new SwiftUI-based design, applied only when the widget's `useNewDesign` flag is enabled.
+    ///Set it before presenting the controller (or use one of the `make` methods above). Assigning it later still
+    ///updates the live theme, texts, constraints, and navigation bar while the new design is active.
+    public var newDesignSettings: LCUIChatSettings = .mmDefault {
+        didSet {
+            guard let newDesignCoordinator else { return }
+            newDesignCoordinator.apply(newDesignSettings)
+        }
+    }
+    private var newDesignHostingController: UIViewController?
+    private(set) var newDesignCoordinator: ChatSwiftUICoordinator?
+    private var isUsingNewDesign: Bool { newDesignHostingController != nil }
+    /// `true` for a `MMChatComposer` given through the `make...(with:)` methods or `MMChatView.chatComposer`, and for
+    /// an external input (`shouldUseExternalChatInput`). `ComposeBar` is internal, so only the SDK default can be one.
+    private var usesIntegratorSuppliedInput: Bool {
+        MMChatSettings.sharedInstance.shouldUseExternalChatInput || (composeBarView != nil && !(composeBarView is ComposeBar))
+    }
+    private var resolvedWebViewHandler: ChatWebViewHandler {
+        isUsingNewDesign ? (newDesignCoordinator?.webViewHandler ?? webViewHandler) : webViewHandler
+    }
 
     open override func loadView() {
         super.loadView()
@@ -107,8 +137,85 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
         NotificationCenter.default.addObserver(self, selector: #selector(appBecomeActive), name: UIApplication.willEnterForegroundNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(appBecomeInactive), name: UIApplication.didEnterBackgroundNotification, object: nil)
         MobileMessaging.inAppChat?.validateSetup()
+        if #available(iOS 16, *) {
+            activateNewDesignIfNeeded()
+        }
     }
-    
+
+    open override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if isUsingNewDesign {
+            applyNewDesignNavigationBarAppearance()
+        }
+    }
+
+    @available(iOS 16, *)
+    private func activateNewDesignIfNeeded() {
+        guard !isUsingNewDesign, MobileMessaging.inAppChat?.knownUseNewDesign == true else { return }
+        // The new design brings its own composer, so an integration that explicitly chose its input keeps the legacy design instead of silently losing it (or getting a second one)
+        guard !usesIntegratorSuppliedInput else {
+            logInfo("New design flag ignored: a custom composer or an external chat input is in use")
+            return
+        }
+
+        // The legacy web view never loads a widget under the new design (`didLoad` returns early), so it is
+        // taken out of the hierarchy rather than just hidden. It is deliberately NOT `reset()`: that clears
+        // the shared `WKWebsiteDataStore`, which the coordinator's web view relies on for the chat session.
+        webView.stopLoading()
+        webView.isHidden = true
+        webView.removeFromSuperview()
+        chatSetupErrorView.isHidden = true
+        chatSetupErrorView.removeFromSuperview()
+        composeBarView?.isHidden = true
+
+        let coordinator = ChatSwiftUICoordinator(initialSettings: newDesignSettings)
+        newDesignCoordinator = coordinator
+        coordinator.onThemeChanged = { [weak self] in self?.applyNewDesignNavigationBarAppearance() }
+        coordinator.onNavigationStateChanged = { [weak self] in self?.updateNewDesignMultithreadBackButton() }
+        let rootView = MMChatSwiftUIView(
+            settings: newDesignSettings,
+            embedsNavigationStack: false,
+            onLeaveScreen: { [weak self] in self?.onInterceptedBackTap() },
+            showsOwnBackButton: false,
+            makeCoordinator: { coordinator })
+        let hostingController = UIHostingController(rootView: rootView)
+        hostingController.view.backgroundColor = ChatSwiftUICoordinator.backingColor(for: ChatSwiftUICoordinator.resolvedUIMode())
+        addChild(hostingController)
+        hostingController.view.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(hostingController.view)
+        NSLayoutConstraint.activate([
+            hostingController.view.topAnchor.constraint(equalTo: view.topAnchor),
+            hostingController.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            hostingController.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            hostingController.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+        hostingController.didMove(toParent: self)
+        newDesignHostingController = hostingController
+        // Activation can happen after `viewWillAppear`, when the widget config arrives late
+        applyNewDesignNavigationBarAppearance()
+        updateNewDesignMultithreadBackButton()
+    }
+
+    private func applyNewDesignNavigationBarAppearance() {
+        guard isUsingNewDesign, let coordinator = newDesignCoordinator else { return }
+        let appearance = UINavigationBarAppearance()
+        if #available(iOS 26, *), newDesignSettings.theme.layout.prefersLiquidGlass {
+            extendedLayoutIncludesOpaqueBars = true
+            edgesForExtendedLayout = .all
+            view.backgroundColor = .clear
+            appearance.configureWithDefaultBackground()
+        } else {
+            guard MMChatSettings.sharedInstance.shouldSetNavBarAppearance else { return }
+            appearance.configureWithOpaqueBackground()
+            appearance.backgroundColor = coordinator.webView.backgroundColor
+        }
+        appearance.titleTextAttributes = [.foregroundColor: UIColor(coordinator.navigationTitleColor)]
+        appearance.largeTitleTextAttributes = appearance.titleTextAttributes
+        navigationItem.standardAppearance = appearance
+        navigationItem.compactAppearance = appearance
+        navigationItem.scrollEdgeAppearance = appearance
+    }
+
     deinit {
         MMPopOverBar.hide() // cleanup of the queued popups 
     }
@@ -122,25 +229,44 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     }
 
     open override func viewWillDisappear(_ animated: Bool) {
-        draftPostponer.postponeBlock(delay: 0) { [weak self] in
-            let text = (self?.composeBarView as? ComposeBar)?.text
-            self?.send((text ?? "").livechatDraftPayload, completion: { _ in })
+        if isUsingNewDesign {
+            newDesignCoordinator?.flushDraft()
+        } else {
+            draftPostponer.postponeBlock(delay: 0) { [weak self] in
+                let text = (self?.composeBarView as? ComposeBar)?.text
+                self?.send((text ?? "").livechatDraftPayload, completion: { _ in })
+            }
         }
         super.viewWillDisappear(animated)
     }
     
     open override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        hasAppeared = true
         MobileMessaging.inAppChat?.isChatScreenVisible = true
         MobileMessaging.inAppChat?.resetMessageCounter()
-        if chatWidget?.multiThread ?? false {
+        if isUsingNewDesign {
+            updateNewDesignMultithreadBackButton()
+        } else if chatWidget?.multiThread ?? false {
            handleMultithreadBackButton(appearing: true)
         }
     }
     
     open override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        hasAppeared = false
         MobileMessaging.inAppChat?.isChatScreenVisible = false
+    }
+
+    private func updateNewDesignMultithreadBackButton() {
+        guard isUsingNewDesign, hasAppeared, let coordinator = newDesignCoordinator else { return }
+        isChattingInMultithread = coordinator.isChattingInMultithread
+        guard coordinator.isMultithreadWidget else { return }
+        if !isMultithreadBackButtonInstalled {
+            handleMultithreadBackButton(appearing: true)
+        } else {
+            hideLeftButton(!isChattingInMultithread && (navigationItem.backBarButtonItem == nil || initialBackButtonIsHidden))
+        }
     }
     
     private lazy var chatAttachmentPicker: ChatAttachmentPicker = ChatAttachmentPicker(
@@ -148,6 +274,7 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
 
     private func handleMultithreadBackButton(appearing: Bool) {
         if appearing {
+            isMultithreadBackButtonInstalled = true
             if firstTimeHandlingMultithread {
                 initialLeftNavigationItem = self.navigationItem.leftBarButtonItem
                 initialBackButtonIsHidden = self.navigationItem.hidesBackButton
@@ -160,9 +287,11 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
                                              style: customButton?.style ?? UIBarButtonItem.Style.plain,
                                              target: customButton?.target ?? self,
                                              action: customButton?.action ?? #selector(onInterceptedBackTap))
+            backButton.accessibilityLabel = customButton?.accessibilityLabel ?? ChatLocalization.localizedString(forKey: "mm_button_back")
             self.navigationItem.leftBarButtonItem = backButton
             hideLeftButton(!isChattingInMultithread && (self.navigationItem.backBarButtonItem == nil || initialBackButtonIsHidden))
         } else {
+            isMultithreadBackButtonInstalled = false
             hideLeftButton(true) // this works as a reset for the custom left button we did create
             self.navigationItem.leftBarButtonItem = initialLeftNavigationItem
             self.navigationItem.hidesBackButton = initialBackButtonIsHidden
@@ -193,8 +322,13 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
             return
         }
 
-        setNavBarBranding(settings)
         title = settings.title
+
+        guard !isUsingNewDesign else {
+            return
+        }
+
+        setNavBarBranding(settings)
 
         if let composerBar = composeBarView as? ComposeBar {
             if let sendButtonTintColor = settings.sendButtonTintColor {
@@ -244,12 +378,19 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
         // When going from thread list to a thread, the navigation happens in the webView. In order to handle the expected
         // action of going "back", we interpret the chat webview state and decide if we actuall pop from navigation
         // or we invoke a method in the chat widget to go back to the thread list.
-        guard !isChattingInMultithread else {
-            showThreadsList()
-            return
+        let isMultiThreadWidget: Bool
+        if isUsingNewDesign {
+            guard newDesignCoordinator?.handleBackAction() ?? true else { return } // coordinator navigated internally to the threads list
+            isMultiThreadWidget = newDesignCoordinator?.isMultithreadWidget ?? false
+        } else {
+            guard !isChattingInMultithread else {
+                showThreadsList()
+                return
+            }
+            isMultiThreadWidget = chatWidget?.multiThread ?? false
         }
 
-        if chatWidget?.multiThread ?? false {
+        if isMultiThreadWidget {
            handleMultithreadBackButton(appearing: false) // actual back action. We do not trigger this in viewDidDisappear because we could recognise wrong a pushing of new VC instead of a popping of current (remember, we are intercepting the back action with a left button replacement)
         }
 
@@ -261,16 +402,20 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     }
     
     public func stopConnection() {
-        webViewHandler.stopConnection()
+        resolvedWebViewHandler.stopConnection()
     }
-    
+
     public func restartConnection() {
-        webViewHandler.restartConnection()
+        resolvedWebViewHandler.restartConnection()
     }
     
     // ChatWebViewDelegate
     func didLoad(_ widget: ChatWidget) {
         chatWidget = widget
+        if #available(iOS 16, *) {
+            activateNewDesignIfNeeded()
+        }
+        guard !isUsingNewDesign else { return }
         webViewHandler.ensureWidgetLoaded { [weak self] error in
             self?.isComposeBarVisible = self?.composeBarVisibility(for: self?.webViewHandler.currentViewState ?? .unknown) ?? false
             (self?.composeBarView as? ComposeBar)?.isAttachmentUploadEnabled = widget.attachments.isEnabled
@@ -288,11 +433,16 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     }
     
     public func setLanguage(_ language: MMLanguage, completion: @escaping (_ error: NSError?) -> Void) {
-        webViewHandler.setLanguage(language, completion: { error in completion(error as? NSError) })
+        resolvedWebViewHandler.setLanguage(language, completion: { [weak self] error in
+            if error == nil {
+                Task { @MainActor in self?.newDesignCoordinator?.refreshLocalizedTexts() } // the native composer and pickers are not part of the widget
+            }
+            completion(error as? NSError)
+        })
     }
 
     public func setWidgetTheme(_ themeName: String, completion: @escaping (_ error: NSError?) -> Void) {
-        webViewHandler.setWidgetTheme(themeName, completion: { error in completion(error as? NSError) })
+        resolvedWebViewHandler.setWidgetTheme(themeName, completion: { error in completion(error as? NSError) })
     }
 
     func didEnableControls(_ enabled: Bool) {
@@ -427,9 +577,7 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     func didDetectWrongSetup(_ error: MMChatLocalError) {
         let title = settings?.fullScreenErrorTitleText ?? MMLoc.somethingWentWrong
         let subtitle = settings?.fullScreenErrorSubtitleText ?? String(
-            format: ChatLocalization.localizedString(
-                forKey: "mm_error_try_again_or_contact_support",
-                defaultString: "Try again later or contact customer support. Error code: %1$@."), "\(error.exception.code)")
+            format: ChatLocalization.localizedString(forKey: "mm_error_try_again_or_contact_support"), "\(error.exception.code)")
         chatSetupErrorView.configure(title: title, subtitle: subtitle)
         chatSetupErrorView.setVisible(true, animated: true)
         webViewHandler.triggerPendingActions(with: error.foundationError)
@@ -437,8 +585,14 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     }
     
     func didOpenPreview(forAttachment attachment: ChatWebAttachment) {
-        let vc =  AttachmentPreviewController.makeRootInNavigationController(forAttachment: attachment)
-        self.present(vc, animated: true, completion: nil)
+        // UIKit would silently ignore the presentation in any of these cases, so it is skipped explicitly and logged instead
+        guard viewIfLoaded?.window != nil,
+              presentedViewController == nil,
+              !isBeingDismissed else {
+            logWarn("attachment preview skipped: the chat cannot present it right now")
+            return
+        }
+        present(AttachmentPreviewController.makeRootInNavigationController(forAttachment: attachment), animated: true)
     }
 
     // Private
@@ -505,7 +659,7 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     /// `ALL_PLUS_NEW` to all non-closed conversations, plus any conversation created afterwards.
     @objc public func sendContextualData(_ metadata: String, multiThreadStrategy: MMChatMultiThreadStrategy = .ACTIVE,
                                          completion: @escaping (_ error: NSError?) -> Void) {
-        webViewHandler.sendContextualData(metadata, multiThreadStrategy: multiThreadStrategy, completion: { error in completion(error as? NSError) })
+        resolvedWebViewHandler.sendContextualData(metadata, multiThreadStrategy: multiThreadStrategy, completion: { error in completion(error as? NSError) })
     }
     
     private func composeBarVisibility(for state: MMChatWebViewState) -> Bool {
@@ -553,7 +707,7 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     }
 
     public override func send(_ payload: MMLivechatPayload, completion: @escaping (_ error: NSError?) -> Void) {
-        webViewHandler.send(payload, completion: { error in completion(error as? NSError) })
+        resolvedWebViewHandler.send(payload, completion: { error in completion(error as? NSError) })
     }
 
     public override func textDidChange(_ text: String?, completion: @escaping (_ error: NSError?) -> Void) {
@@ -580,6 +734,9 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     ///If your chat widget allows a list of multiple threads, this method will return whether the back action must pop your view or be ignored (so only
     ///the internal chat navigation handles the "back" action)
     public func onCustomBackPressed() -> Bool {
+        if isUsingNewDesign {
+            return newDesignCoordinator?.handleBackAction() ?? true
+        }
         if isChattingInMultithread {
             showThreadsList()
             return false
@@ -612,14 +769,14 @@ extension MMChatViewController: ChatAttachmentPickerDelegate {
         }
         let alert = UIAlertController.mmInit(
             title: accessDescription ?? "Required permissions not granted",
-            message: ChatLocalization.localizedString(forKey: "mm_permissions_alert_message", defaultString: "To grant permissions, go to Settings."),
+            message: ChatLocalization.localizedString(forKey: "mm_permissions_alert_message"),
             preferredStyle: .alert,
             sourceView: self.view)
         alert.view.tintColor = MMChatSettings.getMainTextColor()
         alert.addAction(UIAlertAction(title: MMLocalization.localizedString(forKey: "mm_button_cancel", defaultString: "Cancel"), style: .cancel, handler: nil))
         if let settingsUrl = NSURL(string: UIApplication.openSettingsURLString, relativeTo: nil) as URL?,
            UIApplication.shared.canOpenURL(settingsUrl) {
-            alert.addAction(UIAlertAction(title: ChatLocalization.localizedString(forKey: "mm_button_settings", defaultString: "Settings"), style: .default, handler: { (action) in
+            alert.addAction(UIAlertAction(title: ChatLocalization.localizedString(forKey: "mm_button_settings"), style: .default, handler: { (action) in
                 UIApplication.shared.open(settingsUrl, options: [:], completionHandler: nil)
             }))
         }
@@ -638,8 +795,8 @@ extension MMChatViewController: ChatAttachmentPickerDelegate {
     @objc
     internal func attachmentSizeExceeded() {
         guard let externalSizeExceededHandling = MMInAppChatService.sharedInstance?.delegate?.attachmentSizeExceeded else {
-            let title = ChatLocalization.localizedString(forKey: "mm_attachment_upload_failed_alert_title", defaultString: "Attachment upload failed")
-            let message = ChatLocalization.localizedString(forKey: "mm_attachment_upload_failed_alert_message", defaultString: "Maximum allowed size exceeded")
+            let title = ChatLocalization.localizedString(forKey: "mm_attachment_upload_failed_alert_title")
+            let message = ChatLocalization.localizedString(forKey: "mm_attachment_upload_failed_alert_message")
             logError("\(title). \(message) (\(maxUploadAttachmentSize.mbSize))")
             showAlert(title, message: message)
             return
@@ -652,71 +809,55 @@ extension MMChatViewController: ChatAttachmentPickerDelegate {
     }
 }
 
-extension MMChatViewController: WKNavigationDelegate {
-    
-    private func openIfPossible(_ uri: URL) async {
-        if UIApplication.shared.canOpenURL(uri) {
-            await UIApplication.shared.open(uri)
-        }
-    }
-    
+extension MMChatViewController: ChatWebViewNavigationPolicy {
+
     public func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
-        guard navigationAction.navigationType == .linkActivated, let uri = navigationAction.request.url else {
-            return .allow // Other navigationType include reload, etc, which are allowed.
-        }
-        logDebug("Deciding policy for URL: \(uri)")
-        guard let proceed = MobileMessaging.inAppChat?.delegate?.onChatURIInteracted?(uri) else {
-            await openIfPossible(uri) // Undefined delegate method, we keep original logic: open URI if possible
-            return .cancel // We always skip loading an URI in the same webview the widget is loaded (browser must be opened instead)
-        }
-        if proceed {
-            await openIfPossible(uri)
-        }
-        return .cancel
+        await decideChatNavigationPolicy(for: navigationAction)
     }
 }
 
 extension MMChatViewController: MMLiveChatThreadsActions {
     public func showThreadsList(completion: @escaping ((any Error)?) -> Void) {
-        webViewHandler.showThreadsList(completion: completion)
+        resolvedWebViewHandler.showThreadsList(completion: completion)
     }
-    
+
     public func getThreads(completion: @escaping (Swift.Result<[MMLiveChatThread], any Error>) -> Void) {
-        webViewHandler.getThreads(completion: completion)
+        resolvedWebViewHandler.getThreads(completion: completion)
     }
-    
+
     public func openThread(with id: String, completion: @escaping (Swift.Result<MMLiveChatThread, any Error>) -> Void) {
-        webViewHandler.openThread(with: id, completion: completion)
+        resolvedWebViewHandler.openThread(with: id, completion: completion)
     }
-    
+
     public func getActiveThread(completion: @escaping (Swift.Result<MMLiveChatThread?, any Error>) -> Void) {
-        webViewHandler.getActiveThread(completion: completion)
+        resolvedWebViewHandler.getActiveThread(completion: completion)
     }
-    
+
     public func showThreadsList() {
-        webViewHandler.showThreadsList(completion: { [weak self] error in
+        let handleError: (Error?) -> Void = { [weak self] error in
             if let error = error {
                 self?.logError(error.localizedDescription)
             }
-        })
+        }
+        resolvedWebViewHandler.showThreadsList(completion: handleError)
     }
 }
 
 extension MMChatViewController: MMChatBasicWebViewActions, MMChatInternalWebViewActions {
     public func send(_ payload: any MMLivechatPayload, completion: @escaping ((any Error)?) -> Void) {
-        webViewHandler.send(payload, completion: completion)
+        resolvedWebViewHandler.send(payload, completion: completion)
     }
 
     public func createThread(_ payload: MMLivechatPayload, completion: @escaping (MMLiveChatThread?, (any Error)?) -> Void) {
-        webViewHandler.createThread(payload, completion: completion)
+        resolvedWebViewHandler.createThread(payload, completion: completion)
     }
 
     func openNewThread(completion: @escaping ((any Error)?) -> Void) {
-        webViewHandler.openNewThread(completion: completion)
+        resolvedWebViewHandler.openNewThread(completion: completion)
     }
 
     func reset() {
-        webViewHandler.reset()
+        resolvedWebViewHandler.reset()
     }
 }
 

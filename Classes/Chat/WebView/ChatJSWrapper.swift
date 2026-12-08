@@ -8,6 +8,7 @@
 
 import Foundation
 import WebKit
+import LiveChatUI
 
 protocol ChatJSWrapper {
     func send(_ payload: MMLivechatPayload, _ completion: @escaping (_ error: NSError?) -> Void)
@@ -19,6 +20,7 @@ protocol ChatJSWrapper {
     func addViewChangedListener(completion: @escaping (_ error: NSError?) -> Void)
     func showThreadsList(completion: @escaping (_ error: NSError?) -> Void)
     func setTheme(_ themeName: String, completion: @escaping (_ error: NSError?) -> Void)
+    func setUIMode(_ mode: LCUIChatTheme.ColorMode, completion: @escaping (_ error: NSError?) -> Void)
 }
 
 @objc public enum MMChatMultiThreadStrategy: Int
@@ -91,6 +93,14 @@ extension WKWebView: ChatJSWrapper {
     func send(
         _ payload: MMLivechatPayload,
         _ completion: @escaping (_ error: NSError?) -> Void) {
+        sendMessage(payload) { _, error in completion(error) }
+    }
+
+    /// Same as `send`, but also reports the thread the widget put the message in, when its response includes one.
+    /// A message sent without a thread ID from a new thread is what creates that thread, so this is how its ID is learned.
+    func sendMessage(
+        _ payload: MMLivechatPayload,
+        _ completion: @escaping (_ thread: MMLiveChatThread?, _ error: NSError?) -> Void) {
         let contentString = payload.interfaceValue
         let javascriptCode =  """
         const res = await getLivechatSdk().sendMessage(\(contentString));
@@ -105,12 +115,14 @@ extension WKWebView: ChatJSWrapper {
                       let response = try? JSONDecoder().decode(MMLivechatMessageResponse.self, from: data) else {
                     let reason = "unable to parse value: \(value)"
                     let error = MMChatLocalError.apiRequestFailure(.send, reason, payload.interfaceValue).foundationError
-                    self?.handleCompletion(payload: payload, error: error, completion: completion)
+                    self?.handleCompletion(payload: payload, error: error) { completion(nil, $0) }
                     return
                 }
-                self?.handleCompletion(payload: payload, response: response, completion: completion)
+                self?.handleCompletion(payload: payload, response: response) { error in
+                    completion(error == nil ? response.data?.thread : nil, error)
+                }
             case .failure(let error):
-                self?.handleCompletion(payload: payload, error: error, completion: completion)
+                self?.handleCompletion(payload: payload, error: error) { completion(nil, $0) }
             }
         })
     }
@@ -228,6 +240,16 @@ extension WKWebView: ChatJSWrapper {
         self.evaluateInMainThread("setTheme(\(themeJS))") {
             (response, error) in
             self.logDebug("setTheme call got a response:\(response.debugDescription), error: \(error?.localizedDescription ?? "")")
+            completion(error as? NSError)
+        }
+    }
+
+    func setUIMode(_ mode: LCUIChatTheme.ColorMode, completion: @escaping (_ error: NSError?) -> Void) {
+        guard let modeJS = mode.rawValue.javaScriptEscapedString() else {
+            completion(MMChatLocalError.apiRequestFailure(.setUIMode, "Invalid chat color mode", nil).foundationError)
+            return
+        }
+        evaluateInMainThread("setUIMode(\(modeJS))") { _, error in
             completion(error as? NSError)
         }
     }

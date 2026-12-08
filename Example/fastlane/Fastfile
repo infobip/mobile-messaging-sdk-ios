@@ -42,8 +42,7 @@ platform :ios do
 					xcpretty_args: "--test --no-color",
 					# Tests run in Release (assertions compiled out) and use @testable import.
 					# SwiftPM doesn't build package targets with testability in Release, so
-					# enable it for every target, the SDK package included. This replaces the
-					# Podfile post_install hook that set ENABLE_TESTABILITY on the MobileMessaging pod.
+					# enable it for every target, the SDK package included.
 					xcargs: "ENABLE_TESTABILITY=YES"
 				}
 				if simulator_udid.to_s.empty?

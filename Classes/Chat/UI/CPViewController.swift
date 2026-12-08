@@ -48,6 +48,7 @@ open class MMModalDismissableViewController: UIViewController {
 			self.navigationItem.rightBarButtonItem = dismissBarBtn;
         case .custom:
             let dismissBarBtn = UIBarButtonItem(image: image?.withRenderingMode(.alwaysTemplate), style: .plain, target: self, action: #selector(MMModalDismissableViewController.closeVC))
+            dismissBarBtn.accessibilityLabel = ChatLocalization.localizedString(forKey: "mm_button_back")
             self.navigationItem.leftBarButtonItem = dismissBarBtn;
 		}
 	}

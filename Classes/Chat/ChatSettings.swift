@@ -56,7 +56,9 @@ public class MMChatSettings: NSObject, MMPropertyLoopable {
     }
 
     func postAppearanceChangedNotification() {
-        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "com.mobile-messaging.chat.settings.updated"), object: self)
+        DispatchQueue.mmEnsureMain {
+            NotificationCenter.default.post(name: NSNotification.Name(rawValue: "com.mobile-messaging.chat.settings.updated"), object: self)
+        }
     }
     
     public var title: String? { didSet { postAppearanceChangedNotification() } }
@@ -93,7 +95,7 @@ public class MMChatSettings: NSObject, MMPropertyLoopable {
     public var multithreadBackButton: UIBarButtonItem?
     
     internal static var isDarkMode: Bool = false { didSet {
-        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "com.mobile-messaging.chat.settings.updated"), object: MMChatSettings.sharedInstance)
+        MMChatSettings.sharedInstance.postAppearanceChangedNotification()
     } }
         
     func update(withChatWidget widget: ChatWidget) {

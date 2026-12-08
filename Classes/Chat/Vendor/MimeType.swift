@@ -651,7 +651,21 @@ public struct MimeType {
       mime: "application/octet-stream",
       ext: "eot",
       type: .eot,
-      bytesCount: 11,
+      // 36 and not 11: the matcher below reads up to `bytes[35]`, and `matches(bytes:swime:)` uses this
+      // count as its only bounds check. Any payload of 11...35 bytes used to trap here.
+      /*
+       bytes.count equals the file size for anything under 262 bytes, so:
+         ┌─────────────────┬────────────────────────────────────────────────┐
+         │ Attachment size │                  What happens                  │
+         ├─────────────────┼────────────────────────────────────────────────┤
+         │ ≤ 10 bytes      │ gate rejects, closure never runs — safe        │
+         ├─────────────────┼────────────────────────────────────────────────┤
+         │ 11–35 bytes     │ gate passes, closure reads index 34/35 → trap  │
+         ├─────────────────┼────────────────────────────────────────────────┤
+         │ ≥ 36 bytes      │ indices valid, comparison returns false — safe │
+         └─────────────────┴────────────────────────────────────────────────┘
+       */
+      bytesCount: 36,
       matches: { bytes, _ in
         return (bytes[34...35] == [0x4C, 0x50]) &&
           ((bytes[8...10] == [0x00, 0x00, 0x01]) || (bytes[8...10] == [0x01, 0x00, 0x02]) || (bytes[8...10] == [0x02, 0x00, 0x02]))

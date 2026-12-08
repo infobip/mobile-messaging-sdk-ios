@@ -57,7 +57,7 @@ class ExternalChatInputViewController: UIViewController, UINavigationControllerD
             externalChatInput.topAnchor.constraint(equalTo: chatView.view.bottomAnchor),
             externalChatInput.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             externalChatInput.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            externalChatInput.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
+            externalChatInput.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor)
         ])
         
         externalChatInput.sendButton.addTarget(self, action: #selector(sendText), for: .touchDown)

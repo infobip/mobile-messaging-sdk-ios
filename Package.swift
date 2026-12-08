@@ -44,7 +44,8 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/infobip/infobip-rtc-ios.git", exact: "2.6.13"),
         .package(url: "https://github.com/infobip/infobip-mobile-ui-ios.git", exact: "1.0.16"),
-        .package(url: "https://github.com/CocoaLumberjack/CocoaLumberjack.git", from: "3.10.0")
+        .package(url: "https://github.com/CocoaLumberjack/CocoaLumberjack.git", from: "3.10.0"),
+        .package(url: "https://github.com/infobip/infobip-mobile-livechat-ui-ios.git", exact: "1.0.0")
     ],
     targets: [
         .target(
@@ -66,7 +67,10 @@ let package = Package(
         ),
         .target(
             name: "InAppChat",
-            dependencies: ["MobileMessaging"],
+            dependencies: [
+                "MobileMessaging",
+                .product(name: "LiveChatUI", package: "infobip-mobile-livechat-ui-ios")
+            ],
             path: "Classes/Chat",
             resources: [.copy("Resources/ChatConnector.html")]
         ),

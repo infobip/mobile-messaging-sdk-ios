@@ -10,6 +10,15 @@
       }
     },
     {
+      "identity" : "infobip-mobile-livechat-ui-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/infobip/infobip-mobile-livechat-ui-ios.git",
+      "state" : {
+        "revision" : "34cbb3dfa10d736f824312a831b585186592b1ee",
+        "version" : "1.0.0"
+      }
+    },
+    {
       "identity" : "infobip-mobile-ui-ios",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/infobip/infobip-mobile-ui-ios.git",

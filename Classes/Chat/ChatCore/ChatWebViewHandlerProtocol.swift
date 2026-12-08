@@ -12,6 +12,8 @@ protocol MMChatInternalWebViewActions {
     func openNewThread(completion: @escaping ((Error)?) -> Void)
 }
 
+typealias LiveChatActions = MMChatBasicWebViewActions & MMChatInternalWebViewActions
+
 public protocol MMChatBasicWebViewActions {
     /// Sends message payload to the chat.
     ///

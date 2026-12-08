@@ -14,6 +14,7 @@ struct ChatAPIKeys {
 		static let widgetId = "widgetId"
         static let jwt = "jwt"
         static let theme = "theme"
+        static let uiMode = "uiMode"
 		static let io = "io"
         static let domain = "domain"
         static let language = "language"

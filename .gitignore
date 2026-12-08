@@ -19,10 +19,12 @@ DerivedData
 *.xccheckout
 Claude.md
 .claude/*
+ChatExampleLegacy/.claude/*
 ChatExample/.claude/*
 AGENTS.md
 
 Carthage
+Pods/
 
 *.xcworkspace
 */Gemfile.lock

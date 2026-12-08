@@ -62,10 +62,9 @@ Tests run in the Release configuration, where `assert()` is compiled out. SwiftP
 **Working with Examples:**
 - `Example/` - Main example project
 - `Example_SPM/` - Swift Package Manager example
-- `ChatExample/` - In-app chat demo
+- `ChatExample/` - SwiftUI in-app chat demo (Swift Package Manager)
+- `ChatExampleLegacy/` - UIKit in-app chat demo (Swift Package Manager)
 - `InboxExample/` - Inbox functionality demo
-- `SPMChatExample/` - SPM-based chat demo
-- `ChatSwiftUIDemo/` - SwiftUI chat implementation
 
 ### Development Utilities
 

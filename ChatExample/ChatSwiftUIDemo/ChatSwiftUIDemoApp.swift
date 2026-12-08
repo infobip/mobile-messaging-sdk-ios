@@ -15,6 +15,7 @@ import InfobipRTC
 let mmApplicationCode = "<# your mobile application code #>"
 let webrtcConfigurationId = "<# your webrtc config id #>"
 
+@MainActor
 class AppDelegate: NSObject, UIApplicationDelegate, ObservableObject {
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
@@ -24,8 +25,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, ObservableObject {
         MobileMessaging.withApplicationCode(
             mmApplicationCode, notificationType: [.alert, .sound]
         )?
-            .withInAppChat()
-            .withInAppChatCalls(configurationId: webrtcConfigurationId).start()
+            .withInAppChat(pushPresentationMode: .swiftUI)
+            .withInAppChatCalls(configurationId: webrtcConfigurationId)
+            .start()
         return true
     }
     

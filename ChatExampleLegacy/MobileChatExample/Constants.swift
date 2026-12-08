@@ -108,16 +108,20 @@ enum WebRTCUIOptions: Int, CaseIterable {
     }
 }
 
+// TODO: SwiftUI new design should be the default, presented in different modes.
+// Old swiftui to be removed, old design to be in its own column to be called "legacy UI"
 enum SwiftUIChatOptions: Int, CaseIterable {
-    case defaultSwiftUIChat = 0, swiftUIChatWithExternalInput, swiftUIChatWithCustomNavigation
+    case nativeSwiftUIChat = 0, uikitOnSwiftUIChat, uikitOnSwiftUIChatWithExternalInput, uikitOnSwiftUIChatWithCustomNavigation
     var title: String {
         switch self {
-        case .defaultSwiftUIChat:
-            return "defaultSwiftUIChat"
-        case .swiftUIChatWithExternalInput:
-            return "swiftUIChatWithExternalInput"
-        case .swiftUIChatWithCustomNavigation:
-            return "swiftUIChatWithCustomNavigation"
+        case .uikitOnSwiftUIChat:
+            return "UIKit in SwiftUI"
+        case .uikitOnSwiftUIChatWithExternalInput:
+            return "UIKit in SwiftU + ExternalInput"
+        case .uikitOnSwiftUIChatWithCustomNavigation:
+            return "UIKit in SwiftU + CustomNavigation"
+        case .nativeSwiftUIChat:
+            return "Native SwiftUI (New design)"
         }
     }
 }

@@ -35,6 +35,7 @@ import SwiftUI
 ///     }
 ///     .onAppear { config.onMakeCoordinator = { chatCoordinator = $0 } }
 /// ```
+@available(*, deprecated, message: "Use MMChatSwiftUIView instead, as pure SwiftUI solution. This struct will be removed in a future release")
 public struct MMChatView: UIViewControllerRepresentable {
     public typealias UIViewControllerType = MMChatViewController
 

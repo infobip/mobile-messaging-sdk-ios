@@ -110,7 +110,8 @@ class LocalMessageFetchingTests : MMTestCase {
 		}
 		mobileMessaging.remoteApiProvider = remoteApiProvider
 
-		// Install the local sources and server stub before starting the message handler's sync.
+		// Start the message handler once, after installing the local sources and server stub.
+		// Starting the full SDK first would launch a competing startup sync before this setup is complete.
 		mobileMessaging.messageHandler.start { _ in
 			expectation?.fulfill()
 		}
