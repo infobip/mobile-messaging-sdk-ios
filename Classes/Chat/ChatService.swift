@@ -68,6 +68,8 @@ public class MMInAppChatService: MobileMessagingService {
     private let chatMessageCounterService: ChatMessageCounterService
     private let getWidgetQueue, getChatRegistrationQueue: MMOperationQueue
     private let widgetLock = NSLock()
+    private let legacyWidgetRefreshLock = NSLock()
+    private var isLegacyWidgetRefreshInFlight = false
     private var _chatWidget: ChatWidget?
     private var lastKnownUseNewDesign: Bool?
     var chatWidget: ChatWidget? {
@@ -86,7 +88,7 @@ public class MMInAppChatService: MobileMessagingService {
         // This variable avoids flickering in future openings on dark mode: we know new design exists, and prepare for it
         widgetLock.withLock { lastKnownUseNewDesign }
     }
-    private var isConfigurationSynced: Bool = false
+    private(set) var isConfigurationSynced: Bool = false
     private var callsEnabled: Bool?
     var isUsingJWT = false
     var isUsingAPI = false
@@ -110,6 +112,10 @@ public class MMInAppChatService: MobileMessagingService {
 
     // MARK: - SwiftUI presentation
     @MainActor static weak var notificationPresentationHost: MMChatNotificationPresentationHost?
+
+    // The following refresh is a temporal measure while clients transition to new design: a max of once per day, an extra backend sync will check for the widget configuration if old design is still used (in case new design has been enabled)
+    private static let legacyWidgetRefreshInterval: TimeInterval = 24 * 60 * 60 // once per day
+    static let lastLegacyWidgetRefreshDateKey = "com.mobile-messaging.chat.last-legacy-widget-refresh-date"
     
     /// Updates the loaded widget and the native chat colors. A widget loaded later uses the stored mode.
     @MainActor
@@ -295,29 +301,72 @@ public class MMInAppChatService: MobileMessagingService {
         chatErrors = MMChatRemoteError.none
     }
     
-    private func syncWithServerIfNeeded(_ completion: @escaping (NSError?) -> Void) {
-        if !isConfigurationSynced, !chatErrors.contains(.noInternetConnectionError) {
+    func syncWithServerIfNeeded(_ completion: @escaping (NSError?) -> Void) {
+        guard !chatErrors.contains(.noInternetConnectionError) else {
+            completion(nil)
+            return
+        }
+
+        if isConfigurationSynced {
+            refreshLegacyWidgetIfNeeded(completion)
+        } else {
             resetErrors()
             getChatWidget(completion)
             obtainChatRegistrations()
-        } else {
-            completion(nil)
         }
     }
+
+    private func refreshLegacyWidgetIfNeeded(_ completion: @escaping (NSError?) -> Void) {
+        guard isRunning else {
+            completion(nil)
+            return
+        }
+
+        // Temporary behavior during the transition to the new redesign; to be removed in the upcoming months.
+        let refreshWidgetWhenNoRedesign = legacyWidgetRefreshLock.withLock {
+            let cachedWidget = chatWidget
+            let lastRefreshDate = UserDefaults.standard.object(forKey: Self.lastLegacyWidgetRefreshDateKey) as? Date
+            guard !isLegacyWidgetRefreshInFlight,
+                  cachedWidget?.useNewDesign == false,
+                  (lastRefreshDate?.addingTimeInterval(Self.legacyWidgetRefreshInterval) ?? .distantPast) <= MobileMessaging.date.now else {
+                return false
+            }
+            isLegacyWidgetRefreshInFlight = true
+            return true
+        }
+
+        guard refreshWidgetWhenNoRedesign else {
+            completion(nil)
+            return
+        }
+
+        getWidgetQueue.addOperation(GetChatWidgetOperation(mmContext: mmContext) { [weak self] error, widget in
+            guard let _self = self else { return }
+            if error == nil, let widget {
+                _self.chatWidget = widget
+                _self.updateChatWidgetSettings(with: widget)
+                _self.recordLegacyWidgetRefreshDateIfNeeded(for: widget)
+            }
+            _self.legacyWidgetRefreshLock.withLock {
+                _self.isLegacyWidgetRefreshInFlight = false
+            }
+            completion(error)
+        })
+    }
 	
-    private func getChatWidget(_ completion: ((NSError?) -> Void)? = nil) {
+	private func getChatWidget(_ completion: ((NSError?) -> Void)? = nil) {
         guard isRunning else {
             completion?(nil)
             return
         }
-        
-		getWidgetQueue.addOperation(GetChatWidgetOperation(mmContext: mmContext) { [weak self]  (error, widget)  in
-            
+
+        getWidgetQueue.addOperation(GetChatWidgetOperation(mmContext: mmContext) { [weak self] error, widget in
             guard let _self = self else {
                 return
             }
             _self.chatWidget = widget
             _self.isConfigurationSynced = (error == nil)
+            if error == nil { _self.recordLegacyWidgetRefreshDateIfNeeded(for: widget) }
             _self.notifyForChatAvailabilityChange()
             if !_self.isConfigurationSynced {
                 var errors = _self.chatErrors // We first use a copy to overwrite the original (and call didSet) just once
@@ -329,6 +378,13 @@ public class MMInAppChatService: MobileMessagingService {
             completion?(error)
 		})
 	}
+
+    private func recordLegacyWidgetRefreshDateIfNeeded(for widget: ChatWidget?) {
+        guard widget?.useNewDesign == false else { return }
+        legacyWidgetRefreshLock.withLock {
+            UserDefaults.standard.set(MobileMessaging.date.now, forKey: Self.lastLegacyWidgetRefreshDateKey)
+        }
+    }
 	
     @MainActor private(set) var installationReceivers: [WidgetSubscriberWeak] = []
     
@@ -350,7 +406,7 @@ public class MMInAppChatService: MobileMessagingService {
         }
         subscriber?.didLoad(chatWidget)
         obtainChatRegistrations()
-        MMChatSettings.sharedInstance.update(withChatWidget: chatWidget)
+        updateChatWidgetSettings(with: chatWidget)
         if let defaultUIMode = chatWidget.defaultUiMode.flatMap(LCUIChatTheme.ColorMode.init(rawValue:)) {
             Task { @MainActor [weak self] in
                 guard let self, self.uiMode == .auto else { return }
@@ -359,6 +415,10 @@ public class MMInAppChatService: MobileMessagingService {
         }
 	}
 
+    private func updateChatWidgetSettings(with widget: ChatWidget) {
+        MMChatSettings.sharedInstance.update(withChatWidget: widget)
+    }
+    
     @objc
     private func chatRegistrationRequested() {
         guard let chatRegistrationId else { return }

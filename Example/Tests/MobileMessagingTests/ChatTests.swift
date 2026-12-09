@@ -1252,6 +1252,168 @@ class ChatWidgetTests: MMTestCase {
 	}
 }
 
+// MARK: - Legacy chat widget refresh tests
+
+final class ChatLegacyWidgetRefreshTests: MMTestCase {
+    private let lastRefreshDateKey = MMInAppChatService.lastLegacyWidgetRefreshDateKey
+
+    override func setUp() {
+        super.setUp()
+        UserDefaults.standard.removeObject(forKey: lastRefreshDateKey)
+    }
+
+    override func tearDown() {
+        UserDefaults.standard.removeObject(forKey: lastRefreshDateKey)
+        super.tearDown()
+    }
+
+    func testRefreshIsSkippedWithin24Hours() {
+        let now = MobileMessaging.date.now
+        let (service, requestCount, _) = makeService()
+        fetchInitialWidget(for: service)
+        let lastRefreshDate = now.addingTimeInterval(-23 * 60 * 60)
+        UserDefaults.standard.set(lastRefreshDate, forKey: lastRefreshDateKey)
+
+        let completion = expectation(description: "sync completes without refreshing")
+        service.syncWithServerIfNeeded { error in
+            XCTAssertNil(error)
+            completion.fulfill()
+        }
+        wait(for: [completion], timeout: 1)
+
+        XCTAssertEqual(requestCount(), 1)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: lastRefreshDateKey) as? Date, lastRefreshDate)
+    }
+
+    func testRefreshStartsAfter24HoursAndKeepsSyncedStateOnSuccess() {
+        let now = MobileMessaging.date.now
+        let (service, requestCount, _) = makeService()
+        fetchInitialWidget(for: service)
+        UserDefaults.standard.set(now.addingTimeInterval(-24 * 60 * 60), forKey: lastRefreshDateKey)
+
+        let completion = expectation(description: "widget refresh completes")
+        service.syncWithServerIfNeeded { error in
+            XCTAssertNil(error)
+            completion.fulfill()
+        }
+        wait(for: [completion], timeout: 2)
+
+        XCTAssertEqual(requestCount(), 2)
+        XCTAssertEqual(service.chatWidget?.id, "widget-2")
+        XCTAssertTrue(service.isConfigurationSynced)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: lastRefreshDateKey) as? Date, now)
+    }
+
+    func testNewDesignWidgetDoesNotRefreshDaily() {
+        let now = MobileMessaging.date.now
+        let (service, requestCount, _) = makeService(useNewDesign: true)
+        fetchInitialWidget(for: service)
+        UserDefaults.standard.set(now.addingTimeInterval(-24 * 60 * 60), forKey: lastRefreshDateKey)
+
+        let completion = expectation(description: "sync completes without refreshing new-design widget")
+        service.syncWithServerIfNeeded { error in
+            XCTAssertNil(error)
+            completion.fulfill()
+        }
+        wait(for: [completion], timeout: 1)
+
+        XCTAssertEqual(requestCount(), 1)
+        XCTAssertEqual(service.chatWidget?.id, "widget-1")
+        XCTAssertEqual(service.chatWidget?.useNewDesign, true)
+    }
+
+    func testSuccessfulInitialLegacyWidgetFetchRecordsRefreshDate() {
+        let now = MobileMessaging.date.now
+        let (service, requestCount, _) = makeService()
+        fetchInitialWidget(for: service)
+
+        XCTAssertEqual(UserDefaults.standard.object(forKey: lastRefreshDateKey) as? Date, now)
+        XCTAssertEqual(service.chatWidget?.id, "widget-1")
+
+        let foregroundSync = expectation(description: "foreground sync completes without a duplicate fetch")
+        service.syncWithServerIfNeeded { error in
+            XCTAssertNil(error)
+            foregroundSync.fulfill()
+        }
+        wait(for: [foregroundSync], timeout: 1)
+        XCTAssertEqual(requestCount(), 1)
+    }
+
+    func testFailedRefreshPreservesCachedWidgetAndAllowsRetry() {
+        let now = MobileMessaging.date.now
+        let (service, requestCount, setResponseError) = makeService()
+        fetchInitialWidget(for: service)
+        let cachedWidgetId = service.chatWidget?.id
+        setResponseError(MMInternalErrorType.UnknownError.foundationError)
+        let lastRefreshDate = now.addingTimeInterval(-24 * 60 * 60)
+        UserDefaults.standard.set(lastRefreshDate, forKey: lastRefreshDateKey)
+
+        let completion = expectation(description: "failed widget refresh completes")
+        service.syncWithServerIfNeeded { error in
+            XCTAssertNotNil(error)
+            completion.fulfill()
+        }
+        wait(for: [completion], timeout: 2)
+
+        XCTAssertEqual(requestCount(), 2)
+        XCTAssertEqual(service.chatWidget?.id, cachedWidgetId)
+        XCTAssertTrue(service.isConfigurationSynced)
+        XCTAssertFalse(service.chatErrors.contains(.configurationSyncError))
+        XCTAssertEqual(UserDefaults.standard.object(forKey: lastRefreshDateKey) as? Date, lastRefreshDate)
+
+        setResponseError(nil)
+        let retry = expectation(description: "widget refresh retry succeeds")
+        service.syncWithServerIfNeeded { error in
+            XCTAssertNil(error)
+            retry.fulfill()
+        }
+        wait(for: [retry], timeout: 2)
+
+        XCTAssertEqual(requestCount(), 3)
+        XCTAssertEqual(service.chatWidget?.id, "widget-3")
+        XCTAssertEqual(UserDefaults.standard.object(forKey: lastRefreshDateKey) as? Date, now)
+    }
+
+    private func fetchInitialWidget(for service: MMInAppChatService) {
+        let completion = expectation(description: "initial widget fetch completes")
+        service.syncWithServerIfNeeded { error in
+            XCTAssertNil(error)
+            completion.fulfill()
+        }
+        wait(for: [completion], timeout: 2)
+    }
+
+    private func makeService(useNewDesign: Bool = false) -> (MMInAppChatService, () -> Int, (NSError?) -> Void) {
+        var widgetRequestCount = 0
+        var responseError: NSError?
+        let sessionManager = SessionManagerStubBase { request, completion in
+            guard request.path == .ChatWidget else { return false }
+            widgetRequestCount += 1
+            if let responseError {
+                completion(nil, responseError)
+            } else {
+                completion(JSON([
+                    "id": "widget-\(widgetRequestCount)",
+                    "useNewDesign": useNewDesign,
+                    "callsEnabled": false,
+                    "attachments": [
+                        "maxSize": 0,
+                        "isEnabled": false,
+                        "allowedExtensions": [String]()
+                    ]
+                ]), nil)
+            }
+            return true
+        }
+        let mmContext = MMTestCase.stubbedMMInstanceWithApplicationCode(MMTestConstants.kTestCorrectApplicationCode)!
+        mmContext.remoteApiProvider = RemoteAPIProvider(sessionManager: sessionManager)
+        let service = MMInAppChatService(mmContext: mmContext)
+        service.isRunning = true
+        return (service, { widgetRequestCount }, { responseError = $0 })
+    }
+
+}
+
 // MARK: - Chat notification routing tests
 
 final class ChatNotificationRoutingTests: MMTestCase {
