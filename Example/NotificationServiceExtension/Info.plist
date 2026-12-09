@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
-	<string>16.0.0</string>
+	<string>16.1.0</string>
 	<key>CFBundleVersion</key>
-	<string>1460136654135</string>
+	<string>1460136654136</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
