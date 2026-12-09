@@ -9,5 +9,5 @@
 import Foundation
 
 enum MMNSEVersion {
-    static let mobileMessagingVersion = "16.0.0"
+    static let mobileMessagingVersion = "16.1.0"
 }
