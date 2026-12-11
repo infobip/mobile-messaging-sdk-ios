@@ -259,11 +259,23 @@ extension CallKitManager: CXProviderDelegate {
     
     func provider(_ provider: CXProvider, perform action: CXAnswerCallAction) {
         let callId = action.callUUID.uuidString.lowercased()
-        if let incoming = calls[callId]?.call as? IncomingCall {
-            incoming.accept()
+        if let incoming = calls[callId]?.call as? IncomingWebrtcCall {
+            let options = incoming.options
+            options.autoReconnect = true
+            incoming.accept(options)
             action.fulfill()
         } else if let incoming = applicationCalls[callId]?.call as? IncomingApplicationCall {
-            incoming.accept()
+            let options = incoming.options
+            incoming.accept(ApplicationCallOptions(
+                audio: options.audio,
+                audioOptions: options.audioOptions,
+                video: options.video,
+                videoOptions: options.videoOptions,
+                customData: options.customData,
+                dataChannel: options.dataChannel,
+                platformOptions: options.platformOptions,
+                autoReconnect: true
+            ))
             action.fulfill()
         } else {
             action.fail()

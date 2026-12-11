@@ -129,7 +129,7 @@ MobileMessaging.withApplicationCode("your-app-code", notificationType: userNotif
 - Application code obfuscation recommended for production
 
 ### Vendor Dependencies
-- InfobipRTC (exact version 2.6.13) for WebRTC functionality
+- InfobipRTC for WebRTC functionality
 - CocoaLumberjack (3.10.0+) for logging
 - Minimal external dependencies in core module
 

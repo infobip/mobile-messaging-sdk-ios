@@ -32,8 +32,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/infobip/infobip-rtc-ios.git",
       "state" : {
-        "revision" : "ffa61e6faab2b0a0af8cf0acc7b134a0eab0a6bb",
-        "version" : "2.6.13"
+        "revision" : "a1c2b48fb2a8d7e5d54b7cb10f0082c8433e0297",
+        "version" : "2.6.19"
       }
     },
     {
