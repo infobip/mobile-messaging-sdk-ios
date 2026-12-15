@@ -16,12 +16,14 @@ import LiveChatUI
 public struct MMChatSwiftUIView<Composer: LCUIChatComposing>: View {
     @StateObject private var coordinator: ChatSwiftUICoordinator
     @SwiftUI.State private var presentedSheet: MMChatSheet? // A single sheet slot: SwiftUI silently drops a second concurrent presentation, and an attachment preview can arrive from the widget while the picker is still up.
+    @SwiftUI.State private var isVisible = false
     @Environment(\.dismiss) private var dismiss
     private let composerType: Composer.Type
     private let settings: LCUIChatSettings
     private let embedsNavigationStack: Bool // `true` when this view has no navigation (e.g. presented via `.sheet`/`.fullScreenCover`).
     private let onLeaveScreen: (() -> Void)? // invoked when the user asks to leave the chat entirely, as opposed to returning to threads list. Defaults to `nil` which falls back to default `dismiss`
     private let showsOwnBackButton: Bool // `false` when a host (e.g. `MMChatViewController`) already draws its own back button and must be the single source of navigation chrome.
+    private var isBackSwipeEnabled = true
     private let callbacks: MMChatSwiftUIViewCallbacks
     private let actions = MMChatSwiftUIViewActions()
 
@@ -61,7 +63,22 @@ public struct MMChatSwiftUIView<Composer: LCUIChatComposing>: View {
         self._coordinator = StateObject(wrappedValue: makeCoordinator()) // The coordinator is taken as a factory, never as an instance: SwiftUI re-constructs this on every parent body evaluation, which is very inefficient.
     }
 
+    /// Controls the chat's leading-edge Back gesture. The gesture is enabled by default.
+    public func backSwipeEnabled(_ isEnabled: Bool) -> Self {
+        var view = self
+        view.isBackSwipeEnabled = isEnabled
+        return view
+    }
+
     public var body: some View {
+        if showsOwnBackButton {
+            chatScreen.accessibilityAction(.escape, handleBackButtonTapped)
+        } else {
+            chatScreen
+        }
+    }
+
+    private var chatScreen: some View {
         LCUIChatScreenView(
             composer: composerType,
             isComposerEnabled: coordinator.isComposerReady,
@@ -83,6 +100,18 @@ public struct MMChatSwiftUIView<Composer: LCUIChatComposing>: View {
         ) {
             LCUIChatWebContentHost(webView: coordinator.webView)
                 .overlay(alignment: .bottom) { composerTopSeparator }
+        }
+        .background {
+            if showsOwnBackButton && isBackSwipeEnabled {
+                MMChatBackSwipeHost(
+                    isEnabled: { isVisible && presentedSheet == nil && coordinator.previewState == nil },
+                    takesPrecedenceOverNativePop: {
+                        coordinator.isChattingInMultithread || callbacks.onBackAction != nil || onLeaveScreen != nil
+                    },
+                    onBack: handleBackButtonTapped
+                )
+                .accessibilityHidden(true)
+            }
         }
         .lcuiChatSettings(effectiveSettings)
         .environment(\.layoutDirection, coordinator.layoutDirection)
@@ -108,12 +137,14 @@ public struct MMChatSwiftUIView<Composer: LCUIChatComposing>: View {
             }
         }
         .onAppear {
+            isVisible = true
             actions.coordinator = coordinator // Wired here rather than in `init`: only the instance SwiftUI actually kept as `@StateObject` drives the web view on screen, and `init` cannot tell whether its own coordinator was the one kept.
             coordinator.apply(settings)
             coordinator.onAppear()
             callbacks.onMakeActions?(actions)
         }
         .onDisappear {
+            isVisible = false
             coordinator.flushDraft()
             coordinator.onDisappear()
         }

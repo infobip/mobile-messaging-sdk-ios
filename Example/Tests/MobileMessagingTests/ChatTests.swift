@@ -221,6 +221,116 @@ class ChatSettingsTests: MMTestCase {
 	}
 }
 
+// MARK: - Chat back swipe tests
+
+@MainActor
+final class ChatBackSwipeTests: MMTestCase {
+    func testAttachesOneRecognizerAndDetachesIt() throws {
+        let swipe = MMChatBackSwipe()
+        let view = UIView()
+        swipe.attach(to: view)
+        swipe.attach(to: view)
+
+        let recognizers = view.gestureRecognizers ?? []
+        XCTAssertEqual(recognizers.count, 1)
+        let edgeSwipe = try XCTUnwrap(recognizers.first as? UIScreenEdgePanGestureRecognizer)
+        XCTAssertEqual(edgeSwipe.edges, .left)
+
+        swipe.attach(to: nil)
+        XCTAssertNil(edgeSwipe.view)
+    }
+
+    func testBackRequiresCompletedInwardDragOrFlickInBothLayoutDirections() {
+        for layoutDirection: LayoutDirection in [.leftToRight, .rightToLeft] {
+            let swipe = MMChatBackSwipe()
+            swipe.setLayoutDirection(layoutDirection)
+            let inward: CGFloat = layoutDirection == .rightToLeft ? -1 : 1
+            var backCount = 0
+            swipe.onBack = { backCount += 1 }
+
+            func swipeBy(_ distance: CGFloat, velocity: CGFloat = 0, state: UIGestureRecognizer.State = .ended) {
+                swipe.handleSwipe(state: state, translationX: distance * inward, velocityX: velocity * inward, width: 300)
+            }
+
+            for state: UIGestureRecognizer.State in [.began, .changed, .cancelled, .failed] {
+                swipeBy(110, state: state)
+            }
+            swipeBy(10, velocity: 600) // Too little travel even at high speed.
+            swipeBy(99) // A slow drag under one-third of the width.
+            swipeBy(110, velocity: -150) // A long drag released toward the edge.
+            swipeBy(-110, velocity: -600) // Movement in the wrong direction.
+            XCTAssertEqual(backCount, 0, "\(layoutDirection)")
+
+            swipeBy(100)
+            swipeBy(30, velocity: 600)
+            XCTAssertEqual(backCount, 2, "\(layoutDirection)")
+        }
+    }
+
+    func testNativePopHasPriorityUnlessTheChatHandlesBack() throws {
+        let chat = UIViewController()
+        let navigation = UINavigationController()
+        navigation.viewControllers = [UIViewController(), chat]
+        navigation.loadViewIfNeeded()
+        let nativePop = try XCTUnwrap(navigation.interactivePopGestureRecognizer)
+        let delegate = nativePop.delegate
+        let swipe = MMChatBackSwipe()
+        swipe.attach(to: chat.view)
+        let edgeSwipe = try XCTUnwrap(chat.view.gestureRecognizers?.first)
+
+        XCTAssertTrue(swipe.gestureRecognizer(edgeSwipe, shouldRequireFailureOf: nativePop))
+        XCTAssertFalse(swipe.gestureRecognizer(edgeSwipe, shouldBeRequiredToFailBy: nativePop))
+        swipe.takesPrecedenceOverNativePop = { true }
+        XCTAssertFalse(swipe.gestureRecognizer(edgeSwipe, shouldRequireFailureOf: nativePop))
+        XCTAssertTrue(swipe.gestureRecognizer(edgeSwipe, shouldBeRequiredToFailBy: nativePop))
+        XCTAssertTrue(nativePop.delegate === delegate)
+    }
+
+    func testSwipeDoesNotCommitIfBackBecomesUnavailable() {
+        let swipe = MMChatBackSwipe()
+        var isEnabled = true
+        var didGoBack = false
+        swipe.canBegin = { isEnabled }
+        swipe.onBack = { didGoBack = true }
+
+        XCTAssertTrue(swipe.gestureRecognizerShouldBegin(UIScreenEdgePanGestureRecognizer()))
+        isEnabled = false
+        swipe.handleSwipe(state: .ended, translationX: 100, velocityX: 0, width: 300)
+
+        XCTAssertFalse(didGoBack)
+    }
+
+    @available(iOS 16, *)
+    func testSwiftUIHostUsesLeadingEdgeFromEnvironment() {
+        for layoutDirection: LayoutDirection in [.leftToRight, .rightToLeft] {
+            let view = Color.clear.background {
+                MMChatBackSwipeHost(isEnabled: { true }, takesPrecedenceOverNativePop: { false }, onBack: {})
+            }
+            .environment(\.layoutDirection, layoutDirection)
+            let expectedEdge: UIRectEdge = layoutDirection == .rightToLeft ? .right : .left
+            XCTAssertEqual(hostedSwipeEdges(for: view), [expectedEdge])
+        }
+    }
+
+    @available(iOS 16, *)
+    func testSwiftUIChatCanOptOutOfBackSwipe() {
+        XCTAssertEqual(hostedSwipeEdges(for: MMChatSwiftUIView()).count, 1)
+        XCTAssertTrue(hostedSwipeEdges(for: MMChatSwiftUIView().backSwipeEnabled(false)).isEmpty)
+    }
+
+    private func hostedSwipeEdges<Content: View>(for content: Content) -> [UIRectEdge] {
+        let host = UIHostingController(rootView: content)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 640))
+        window.rootViewController = host
+        window.isHidden = false
+        defer { window.isHidden = true }
+        host.view.setNeedsLayout()
+        host.view.layoutIfNeeded()
+
+        return (host.view.gestureRecognizers ?? []).compactMap { ($0 as? UIScreenEdgePanGestureRecognizer)?.edges }
+    }
+}
+
 // MARK: - New design navigation bar tests
 
 @MainActor

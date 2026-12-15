@@ -418,7 +418,7 @@ public class MMInAppChatService: MobileMessagingService {
     private func updateChatWidgetSettings(with widget: ChatWidget) {
         MMChatSettings.sharedInstance.update(withChatWidget: widget)
     }
-    
+
     @objc
     private func chatRegistrationRequested() {
         guard let chatRegistrationId else { return }
