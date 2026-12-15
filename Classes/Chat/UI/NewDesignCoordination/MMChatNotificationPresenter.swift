@@ -172,6 +172,9 @@ public extension View {
     /// The SDK tracks one presentation host per app. If multiple windows install this modifier,
     /// the most recently appeared one receives notification taps; other windows are not selected automatically.
     /// Configure `.withInAppChat(pushPresentationMode: .swiftUI)` during app launch.
+    /// A chat created by this modifier uses its own callbacks. For a widget that requires JWT authentication,
+    /// assign an app-retained `MMInAppChatDelegate` to `MobileMessaging.inAppChat?.delegate` during app launch.
+    /// Implement `getJWT()` to supply a fresh token for the signed-in user when the chat opens.
     /// - Parameter settings: Appearance and text settings for a chat opened by this modifier.
     /// - Parameter shouldPresent: An optional asynchronous app rule. Return `false` to suppress
     ///   presentation and chat actions for the tapped notification. An already open chat stays open.

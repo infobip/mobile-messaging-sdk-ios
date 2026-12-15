@@ -122,6 +122,7 @@ struct AdvancedListView: SwiftUI.View {
     }
 
     private func depersonalize() {
+        DemoChatJWTIdentity.beginIdentityChange()
         Task {
             do {
                 let result = try await MobileMessaging.depersonalize()

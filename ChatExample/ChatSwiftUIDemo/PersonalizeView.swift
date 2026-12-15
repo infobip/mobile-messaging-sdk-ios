@@ -45,6 +45,7 @@ struct PersonalizeView: SwiftUI.View {
         let identity = MMUserIdentity(phones: [phone], emails: [email], externalUserId: nil)
         let attributes = MMUserAttributes(firstName: firstName, middleName: nil, lastName: lastName, tags: nil, gender: .Male, birthday: nil, customAttributes: nil)
         guard let identity else { return }
+        DemoChatJWTIdentity.beginIdentityChange()
         Task {
             do {
                 try await MobileMessaging.personalize(forceDepersonalize: true, keepAsLead: keepAsLead, userIdentity: identity, userAttributes: attributes)

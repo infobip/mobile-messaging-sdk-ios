@@ -125,6 +125,10 @@ extension ChatSwiftUICoordinator: @MainActor ChatWebViewDelegate {
     }
 
     func didChangeView(_ state: MMChatWebViewState) {
+        if let viewString = state.viewString {
+            UserEventsManager.postInAppChatViewChangedEvent(viewString)
+        }
+
         applyViewState(state)
         trackDraftThread(for: state)
         onNavigationStateChanged?()

@@ -259,9 +259,9 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     }
 
     private func updateNewDesignMultithreadBackButton() {
-        guard isUsingNewDesign, hasAppeared, let coordinator = newDesignCoordinator else { return }
-        isChattingInMultithread = coordinator.isChattingInMultithread
-        guard coordinator.isMultithreadWidget else { return }
+        guard let coordinator = newDesignCoordinator else { return }
+        isChattingInMultithread = coordinator.isChattingInMultithread // IMPORTANT: we get the coordinator value BEFORE hasAppeared, due to how Flutter and React Native embedded chat views read the property without adding the controller as a child
+        guard isUsingNewDesign, hasAppeared, coordinator.isMultithreadWidget else { return }
         if !isMultithreadBackButtonInstalled {
             handleMultithreadBackButton(appearing: true)
         } else {
@@ -670,6 +670,10 @@ open class MMChatViewController: MMMessageComposingViewController, @MainActor Ch
     }
 
     public func didChangeView(_ state: MMChatWebViewState) {
+        if let viewString = state.viewString {
+            UserEventsManager.postInAppChatViewChangedEvent(viewString)
+        }
+
         isComposeBarVisible = composeBarVisibility(for: state)
         if !(chatWidget?.multiThread ?? false) {
             isChattingInMultithread = false

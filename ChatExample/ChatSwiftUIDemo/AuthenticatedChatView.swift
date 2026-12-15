@@ -15,7 +15,7 @@ private enum IdentityKind: String, CaseIterable {
     case phone = "Phone"
     case externalUserId = "External ID"
 
-    var jwtIdentityMode: String {
+    var jwtMode: String {
         switch self {
         case .email: return "email"
         case .phone: return "msisdn"
@@ -58,9 +58,8 @@ struct AuthenticatedChatView: SwiftUI.View {
         .navigationTitle("Authenticated chat")
         .sheet(isPresented: $presentedChat) {
             NavigationStack {
-                MMChatSwiftUIView(callbacks: MMChatSwiftUIViewCallbacks(
-                    jwtProvider: { JWTGenerator.generateJWT(identityMode: identityKind.jwtIdentityMode, identifier: identity) }
-                ))
+                // AppDelegate.getJWT() supplies both this sheet and chat opened from a push.
+                MMChatSwiftUIView()
             }
         }
         .alert("Authentication failed", isPresented: $showError) {
@@ -75,14 +74,18 @@ struct AuthenticatedChatView: SwiftUI.View {
         let phones = identityKind == .phone ? [identity] : nil
         let externalId = identityKind == .externalUserId ? identity : nil
         guard let userIdentity = MMUserIdentity(phones: phones, emails: emails, externalUserId: externalId) else { return }
+        let jwtIdentity = DemoChatJWTIdentity(mode: identityKind.jwtMode, identifier: identity)
 
         let nameComponents = fullName.components(separatedBy: " ")
         let attributes = MMUserAttributes(firstName: nameComponents.first, middleName: nil, lastName: nameComponents.last, tags: nil, gender: nil, birthday: nil, customAttributes: nil)
 
+        let identityChange = DemoChatJWTIdentity.beginIdentityChange()
         Task {
             do {
                 try await MobileMessaging.personalize(forceDepersonalize: true, keepAsLead: keepAsLead, userIdentity: userIdentity, userAttributes: attributes)
-                presentedChat = true
+                if jwtIdentity.save(for: identityChange) {
+                    presentedChat = true
+                }
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true

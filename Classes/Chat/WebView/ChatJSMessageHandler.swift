@@ -102,7 +102,6 @@ class OnViewChangedHandler: ScriptMessageHandler, NamedLogger {
         guard let jsMessage = ViewStateJSMessage(message: message) else {
             return
         }
-        
         completion(.onViewChanged, jsMessage)
     }
 }

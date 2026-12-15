@@ -335,12 +335,8 @@ final class ChatBackSwipeTests: MMTestCase {
 
 @MainActor
 class ChatViewControllerNewDesignNavigationBarTests: MMTestCase {
-    @available(iOS 16, *)
-    func testLateMultithreadConfigurationUpdatesEmbeddedBackButton() throws {
-        MMTestCase.startWithCorrectApplicationCode()
-        _ = mobileMessagingInstance.withInAppChat()
-        let service = try XCTUnwrap(MobileMessaging.inAppChat)
-        let widget = ChatWidget(
+    private func makeMultithreadWidget() -> ChatWidget {
+        ChatWidget(
             id: "multithread-new-design-widget",
             title: "Support",
             primaryColor: nil,
@@ -354,6 +350,14 @@ class ChatViewControllerNewDesignNavigationBarTests: MMTestCase {
             lightPrimaryColor: nil,
             darkPrimaryColor: nil,
             defaultUiMode: nil)
+    }
+
+    @available(iOS 16, *)
+    func testLateMultithreadConfigurationUpdatesEmbeddedBackButton() throws {
+        MMTestCase.startWithCorrectApplicationCode()
+        _ = mobileMessagingInstance.withInAppChat()
+        let service = try XCTUnwrap(MobileMessaging.inAppChat)
+        let widget = makeMultithreadWidget()
         service.chatWidget = widget
         service.chatWidget = nil // keep the known design, but deliver the widget configuration after appearance
         addTeardownBlock { @MainActor in service.chatWidget = nil }
@@ -378,6 +382,31 @@ class ChatViewControllerNewDesignNavigationBarTests: MMTestCase {
         coordinator.didChangeView(.threadList)
         XCTAssertFalse(controller.isChattingInMultithread)
         XCTAssertTrue(controller.navigationItem.leftBarButtonItem?.isHidden == true)
+    }
+
+    @available(iOS 16, *)
+    func testEmbeddedControllerUpdatesMultithreadStateBeforeAppearance() throws {
+        let messaging = try XCTUnwrap(MMTestCase.stubbedMMInstanceWithApplicationCode(MMTestConstants.kTestCorrectApplicationCode))
+        _ = messaging.withInAppChat()
+        let service = try XCTUnwrap(MobileMessaging.inAppChat)
+        let widget = makeMultithreadWidget()
+        service.chatWidget = widget
+        service.chatWidget = nil
+        addTeardownBlock { @MainActor in service.chatWidget = nil }
+
+        let controller = MMChatViewController.makeChildNavigationViewController()
+        controller.loadViewIfNeeded()
+        let coordinator = try XCTUnwrap(controller.newDesignCoordinator)
+
+        coordinator.didLoad(widget)
+        XCTAssertFalse(controller.isChattingInMultithread)
+
+        coordinator.didChangeView(.thread)
+        XCTAssertTrue(controller.isChattingInMultithread)
+        XCTAssertNil(controller.navigationItem.leftBarButtonItem)
+
+        coordinator.didChangeView(.threadList)
+        XCTAssertFalse(controller.isChattingInMultithread)
     }
 
     func testNavigationBarUsesResolvedThemeInsteadOfWidgetBranding() throws {
@@ -2498,36 +2527,34 @@ class ChatWidgetLoadCoordinatorTests: XCTestCase {
 	// MARK: Concurrency — Second Handler Waits
 
 	func testSecondAcquire_WaitsUntilFirstReleases() async {
-		let firstAcquired = expectation(description: "First slot acquired")
-		let secondAcquired = expectation(description: "Second slot acquired")
-		let firstReleased = expectation(description: "First slot released")
-
-		// Acquire the first slot
-		let firstSlot = await ChatWidgetLoadCoordinator.shared.acquireLoadingSlot()
-		firstAcquired.fulfill()
-
-		// Second acquirer runs concurrently — must block until first releases
-		let secondTask = Task {
-			let secondSlot = await ChatWidgetLoadCoordinator.shared.acquireLoadingSlot()
-			secondAcquired.fulfill()
-			secondSlot.release()
+		func waitUntil(_ condition: () async -> Bool) async -> Bool {
+			let deadline = ProcessInfo.processInfo.systemUptime + 5
+			while !(await condition()) {
+				guard ProcessInfo.processInfo.systemUptime < deadline else { return false }
+				try? await Task.sleep(nanoseconds: 10_000_000)
+			}
+			return true
 		}
 
-		// Give the second Task a moment to suspend on the coordinator
-		try? await Task.sleep(nanoseconds: 50_000_000) // 50ms
+		let coordinator = ChatWidgetLoadCoordinator.shared
+		let firstSlot = await coordinator.acquireLoadingSlot()
+		let secondAcquired = expectation(description: "Second slot acquired")
 
-		let isStillLoading = await ChatWidgetLoadCoordinator.shared.isLoading
+		Task {
+			let secondSlot = await coordinator.acquireLoadingSlot()
+			secondSlot.release()
+			secondAcquired.fulfill()
+		}
+
+		let secondIsWaiting = await waitUntil { await coordinator.waitingCount == 1 }
+		XCTAssertTrue(secondIsWaiting, "One continuation should be waiting")
+		let isStillLoading = await coordinator.isLoading
 		XCTAssertTrue(isStillLoading, "Slot should still be held before release")
 
-		let waiterCount = await ChatWidgetLoadCoordinator.shared.waitingCount
-		XCTAssertEqual(waiterCount, 1, "One continuation should be waiting")
-
-		// Release the first slot — this should unblock the second
 		firstSlot.release()
-		firstReleased.fulfill()
-
-		await fulfillment(of: [firstAcquired, firstReleased, secondAcquired], timeout: 2.0)
-		_ = await secondTask.result
+		await fulfillment(of: [secondAcquired], timeout: 5)
+		let slotIsAvailable = await waitUntil { await !coordinator.isLoading }
+		XCTAssertTrue(slotIsAvailable, "The second slot should be released")
 	}
 
 	// MARK: Multiple Waiters
@@ -2843,6 +2870,89 @@ class ChatAttachmentPreviewErrorTests: MMTestCase {
 		XCTAssertFalse(controller.contentView.errorView.isHidden)
 		XCTAssertFalse(controller.contentView.activityIndicatior.isAnimating)
 		XCTAssertNil(navigationController.presentingViewController) // nothing dismissed it, nor presented anything else
+	}
+}
+
+// MARK: - Chat script messages
+
+@MainActor
+class ChatViewChangedScriptMessageTests: MMTestCase {
+	func testUIKitChatPostsKnownViewStateNotification() async throws {
+		try await assertViewStateNotification(from: MMChatViewController(), viewString: "THREAD", expectedValue: "THREAD")
+	}
+
+	func testUIKitChatSkipsUnknownViewStateNotification() async throws {
+		try await assertViewStateNotification(from: MMChatViewController(), viewString: "FUTURE_VIEW_STATE", expectedValue: nil)
+	}
+
+	func testSwiftUIChatPostsKnownViewStateNotification() async throws {
+		try await assertViewStateNotification(from: ChatSwiftUICoordinator(), viewString: "THREAD_LIST", expectedValue: "THREAD_LIST")
+	}
+
+	func testSwiftUIChatSkipsUnknownViewStateNotification() async throws {
+		try await assertViewStateNotification(from: ChatSwiftUICoordinator(), viewString: "FUTURE_VIEW_STATE", expectedValue: nil)
+	}
+
+	func testLiveChatAPIDoesNotPostViewStateNotification() async {
+		let notification = XCTNSNotificationExpectation(
+			name: Notification.Name(rawValue: MMNotificationInAppChatViewChanged)
+		)
+		notification.isInverted = true
+
+		let api = MMInAppChatWidgetAPI()
+		let receivedEvent = expectation(description: "The API receives the widget view change")
+		let webView = loadViewChange("THREAD") { type, message in
+			api.onEvent(type: type, jsMessage: message)
+			receivedEvent.fulfill()
+		}
+		defer { webView.stopLoading() }
+
+		await fulfillment(of: [receivedEvent], timeout: 5)
+		await fulfillment(of: [notification], timeout: 0.2)
+	}
+
+	private func assertViewStateNotification(
+		from delegate: ChatWebViewDelegate,
+		viewString: String,
+		expectedValue: String?
+	) async throws {
+		let mobileMessaging = try XCTUnwrap(MMTestCase.stubbedMMInstanceWithApplicationCode(
+			MMTestConstants.kTestCorrectApplicationCode
+		))
+		_ = mobileMessaging.withInAppChat()
+		MobileMessaging.inAppChat?.restoreWebViewDelegate(delegate)
+		defer { MobileMessaging.inAppChat?.restoreWebViewDelegate(nil) }
+
+		let notification = expectation(
+			forNotification: Notification.Name(rawValue: MMNotificationInAppChatViewChanged),
+			object: nil
+		) {
+			if let expectedValue {
+				XCTAssertEqual($0.userInfo?[MMNotificationKeyInAppChatViewChanged] as? String, expectedValue)
+			}
+			return true
+		}
+		notification.isInverted = expectedValue == nil
+
+		let receivedEvent = expectation(description: "The chat view receives the widget view change")
+		let eventHandler = ChatViewEventHandler()
+		let webView = loadViewChange(viewString) { type, message in
+			eventHandler.onEvent(type: type, jsMessage: message)
+			receivedEvent.fulfill()
+		}
+		defer { webView.stopLoading() }
+
+		await fulfillment(of: [receivedEvent], timeout: 5)
+		await fulfillment(of: [notification], timeout: expectedValue == nil ? 0.2 : 5)
+	}
+
+	private func loadViewChange(_ viewString: String, onEvent: @escaping (JSMessageType, JSMessage) -> Void) -> ChatWebView {
+		let webView = ChatWebView(frame: .zero)
+		webView.scriptHandler.onChatEvent = onEvent
+		webView.loadHTMLString("""
+			<script>window.webkit.messageHandlers.onViewChanged.postMessage("\(viewString)");</script>
+			""", baseURL: nil)
+		return webView
 	}
 }
 
